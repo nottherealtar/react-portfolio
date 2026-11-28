@@ -9,6 +9,14 @@
       "reading_minutes": 4
     },
     {
+      "title": "How Do You Introduce DevOps Practices to a Team That's Never Used Them?",
+      "link": "auto/20261128-how-do-you-introduce-devops-practices-to-a-team-that-s-never-43a94b52.html",
+      "date": "2026-11-28",
+      "summary": "Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of announcing an operational overhaul, sit with your engineers and ",
+      "category": "Coding & Community",
+      "reading_minutes": 3
+    },
+    {
       "title": "Sandboxes, secure inference, and keeping agents from going rogue",
       "link": "auto/20261127-sandboxes-secure-inference-and-keeping-agents-from-going-rog-de0da3fa.html",
       "date": "2026-11-27",
@@ -85,14 +93,6 @@
       "link": "auto/20261122-lambda-is-no-longer-just-one-function-10-aws-changes-before-7ac07158.html",
       "date": "2026-11-22",
       "summary": "AWS renamed it on October 12, 2026, and you probably haven't even heard about it. A Lambda function is now three things AWS says it plainly in an AWS Compute Blog post from November 19, 2026 : Lambda now has three form f",
-      "category": "Coding & Community",
-      "reading_minutes": 3
-    },
-    {
-      "title": "Browser Upload Security: Implementing Presigned URLs for Tenant Media Storage",
-      "link": "auto/20261122-browser-upload-security-implementing-presigned-urls-for-tena-485e7446.html",
-      "date": "2026-11-22",
-      "summary": "A presigned URL is the right primitive for browser-to-object-storage uploads, but it is not an authorization system by itself. For a media service backing up many tenants, the effective-cost choice is the one that keeps ",
       "category": "Coding & Community",
       "reading_minutes": 3
     }

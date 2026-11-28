@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>How Do You Introduce DevOps Practices to a Team That&#x27;s Never Used Them? | TarsOnlineCafe</title>
+  <meta name="description" content="Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of…">
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261128-how-do-you-introduce-devops-practices-to-a-team-that-s-never-43a94b52.html">
+  <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Joshua Coetzer">
+  <meta name="theme-color" content="#050403">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TarsOnlineCafe">
+  <meta property="og:locale" content="en_ZA">
+  <meta property="og:title" content="How Do You Introduce DevOps Practices to a Team That&#x27;s Never Used Them?">
+  <meta property="og:description" content="Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of…">
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/auto/20261128-how-do-you-introduce-devops-practices-to-a-team-that-s-never-43a94b52.html">
+  <meta property="article:published_time" content="2026-11-28T12:00:00.000Z">
+  <meta property="article:author" content="Joshua Coetzer">
+  <meta property="article:section" content="Coding &amp; Community">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Do You Introduce DevOps Practices to a Team That&#x27;s Never Used Them?">
+  <meta name="twitter:description" content="Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of…">
+  <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz4p3ris35p9eass0qkpk.webp">
+  <meta property="og:image:alt" content="How Do You Introduce DevOps Practices to a Team That&#x27;s Never Used Them?">
+  <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz4p3ris35p9eass0qkpk.webp">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How Do You Introduce DevOps Practices to a Team That's Never Used Them?", "description": "Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of…", "datePublished": "2026-11-28T12:00:00.000Z", "dateModified": "2026-11-28T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Person", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/logo.png"}}, "image": "https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz4p3ris35p9eass0qkpk.webp", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20261128-how-do-you-introduce-devops-practices-to-a-team-that-s-never-43a94b52.html"}, "isBasedOn": "https://dev.to/benjohnson77/how-do-you-introduce-devops-practices-to-a-team-thats-never-used-them-3nah", "wordCount": 1532}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/styles/themes.css">
+  <link rel="stylesheet" href="/styles/site-atmosphere.css">
+  <link rel="stylesheet" href="/styles/nav.css">
+  <link rel="stylesheet" href="/styles/ember-blog.css">
+  <style>
+    /* Article body rhythm — visual chrome is ember-blog.css */
+    .section-intro {
+      font-size: 0.92rem;
+      color: rgba(245, 238, 229, 0.72);
+      margin: -0.35rem 0 1.1rem;
+      line-height: 1.55;
+    }
+    .img-disclaimer {
+      font-size: 0.82rem;
+      color: rgba(245, 238, 229, 0.65);
+      margin: -0.25rem 0 0.85rem;
+    }
+    .figure-grid {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="site-atmosphere" aria-hidden="true">
+    <div class="site-atmosphere__glow site-atmosphere__glow--1"></div>
+    <div class="site-atmosphere__glow site-atmosphere__glow--2"></div>
+    <div class="site-atmosphere__glow site-atmosphere__glow--3"></div>
+    <div class="site-atmosphere__grain"></div>
+  </div>
+  <div id="canvas-container"></div>
+  <nav class="site-nav scrolled" role="navigation" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="TarsOnlineCafe home">
+      <img class="nav-logo-mark" src="/67793100.png" alt="" width="28" height="28" decoding="async" />
+      <span>TarsOnlineCafe</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Portfolio</a></li>
+      <li><a href="/blog/blog.html" class="active">Blog</a></li>
+    </ul>
+    <a href="/#contact" class="nav-cta">Let's Talk →</a>
+    <button type="button" class="nav-hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="nav-mobile-overlay" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="/">Portfolio</a>
+    <a href="/blog/blog.html">Blog</a>
+    <a href="/#contact" class="nav-mobile-cta">Let's Talk →</a>
+  </div>
+
+  <div class="page-bg">
+    <main class="wrap">
+      <article class="article-shell">
+        <div class="eyebrow">Automation brief</div>
+        <div class="meta">
+          <span class="pill">Coding &amp; Community</span>
+          <span class="pill">~3 min read</span>
+          <span>2026-11-28</span>
+          <span>DEV Community</span>
+        </div>
+        <h1>How Do You Introduce DevOps Practices to a Team That&#x27;s Never Used Them?</h1>
+        <p class="lede">Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of announcing an operational overhaul, sit with your engineers and build a value stream map of the existing delivery path, tracing every handoff, approval delay, manual check, and environment inconsistency from an approved pull request to production.</p>
+
+        <h2>Key details from the source</h2>
+        <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
+        <p>Introducing continuous integration, continuous delivery, and automation to an inexperienced engineering team is primarily an exercise in change management rather than a tooling upgrade. Leaders often stumble by procuring modern cloud platforms and demanding immediate compliance, which creates friction, anxiety, and silent workarounds. Success comes from targeting developer friction, building psychological safety, and automating one highly visible bottleneck before layering on more complex infrastructure.</p>
+        <p>Start by mapping the current deployment cycle alongside the engineers who run it manually. Identify the single most tedious task, such as manual artifact packaging or ad hoc database migrations, and replace it with a consistent script running on an isolated pipeline. As engineers see their daily toil decrease without added scrutiny, you build the trust needed to move toward trunk based development, automated testing, and shared operational responsibility.</p>
+        <p>Audit the Workflow and Find the Pain Meet engineers where their frustrations already live. For teams new to continuous delivery, that is usually the release window itself: late night maintenance, long manual checklists, weekend troubleshooting. Build your first initiatives around removing that pain rather than critiquing the manual habits that got the team here, which were likely pragmatic compromises under earlier constraints.</p>
+        <p>Align the team around a shared goal: automation exists to make deployments mundane and predictable, not to enforce surveillance or arbitrary velocity targets. Technical practices cannot take root where fear or silos dominate. Sociologist Ron Westrum described organizations as pathological, bureaucratic, or generative, and DORA research shows that high performing teams thrive in generative cultures marked by cooperation, shared risk, and blameless inquiry.</p>
+        <p>Teams new to continuous integration often fear that broken builds will expose mistakes publicly, or that automated gates will slow their sprint. Where manual gatekeepers decide what ships, people hide defects to protect their standing. Leaders need to dismantle that fear before enforcing automated checks.</p>
+        <p>When an outage happens, examine the system design and process gaps that let a faulty change reach production rather than the person who wrote it. If one developer can crash an environment, the pipeline is deficient, not the human. Leaders should model this by owning their own mistakes openly.</p>
+        <p>Once the team sees that surfacing errors leads to systemic fixes rather than blame, resistance to automated feedback loops fades. Standardize Trunk Based Development and Fast CI Long lived feature branches are one of the most damaging habits in teams unfamiliar with continuous delivery. Weeks of isolated work lead to painful merges, large batch sizes, and regressions that take days to trace.</p>
+        <p>Trunk based development fixes this: require developers to integrate small changes into the main branch at least once a day, so conflicts stay minor and quick to resolve. Use feature flags to decouple deployment from release, letting engineers ship dark code continuously without exposing unfinished work to customers and shrinking the blast radius of any single deployment. Pair this with a minimal continuous integration pipeline that reliably does three things: checks out the branch, compiles or validates dependencies, and runs a…</p>
+
+        <h2>Images from the source</h2>
+        <p class="img-disclaimer">HTTPS thumbnails linked for context; rights remain with the original publisher.</p>
+        <div class="figure-grid" role="group" aria-label="Images from the source article">
+          <figure class="src-fig"><img src="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz4p3ris35p9eass0qkpk.webp" alt="How Do You Introduce DevOps Practices to a Team That&#x27;s Never Used Them?" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></figure>
+        </div>
+
+        <h2>Why this matters</h2>
+        <p>As engineers see their daily toil decrease without added scrutiny, you build the trust needed to move toward trunk based development, automated testing, and shared operational responsibility. It highlights where brittle integrations become operational debt as vendors iterate quickly.</p>
+
+        <h2>Operational takeaways</h2>
+        <ul>
+          <li>Audit the Workflow and Find the Pain Meet engineers where their frustrations already live.</li>
+          <li>Standardize Trunk Based Development and Fast CI Long lived feature branches are one of the most damaging habits in teams unfamiliar with continuous delivery.</li>
+          <li>Replace Manual Deployments with Versioned Infrastructure Manual server configuration causes environment drift, so an artifact that works locally may fail in staging or…</li>
+        </ul>
+
+        <div class="source-row">
+          <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
+          <a href="https://dev.to/benjohnson77/how-do-you-introduce-devops-practices-to-a-team-thats-never-used-them-3nah" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+        </div>
+
+        <a class="back" href="/blog/blog.html">← Back to journal</a>
+      </article>
+    </main>
+  </div>
+  <script defer src="/scripts/site-atmosphere.js"></script>
+  <script defer src="/scripts/nav.js"></script>
+</body>
+</html>

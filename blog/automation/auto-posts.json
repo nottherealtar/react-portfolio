@@ -12,6 +12,19 @@
     "reading_minutes": 4
   },
   {
+    "title": "How Do You Introduce DevOps Practices to a Team That's Never Used Them?",
+    "date": "2026-11-28",
+    "category": "Coding & Community",
+    "summary": "Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of announcing an operational overhaul, sit with your engineers and build a value stream map of the existing delivery path, tracing every handoff, approval delay, manual check, and environment inconsistency from an approved pull request to production.",
+    "link": "auto/20261128-how-do-you-introduce-devops-practices-to-a-team-that-s-never-43a94b52.html",
+    "source_url": "https://dev.to/benjohnson77/how-do-you-introduce-devops-practices-to-a-team-thats-never-used-them-3nah",
+    "source_name": "DEV Community",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3,
+    "hero_image": "https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fz4p3ris35p9eass0qkpk.webp"
+  },
+  {
     "title": "Sandboxes, secure inference, and keeping agents from going rogue",
     "date": "2026-11-27",
     "category": "Coding & Careers",

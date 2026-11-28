@@ -5,7 +5,7 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
     <language>en-za</language>
-    <lastBuildDate>Sat, 28 Nov 2026 14:10:54 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 22:47:51 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
     <item>
@@ -23,6 +23,14 @@
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <category>Coding &amp; Community</category>
       <description>Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of announcing an operational overhaul, sit with your engineers and build a value stream map of the existing delivery path, tracing every handoff, approval delay, manual check, and environment inconsistency from an approved pull request to production.</description>
+    </item>
+    <item>
+      <title>Every GTA game that never came to PC, ranked</title>
+      <link>https://www.tarsonlinecafe.work/blog/auto/20261128-every-gta-game-that-never-came-to-pc-ranked-b9c48bb0.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261128-every-gta-game-that-never-came-to-pc-ranked-b9c48bb0.html</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Gaming &amp; Industry</category>
+      <description>Still, some of the music goes entertainingly hard. Still, there’s a nagging sense that if Rockstar had truly committed to the GBA they might have made something genuinely excellent. Grand Theft Auto: Vice City Stories – PSP, PS2, iOS (2006) You know you’re in for a rough ride when there’s pop-in in the opening cutscene.</description>
     </item>
     <item>
       <title>Sandboxes, secure inference, and keeping agents from going rogue</title>
@@ -399,14 +407,6 @@
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <category>Cloud Automation</category>
       <description>Takeaway : Azure Failure Prediction and Detection (AFPD) is Microsoft Azure’s end-to-end system aiming to catch hardware failures before they interrupt a workload, not after. SAP workloads offer a compelling example of AFPD’s value, illustrating why preventing interruptions matters for mission-critical services.</description>
-    </item>
-    <item>
-      <title>The eMudhra Certificate Authority Compromise: What It Means for TeamCity</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261103-the-emudhra-certificate-authority-compromise-what-it-means-f-d2424113.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261103-the-emudhra-certificate-authority-compromise-what-it-means-f-d2424113.html</guid>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Developer Tools</category>
-      <description>Starting with versions 2026.2.2 and 2026.1.6 , TeamCity shows a health report if the installation still trusts affected certificates, along with remediation steps. JetBrains patches TeamCity Cloud, but certificates uploaded to the service still require review. Update your TeamCity agents and review trusted certificates Update Java on every build agent.</description>
     </item>
   </channel>
 </rss>

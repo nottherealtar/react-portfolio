@@ -17,6 +17,14 @@
       "reading_minutes": 3
     },
     {
+      "title": "Every GTA game that never came to PC, ranked",
+      "link": "auto/20261128-every-gta-game-that-never-came-to-pc-ranked-b9c48bb0.html",
+      "date": "2026-11-28",
+      "summary": "Still, some of the music goes entertainingly hard. Still, there’s a nagging sense that if Rockstar had truly committed to the GBA they might have made something genuinely excellent. Grand Theft Auto: Vice City Stories – ",
+      "category": "Gaming & Industry",
+      "reading_minutes": 3
+    },
+    {
       "title": "Sandboxes, secure inference, and keeping agents from going rogue",
       "link": "auto/20261127-sandboxes-secure-inference-and-keeping-agents-from-going-rog-de0da3fa.html",
       "date": "2026-11-27",
@@ -86,14 +94,6 @@
       "date": "2026-11-23",
       "summary": "We also counted every Actions incident in GitHub’s availability reports for 2026 and followed what developers say about Actions in public discussions. And the most common choice isn’t a replacement at all: 63% of organiz",
       "category": "Developer Tools",
-      "reading_minutes": 3
-    },
-    {
-      "title": "Lambda Is No Longer Just One Function: 10 AWS Changes Before re:Invent 2026",
-      "link": "auto/20261122-lambda-is-no-longer-just-one-function-10-aws-changes-before-7ac07158.html",
-      "date": "2026-11-22",
-      "summary": "AWS renamed it on October 12, 2026, and you probably haven't even heard about it. A Lambda function is now three things AWS says it plainly in an AWS Compute Blog post from November 19, 2026 : Lambda now has three form f",
-      "category": "Coding & Community",
       "reading_minutes": 3
     }
   ]

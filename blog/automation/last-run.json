@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "timestamp": "2026-11-28T14:09:16.287331+00:00",
+  "timestamp": "2026-11-28T22:46:09.246583+00:00",
   "extractive_engine": {
     "enabled": true,
     "embedding_model_configured": true
@@ -11,10 +11,10 @@
   "selected_candidates": 1,
   "generated_posts": [
     {
-      "title": "How Do You Introduce DevOps Practices to a Team That's Never Used Them?",
-      "link": "auto/20261128-how-do-you-introduce-devops-practices-to-a-team-that-s-never-43a94b52.html",
-      "score": 148.987,
-      "source": "DEV Community",
+      "title": "Every GTA game that never came to PC, ranked",
+      "link": "auto/20261128-every-gta-game-that-never-came-to-pc-ranked-b9c48bb0.html",
+      "score": 117.6374,
+      "source": "PC Gamer",
       "text_engine": "embedding-mmr"
     }
   ],

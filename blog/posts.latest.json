@@ -9,6 +9,14 @@
       "reading_minutes": 2
     },
     {
+      "title": "Corevia vs Laravel vs CodeIgniter vs Symfony: Does PHP Really Need Another Framework?",
+      "link": "auto/20261129-corevia-vs-laravel-vs-codeigniter-vs-symfony-does-php-really-4ad98f7c.html",
+      "date": "2026-11-29",
+      "summary": "PHP already has a mature ecosystem of application frameworks. Yii provides productive application development through features such as Active Record, caching, validation, and official extensions for code generation and b",
+      "category": "Coding & Community",
+      "reading_minutes": 2
+    },
+    {
       "title": "How We Built a Zero-Pro-Bytes Split-Binary Desktop App in Python (Ed25519 + Cloudflare Workers KV + Native Cython .pyd)",
       "link": "auto/20261128-how-we-built-a-zero-pro-bytes-split-binary-desktop-app-in-py-8bec785e.html",
       "date": "2026-11-28",
@@ -85,14 +93,6 @@
       "link": "auto/20261124-ladybird-alpha-how-to-test-your-website-in-a-brand-new-brows-0b5bf33b.html",
       "date": "2026-11-24",
       "summary": "The alpha post also asks directly: \"If you build websites, try yours in Ladybird and tell us what breaks. Step 1: Install it like untrusted software The alpha post is direct about security: \"A new browser gets hacked, ov",
-      "category": "Coding & Community",
-      "reading_minutes": 3
-    },
-    {
-      "title": "A Developer's Due-Diligence Checklist Before You Hire a Web Agency in India (2026)",
-      "link": "auto/20261124-a-developer-s-due-diligence-checklist-before-you-hire-a-web-b203a03f.html",
-      "date": "2026-11-24",
-      "summary": "Ask the agency for one of these: A sanitized sample repository from a past project A 30-minute screen-share walkthrough of a codebase Their internal coding standards or linting config Consistent structure â€” components,",
       "category": "Coding & Community",
       "reading_minutes": 3
     }

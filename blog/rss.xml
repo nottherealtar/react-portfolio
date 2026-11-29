@@ -5,9 +5,17 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
     <language>en-za</language>
-    <lastBuildDate>Sat, 28 Nov 2026 22:47:51 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:12:52 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
+    <item>
+      <title>Leaked footage shows an early look at EA's canceled Star Wars game codenamed Orca, which would have reused assets from the previous Star Wars game EA canceled, but was canned in favor of a different Star Wars game, which was then also canceled</title>
+      <link>https://www.tarsonlinecafe.work/blog/auto/20261129-leaked-footage-shows-an-early-look-at-ea-s-canceled-star-war-ac2ffea3.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261129-leaked-footage-shows-an-early-look-at-ea-s-canceled-star-war-ac2ffea3.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Gaming &amp; Industry</category>
+      <description>Over on the Gaming Leaks and Rumours subreddit there's a three-minute gameplay concept clip for Star Wars: Orca. This was the game EA Vancouver was working on, reusing assets from the previously canceled Star Wars game codenamed Ragtag that was developed by Visceral under Amy Hennig's direction. Orca ended up in the trash compactor and EA Vancouver pivoted to a Star Wars Battlefront spin-off codenamed Viking.</description>
+    </item>
     <item>
       <title>How We Built a Zero-Pro-Bytes Split-Binary Desktop App in Python (Ed25519 + Cloudflare Workers KV + Native Cython .pyd)</title>
       <link>https://www.tarsonlinecafe.work/blog/auto/20261128-how-we-built-a-zero-pro-bytes-split-binary-desktop-app-in-py-8bec785e.html</link>
@@ -399,14 +407,6 @@
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <category>Coding &amp; Community</category>
       <description>Maintaining E2E test suites is one of those engineering tasks we know is critical, but teams often push aside because scaffolding and debugging selectors feels like an endless chore. In this post, I want to break down an architectural approach to solving this: using an autonomous AI agent that explores web apps, infers user journeys, and generates standard Playwright code with MCP support.</description>
-    </item>
-    <item>
-      <title>Predicting and detecting failures: How Azure strengthens reliability for mission-critical workloads</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261104-predicting-and-detecting-failures-how-azure-strengthens-reli-63bf2ec4.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261104-predicting-and-detecting-failures-how-azure-strengthens-reli-63bf2ec4.html</guid>
-      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Cloud Automation</category>
-      <description>Takeaway : Azure Failure Prediction and Detection (AFPD) is Microsoft Azure’s end-to-end system aiming to catch hardware failures before they interrupt a workload, not after. SAP workloads offer a compelling example of AFPD’s value, illustrating why preventing interruptions matters for mission-critical services.</description>
     </item>
   </channel>
 </rss>

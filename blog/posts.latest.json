@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Leaked footage shows an early look at EA's canceled Star Wars game codenamed Orca, which would have reused assets from the previous Star Wars game EA canceled, but was canned in favor of a different Star Wars game, which was then also canceled",
+      "link": "auto/20261129-leaked-footage-shows-an-early-look-at-ea-s-canceled-star-war-ac2ffea3.html",
+      "date": "2026-11-29",
+      "summary": "Over on the Gaming Leaks and Rumours subreddit there's a three-minute gameplay concept clip for Star Wars: Orca. This was the game EA Vancouver was working on, reusing assets from the previously canceled Star Wars game c",
+      "category": "Gaming & Industry",
+      "reading_minutes": 2
+    },
+    {
       "title": "How We Built a Zero-Pro-Bytes Split-Binary Desktop App in Python (Ed25519 + Cloudflare Workers KV + Native Cython .pyd)",
       "link": "auto/20261128-how-we-built-a-zero-pro-bytes-split-binary-desktop-app-in-py-8bec785e.html",
       "date": "2026-11-28",
@@ -86,14 +94,6 @@
       "date": "2026-11-24",
       "summary": "Ask the agency for one of these: A sanitized sample repository from a past project A 30-minute screen-share walkthrough of a codebase Their internal coding standards or linting config Consistent structure â€” components,",
       "category": "Coding & Community",
-      "reading_minutes": 3
-    },
-    {
-      "title": "Best GitHub Actions Alternatives in 2026: What 838 Organizations Actually Use",
-      "link": "auto/20261123-best-github-actions-alternatives-in-2026-what-838-organizati-6e643611.html",
-      "date": "2026-11-23",
-      "summary": "We also counted every Actions incident in GitHub’s availability reports for 2026 and followed what developers say about Actions in public discussions. And the most common choice isn’t a replacement at all: 63% of organiz",
-      "category": "Developer Tools",
       "reading_minutes": 3
     }
   ]

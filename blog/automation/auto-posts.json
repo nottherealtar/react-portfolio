@@ -1,5 +1,18 @@
 [
   {
+    "title": "Leaked footage shows an early look at EA's canceled Star Wars game codenamed Orca, which would have reused assets from the previous Star Wars game EA canceled, but was canned in favor of a different Star Wars game, which was then also canceled",
+    "date": "2026-11-29",
+    "category": "Gaming & Industry",
+    "summary": "Over on the Gaming Leaks and Rumours subreddit there's a three-minute gameplay concept clip for Star Wars: Orca. This was the game EA Vancouver was working on, reusing assets from the previously canceled Star Wars game codenamed Ragtag that was developed by Visceral under Amy Hennig's direction. Orca ended up in the trash compactor and EA Vancouver pivoted to a Star Wars Battlefront spin-off codenamed Viking.",
+    "link": "auto/20261129-leaked-footage-shows-an-early-look-at-ea-s-canceled-star-war-ac2ffea3.html",
+    "source_url": "https://www.pcgamer.com/games/action/leaked-footage-shows-an-early-look-at-eas-canceled-star-wars-game-codenamed-orca-which-would-have-reused-assets-from-the-previous-star-wars-game-ea-canceled-but-was-canned-in-favor-of-a-different-star-wars-game-which-was-then-also-canceled/",
+    "source_name": "PC Gamer",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 2,
+    "hero_image": "https://cdn.mos.cms.futurecdn.net/o2twU6ehEfeJDWWUZMiEsB-1920-80.jpg"
+  },
+  {
     "title": "How We Built a Zero-Pro-Bytes Split-Binary Desktop App in Python (Ed25519 + Cloudflare Workers KV + Native Cython .pyd)",
     "date": "2026-11-28",
     "category": "Coding & Community",

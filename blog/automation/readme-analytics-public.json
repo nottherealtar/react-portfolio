@@ -2,26 +2,26 @@
   "schema_version": 1,
   "about": "Written by scripts/build_blog_posts.py. Safe to publish: aggregate blog and pipeline metrics only.",
   "blog": {
-    "merged_post_cards": 473,
+    "merged_post_cards": 474,
     "manual_posts": 5,
-    "automated_posts": 468,
-    "latest_post_date": "2026-11-29",
-    "estimated_total_reading_minutes_listing": 1327
+    "automated_posts": 469,
+    "latest_post_date": "2026-11-30",
+    "estimated_total_reading_minutes_listing": 1330
   },
   "sources": {
     "rss_feed_entries_configured": 17
   },
   "artifacts": {
-    "blog_auto_html_files_on_disk": 469
+    "blog_auto_html_files_on_disk": 470
   },
   "sitemap": {
-    "blog_post_loc_entries": 474
+    "blog_post_loc_entries": 475
   },
   "last_pipeline": {
     "status": "ok",
-    "timestamp_utc": "2026-11-29T23:06:54.007557+00:00",
+    "timestamp_utc": "2026-11-30T16:51:23.053880+00:00",
     "candidates_fetched": 619,
-    "candidates_unseen": 600,
+    "candidates_unseen": 601,
     "candidates_selected": 1,
     "posts_generated": 1,
     "source_issue_count": 1,

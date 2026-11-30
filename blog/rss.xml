@@ -5,9 +5,17 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
     <language>en-za</language>
-    <lastBuildDate>Sun, 29 Nov 2026 23:08:01 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 16:53:34 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
+    <item>
+      <title>What happens when your AI agent fails on step 3? Durable execution for agents</title>
+      <link>https://www.tarsonlinecafe.work/blog/auto/20261130-what-happens-when-your-ai-agent-fails-on-step-3-durable-exec-416d9644.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261130-what-happens-when-your-ai-agent-fails-on-step-3-durable-exec-416d9644.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Coding &amp; Community</category>
+      <description>What actually goes wrong when an agent fails halfway An agent that does real work is a loop: ask the model what to do, run a tool, add the result, ask again. That makes it worse: retrying the whole task re-runs the steps that already succeeded. Each step has its own timeout and retries.</description>
+    </item>
     <item>
       <title>Leaked footage shows an early look at EA's canceled Star Wars game codenamed Orca, which would have reused assets from the previous Star Wars game EA canceled, but was canned in favor of a different Star Wars game, which was then also canceled</title>
       <link>https://www.tarsonlinecafe.work/blog/auto/20261129-leaked-footage-shows-an-early-look-at-ea-s-canceled-star-war-ac2ffea3.html</link>
@@ -399,14 +407,6 @@
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
       <category>Cloud Automation</category>
       <description>In our silicon design environment, the evaluated EDA workloads ran with 1.30x to 4.15x more performance than on Cobalt 100 across a range of testing scenarios, from simulation to verification to static timing analysis.</description>
-    </item>
-    <item>
-      <title>WoW: Forever's massive pre-launch balance patch breaks from the chains Classic power, increasing 'the health of higher level creatures to compensate'</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261104-wow-forever-s-massive-pre-launch-balance-patch-breaks-from-t-f4ab0697.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261104-wow-forever-s-massive-pre-launch-balance-patch-breaks-from-t-f4ab0697.html</guid>
-      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Gaming &amp; Industry</category>
-      <description>"Over the course of Beta, we came to the realization that trying to hold ourselves roughly to Classic power budgets for each class meant that every new element we added needed to come at the expense of something else. "Once we have sufficient data from players leveling past 30 and engaging in a wide range of content, we expect that we will do a large tuning pass based on our data.</description>
     </item>
   </channel>
 </rss>

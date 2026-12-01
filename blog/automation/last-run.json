@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "timestamp": "2026-11-30T16:51:23.053880+00:00",
+  "timestamp": "2026-12-01T07:42:29.648195+00:00",
   "extractive_engine": {
     "enabled": true,
     "embedding_model_configured": true
@@ -11,9 +11,9 @@
   "selected_candidates": 1,
   "generated_posts": [
     {
-      "title": "What happens when your AI agent fails on step 3? Durable execution for agents",
-      "link": "auto/20261130-what-happens-when-your-ai-agent-fails-on-step-3-durable-exec-416d9644.html",
-      "score": 135.9585,
+      "title": "Integration Digest for November 2026",
+      "link": "auto/20261201-integration-digest-for-november-2026-a43f228c.html",
+      "score": 162.9934,
       "source": "DEV Community",
       "text_engine": "embedding-mmr"
     }

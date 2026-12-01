@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Integration Digest for November 2026",
+      "link": "auto/20261201-integration-digest-for-november-2026-a43f228c.html",
+      "date": "2026-12-01",
+      "summary": "🔍 Building an agentic stack in Envoy: routing models, tokens, and MCP Google Cloud outlines Envoy's agentic stack. Each migrated endpoint is now a Zod contract used by zodValidate middleware for requests and a wrapped re",
+      "category": "Coding & Community",
+      "reading_minutes": 4
+    },
+    {
       "title": "What happens when your AI agent fails on step 3? Durable execution for agents",
       "link": "auto/20261130-what-happens-when-your-ai-agent-fails-on-step-3-durable-exec-416d9644.html",
       "date": "2026-11-30",
@@ -87,14 +95,6 @@
       "summary": "As of November 16, 2026, webatla counts 104,967 websites running Odoo, 0.032% of the 325.8 million websites it tracks. What follows is that count read by someone who builds, hosts or inherits Odoo sites. PostgreSQL and L",
       "category": "Coding & Community",
       "reading_minutes": 3
-    },
-    {
-      "title": "Prompt Injection Fixes Need Regression Tests",
-      "link": "auto/20261124-prompt-injection-fixes-need-regression-tests-c684a800.html",
-      "date": "2026-11-24",
-      "summary": "A patched injection could come back after, say, a model upgrade with no change to the prompt. That’s because companies build their security programs in a way that keeps security apart from delivery and doesn’t take into ",
-      "category": "Coding & Careers",
-      "reading_minutes": 4
     }
   ]
 }

@@ -1,5 +1,17 @@
 [
   {
+    "title": "Integration Digest for November 2026",
+    "date": "2026-12-01",
+    "category": "Coding & Community",
+    "summary": "🔍 Building an agentic stack in Envoy: routing models, tokens, and MCP Google Cloud outlines Envoy's agentic stack. Each migrated endpoint is now a Zod contract used by zodValidate middleware for requests and a wrapped res.json for responses.",
+    "link": "auto/20261201-integration-digest-for-november-2026-a43f228c.html",
+    "source_url": "https://dev.to/stn1slv/integration-digest-for-november-2026-33mk",
+    "source_name": "DEV Community",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 4
+  },
+  {
     "title": "What happens when your AI agent fails on step 3? Durable execution for agents",
     "date": "2026-11-30",
     "category": "Coding & Community",

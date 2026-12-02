@@ -1,5 +1,18 @@
 [
   {
+    "title": "Visual Studio Code 1.149",
+    "date": "2026-12-02",
+    "category": "Developer Tools",
+    "summary": "This week, opt in to smoother scrolling and faster, lighter syntax highlighting, and preview PDFs right in VS Code. GPU rendering in the editor (Experimental) Setting : editor.experimentalGpuAcceleration Open in VS Code Open in VS Code Insiders In this release, you can try an experimental GPU-accelerated renderer that reduces CPU work per frame and keeps scrolling smooth in large or dense editors.",
+    "link": "auto/20261202-visual-studio-code-1-149-ac676207.html",
+    "source_url": "https://code.visualstudio.com/updates/v1_149",
+    "source_name": "Visual Studio Code",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3,
+    "hero_image": "https://code.visualstudio.com/assets/updates/1_149/textmate-webassembly-speed-2026120101.webp"
+  },
+  {
     "title": "Integration Digest for November 2026",
     "date": "2026-12-01",
     "category": "Coding & Community",

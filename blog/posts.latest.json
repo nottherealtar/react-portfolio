@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Visual Studio Code 1.149",
+      "link": "auto/20261202-visual-studio-code-1-149-ac676207.html",
+      "date": "2026-12-02",
+      "summary": "This week, opt in to smoother scrolling and faster, lighter syntax highlighting, and preview PDFs right in VS Code. GPU rendering in the editor (Experimental) Setting : editor.experimentalGpuAcceleration Open in VS Code ",
+      "category": "Developer Tools",
+      "reading_minutes": 3
+    },
+    {
       "title": "Integration Digest for November 2026",
       "link": "auto/20261201-integration-digest-for-november-2026-a43f228c.html",
       "date": "2026-12-01",
@@ -87,14 +95,6 @@
       "summary": "Before you recommend a change, build a small evidence inventory: Manifests, lockfiles, entry points, and deployable components Verified commands for installing, building, testing, packaging, and running Runtime pins in c",
       "category": "Developer Platform",
       "reading_minutes": 2
-    },
-    {
-      "title": "How Many Websites Use Odoo? 104,967, and Why PostgreSQL Shows Almost the Same Count",
-      "link": "auto/20261125-how-many-websites-use-odoo-104-967-and-why-postgresql-shows-e10c6442.html",
-      "date": "2026-11-25",
-      "summary": "As of November 16, 2026, webatla counts 104,967 websites running Odoo, 0.032% of the 325.8 million websites it tracks. What follows is that count read by someone who builds, hosts or inherits Odoo sites. PostgreSQL and L",
-      "category": "Coding & Community",
-      "reading_minutes": 3
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "timestamp": "2026-12-02T14:25:13.476731+00:00",
+  "timestamp": "2026-12-03T18:48:13.694169+00:00",
   "extractive_engine": {
     "enabled": true,
     "embedding_model_configured": true
@@ -11,10 +11,10 @@
   "selected_candidates": 1,
   "generated_posts": [
     {
-      "title": "Visual Studio Code 1.149",
-      "link": "auto/20261202-visual-studio-code-1-149-ac676207.html",
-      "score": 137.0,
-      "source": "Visual Studio Code",
+      "title": "Comparing the 5 Best LLM Gateways for Routing, Cost Control, & Security",
+      "link": "auto/20261203-comparing-the-5-best-llm-gateways-for-routing-cost-control-s-9b8e6f1d.html",
+      "score": 140.9565,
+      "source": "DEV Community",
       "text_engine": "embedding-mmr"
     }
   ],

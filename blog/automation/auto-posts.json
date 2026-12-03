@@ -1,5 +1,18 @@
 [
   {
+    "title": "Comparing the 5 Best LLM Gateways for Routing, Cost Control, & Security",
+    "date": "2026-12-03",
+    "category": "Coding & Community",
+    "summary": "LiteLLM: Self-hosted, MIT license, per-key budgets and rate limits across 100+ providers. OpenRouter: Hosted, 700+ models, list-price inference plus a 5.5% fee on Standard credit purchases. Best for: Teams that want to self-host the gateway and control budgets per key.",
+    "link": "auto/20261203-comparing-the-5-best-llm-gateways-for-routing-cost-control-s-9b8e6f1d.html",
+    "source_url": "https://dev.to/devstackhub/comparing-the-5-best-llm-gateways-for-routing-cost-control-security-mi3",
+    "source_name": "DEV Community",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 2,
+    "hero_image": "https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdrfripwnp9bigijt0itz.png"
+  },
+  {
     "title": "Visual Studio Code 1.149",
     "date": "2026-12-02",
     "category": "Developer Tools",

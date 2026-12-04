@@ -1,5 +1,17 @@
 [
   {
+    "title": "Python Image Compression Settings for Quality and Bytes in Support APIs",
+    "date": "2026-12-04",
+    "category": "Coding & Community",
+    "summary": "For a hypothetical workload, suppose an approved rendition is 200 KB and is delivered 30 times during a support case. How should ecommerce image compression settings balance quality against delivered bytes? A policy should identify output dimensions, format, transparency behavior, encoder configuration, and the version of the background-removal recipe.",
+    "link": "auto/20261204-python-image-compression-settings-for-quality-and-bytes-in-s-a522077f.html",
+    "source_url": "https://dev.to/kasimirberg5341/python-image-compression-settings-for-quality-and-bytes-in-support-apis-4g51",
+    "source_name": "DEV Community",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3
+  },
+  {
     "title": "Comparing the 5 Best LLM Gateways for Routing, Cost Control, & Security",
     "date": "2026-12-03",
     "category": "Coding & Community",

@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Python Image Compression Settings for Quality and Bytes in Support APIs",
+      "link": "auto/20261204-python-image-compression-settings-for-quality-and-bytes-in-s-a522077f.html",
+      "date": "2026-12-04",
+      "summary": "For a hypothetical workload, suppose an approved rendition is 200 KB and is delivered 30 times during a support case. How should ecommerce image compression settings balance quality against delivered bytes? A policy shou",
+      "category": "Coding & Community",
+      "reading_minutes": 3
+    },
+    {
       "title": "Comparing the 5 Best LLM Gateways for Routing, Cost Control, & Security",
       "link": "auto/20261203-comparing-the-5-best-llm-gateways-for-routing-cost-control-s-9b8e6f1d.html",
       "date": "2026-12-03",
@@ -86,14 +94,6 @@
       "date": "2026-11-27",
       "summary": "First, Ryan sits down with Ivan Burazin, CEO and co-founder of Daytona, to talk about what sandboxes actually are, why the Hugging Face breakout was both alarming and entirely predictable, and why performance—not securit",
       "category": "Coding & Careers",
-      "reading_minutes": 3
-    },
-    {
-      "title": "How I Stopped Building Workflows and Started Building Systems",
-      "link": "auto/20261127-how-i-stopped-building-workflows-and-started-building-system-a7e08a0d.html",
-      "date": "2026-11-27",
-      "summary": "The voice provider changes, the CRM changes, the workflow stays. Notice what is not in that list: there is no step that says \"the AI handles it.\" Every step has a rule, a record, and a next step when it fails. I build fo",
-      "category": "Coding & Community",
       "reading_minutes": 3
     }
   ]

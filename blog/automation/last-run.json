@@ -1,20 +1,20 @@
 {
   "status": "ok",
-  "timestamp": "2026-12-04T14:00:33.685278+00:00",
+  "timestamp": "2026-12-04T23:53:38.723482+00:00",
   "extractive_engine": {
     "enabled": true,
     "embedding_model_configured": true
   },
   "fetched_candidates": 619,
-  "unseen_candidates": 596,
+  "unseen_candidates": 595,
   "blocked_domain_candidates": 11,
   "selected_candidates": 1,
   "generated_posts": [
     {
-      "title": "Closing the knowledge loop",
-      "link": "auto/20261202-closing-the-knowledge-loop-db199a32.html",
-      "score": 133.5164,
-      "source": "Stack Overflow Blog",
+      "title": "Python Image Compression Settings for Quality and Bytes in Support APIs",
+      "link": "auto/20261204-python-image-compression-settings-for-quality-and-bytes-in-s-a522077f.html",
+      "score": 126.9754,
+      "source": "DEV Community",
       "text_engine": "embedding-mmr"
     }
   ],

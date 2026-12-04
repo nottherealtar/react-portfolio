@@ -5,7 +5,7 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
     <language>en-za</language>
-    <lastBuildDate>Thu, 03 Dec 2026 18:49:21 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 14:01:34 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
     <item>
@@ -23,6 +23,14 @@
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <category>Developer Tools</category>
       <description>This week, opt in to smoother scrolling and faster, lighter syntax highlighting, and preview PDFs right in VS Code. GPU rendering in the editor (Experimental) Setting : editor.experimentalGpuAcceleration Open in VS Code Open in VS Code Insiders In this release, you can try an experimental GPU-accelerated renderer that reduces CPU work per frame and keeps scrolling smooth in large or dense editors.</description>
+    </item>
+    <item>
+      <title>Closing the knowledge loop</title>
+      <link>https://www.tarsonlinecafe.work/blog/auto/20261202-closing-the-knowledge-loop-db199a32.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261202-closing-the-knowledge-loop-db199a32.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Coding &amp; Careers</category>
+      <description>We are closing the knowledge loop—empowering developers and agents to capture context in-flow and verify it through Model Context Protocol (MCP). With this release, we're making it effortless to author and push text knowledge back into permission-controlled Scopes without switching tools.</description>
     </item>
     <item>
       <title>Integration Digest for November 2026</title>
@@ -399,14 +407,6 @@
       <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
       <category>Developer Tools</category>
       <description>October kept the Java world busy, with JDK news, fresh tutorials, Kotlin updates, AI experiments, and plenty more from across the wider ecosystem. I believe VOs will change the way we think about and work with data in Java. I could go on and on about the exciting stuff in recent and upcoming Java releases.</description>
-    </item>
-    <item>
-      <title>Beyond code generation: A developer’s guide to agentic engineering</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261106-beyond-code-generation-a-developer-s-guide-to-agentic-engine-5ab88d15.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261106-beyond-code-generation-a-developer-s-guide-to-agentic-engine-5ab88d15.html</guid>
-      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Developer Platform</category>
-      <description>Agents can help you work more efficiently across all of these stages: Plan, Build, Verify, and Observe. You can use Copilot to pull that scattered context into one place, work through the tradeoffs, and turn the decisions into an implementation plan. Build: Move more than one task forward at a time You’re ready to turn that plan into code.</description>
     </item>
   </channel>
 </rss>

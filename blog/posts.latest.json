@@ -17,6 +17,14 @@
       "reading_minutes": 3
     },
     {
+      "title": "Closing the knowledge loop",
+      "link": "auto/20261202-closing-the-knowledge-loop-db199a32.html",
+      "date": "2026-12-02",
+      "summary": "We are closing the knowledge loop—empowering developers and agents to capture context in-flow and verify it through Model Context Protocol (MCP). With this release, we're making it effortless to author and push text know",
+      "category": "Coding & Careers",
+      "reading_minutes": 3
+    },
+    {
       "title": "Integration Digest for November 2026",
       "link": "auto/20261201-integration-digest-for-november-2026-a43f228c.html",
       "date": "2026-12-01",
@@ -86,14 +94,6 @@
       "date": "2026-11-27",
       "summary": "The voice provider changes, the CRM changes, the workflow stays. Notice what is not in that list: there is no step that says \"the AI handles it.\" Every step has a rule, a record, and a next step when it fails. I build fo",
       "category": "Coding & Community",
-      "reading_minutes": 3
-    },
-    {
-      "title": "When AI Writes the Code, What Counts as Evidence?",
-      "link": "auto/20261125-when-ai-writes-the-code-what-counts-as-evidence-48929741.html",
-      "date": "2026-11-25",
-      "summary": "The developer receives changed files and a reassuring summary; the investigation often disappears. When an engineer eventually supplies a verified answer, the system could link that answer to future occurrences of the sa",
-      "category": "Coding & Careers",
       "reading_minutes": 3
     }
   ]

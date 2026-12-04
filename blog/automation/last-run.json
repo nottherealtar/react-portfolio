@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "timestamp": "2026-12-03T18:48:13.694169+00:00",
+  "timestamp": "2026-12-04T14:00:33.685278+00:00",
   "extractive_engine": {
     "enabled": true,
     "embedding_model_configured": true
@@ -11,10 +11,10 @@
   "selected_candidates": 1,
   "generated_posts": [
     {
-      "title": "Comparing the 5 Best LLM Gateways for Routing, Cost Control, & Security",
-      "link": "auto/20261203-comparing-the-5-best-llm-gateways-for-routing-cost-control-s-9b8e6f1d.html",
-      "score": 140.9565,
-      "source": "DEV Community",
+      "title": "Closing the knowledge loop",
+      "link": "auto/20261202-closing-the-knowledge-loop-db199a32.html",
+      "score": 133.5164,
+      "source": "Stack Overflow Blog",
       "text_engine": "embedding-mmr"
     }
   ],

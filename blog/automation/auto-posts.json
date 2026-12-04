@@ -26,6 +26,18 @@
     "hero_image": "https://code.visualstudio.com/assets/updates/1_149/textmate-webassembly-speed-2026120101.webp"
   },
   {
+    "title": "Closing the knowledge loop",
+    "date": "2026-12-02",
+    "category": "Coding & Careers",
+    "summary": "We are closing the knowledge loop—empowering developers and agents to capture context in-flow and verify it through Model Context Protocol (MCP). With this release, we're making it effortless to author and push text knowledge back into permission-controlled Scopes without switching tools.",
+    "link": "auto/20261202-closing-the-knowledge-loop-db199a32.html",
+    "source_url": "https://stackoverflow.blog/2026/12/02/closing-the-knowledge-loop/",
+    "source_name": "Stack Overflow Blog",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3
+  },
+  {
     "title": "Integration Digest for November 2026",
     "date": "2026-12-01",
     "category": "Coding & Community",

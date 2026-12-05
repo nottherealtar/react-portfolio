@@ -1,5 +1,18 @@
 [
   {
+    "title": "Java Annotated Monthly – December 2026",
+    "date": "2026-12-05",
+    "category": "Developer Tools",
+    "summary": "November kept the Java world on its toes, with a security scare that had everyone patching, a fresh IntelliJ IDEA release, more JDK 28 news, new tutorials, Kotlin updates, and plenty of AI experiments. Building with AI Agents: From Idea to Production is a 10-part video series that walks through building an application with AI agents covering Agent Skills, Agent Harness, MCP, and Spec Driven Development.",
+    "link": "auto/20261205-java-annotated-monthly-december-2026-759096ee.html",
+    "source_url": "https://blog.jetbrains.com/idea/2026/12/java-annotated-monthly-december-2026/",
+    "source_name": "JetBrains Blog",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3,
+    "hero_image": "https://blog.jetbrains.com/wp-content/uploads/2026/12/Siva.webp"
+  },
+  {
     "title": "Python Image Compression Settings for Quality and Bytes in Support APIs",
     "date": "2026-12-04",
     "category": "Coding & Community",

@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Java Annotated Monthly – December 2026",
+      "link": "auto/20261205-java-annotated-monthly-december-2026-759096ee.html",
+      "date": "2026-12-05",
+      "summary": "November kept the Java world on its toes, with a security scare that had everyone patching, a fresh IntelliJ IDEA release, more JDK 28 news, new tutorials, Kotlin updates, and plenty of AI experiments. Building with AI A",
+      "category": "Developer Tools",
+      "reading_minutes": 3
+    },
+    {
       "title": "Python Image Compression Settings for Quality and Bytes in Support APIs",
       "link": "auto/20261204-python-image-compression-settings-for-quality-and-bytes-in-s-a522077f.html",
       "date": "2026-12-04",
@@ -86,14 +94,6 @@
       "date": "2026-11-28",
       "summary": "Still, some of the music goes entertainingly hard. Still, there’s a nagging sense that if Rockstar had truly committed to the GBA they might have made something genuinely excellent. Grand Theft Auto: Vice City Stories – ",
       "category": "Gaming & Industry",
-      "reading_minutes": 3
-    },
-    {
-      "title": "Sandboxes, secure inference, and keeping agents from going rogue",
-      "link": "auto/20261127-sandboxes-secure-inference-and-keeping-agents-from-going-rog-de0da3fa.html",
-      "date": "2026-11-27",
-      "summary": "First, Ryan sits down with Ivan Burazin, CEO and co-founder of Daytona, to talk about what sandboxes actually are, why the Hugging Face breakout was both alarming and entirely predictable, and why performance—not securit",
-      "category": "Coding & Careers",
       "reading_minutes": 3
     }
   ]

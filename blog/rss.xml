@@ -5,9 +5,17 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
     <language>en-za</language>
-    <lastBuildDate>Fri, 04 Dec 2026 23:55:07 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 14:18:26 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
+    <item>
+      <title>Java Annotated Monthly – December 2026</title>
+      <link>https://www.tarsonlinecafe.work/blog/auto/20261205-java-annotated-monthly-december-2026-759096ee.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261205-java-annotated-monthly-december-2026-759096ee.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Developer Tools</category>
+      <description>November kept the Java world on its toes, with a security scare that had everyone patching, a fresh IntelliJ IDEA release, more JDK 28 news, new tutorials, Kotlin updates, and plenty of AI experiments. Building with AI Agents: From Idea to Production is a 10-part video series that walks through building an application with AI agents covering Agent Skills, Agent Harness, MCP, and Spec Driven Development.</description>
+    </item>
     <item>
       <title>Python Image Compression Settings for Quality and Bytes in Support APIs</title>
       <link>https://www.tarsonlinecafe.work/blog/auto/20261204-python-image-compression-settings-for-quality-and-bytes-in-s-a522077f.html</link>
@@ -399,14 +407,6 @@
       <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
       <category>Coding &amp; Community</category>
       <description>Memory and Knowledge Systems Hybrid Large Language Model (LLM) systems represent an architectural approach that combines the generative and reasoning capabilities of language models with external knowledge, retrieval mechanisms, persistent memory, and executable tools.</description>
-    </item>
-    <item>
-      <title>Vietnam AI &amp; LLM Daily Briefing (Nov 07, 2026)</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261106-vietnam-ai-llm-daily-briefing-nov-07-2026-e3d4d297.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261106-vietnam-ai-llm-daily-briefing-nov-07-2026-e3d4d297.html</guid>
-      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>A curated synthesis of breaking artificial intelligence developments, localized Vietnamese AI voice assistants on smart displays, regional applied AI centers of excellence, and critical frontier model safety analyses directly shaping Vietnam's tech ecosystem over the past 24 hours (November 07, 2026): 1.</description>
     </item>
   </channel>
 </rss>

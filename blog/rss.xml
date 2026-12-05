@@ -5,7 +5,7 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
     <language>en-za</language>
-    <lastBuildDate>Sat, 05 Dec 2026 14:18:26 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 23:14:47 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
     <item>
@@ -15,6 +15,14 @@
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
       <category>Developer Tools</category>
       <description>November kept the Java world on its toes, with a security scare that had everyone patching, a fresh IntelliJ IDEA release, more JDK 28 news, new tutorials, Kotlin updates, and plenty of AI experiments. Building with AI Agents: From Idea to Production is a 10-part video series that walks through building an application with AI agents covering Agent Skills, Agent Harness, MCP, and Spec Driven Development.</description>
+    </item>
+    <item>
+      <title>Compare Cheap App Logging for Small SaaS Across 2 Owners (Nightly Attribution)</title>
+      <link>https://www.tarsonlinecafe.work/blog/auto/20261205-compare-cheap-app-logging-for-small-saas-across-2-owners-nig-5814c3bc.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261205-compare-cheap-app-logging-for-small-saas-across-2-owners-nig-5814c3bc.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Coding &amp; Community</category>
+      <description>TL;DR: start with hosted structured-log search for a marketplace's nightly pipeline when the job is reconstructing a run and attributing its resource use; choose self-hosted logging when control over the system justifies owning its capacity and on-call obligations.</description>
     </item>
     <item>
       <title>Python Image Compression Settings for Quality and Bytes in Support APIs</title>
@@ -399,14 +407,6 @@
       <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
       <category>Coding &amp; Community</category>
       <description>It is building a music workflow that behaves like the rest of your production system. What does it cost to keep this feature available through both busy and idle periods, including failed attempts, retries, storage, and engineering time? Treat generation as a job, not an HTTP response Audio generation is long-running work.</description>
-    </item>
-    <item>
-      <title>Memory and Knowledge Systems — Ch.05: Hybrid LLM Systems [EN]</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261108-memory-and-knowledge-systems-ch-05-hybrid-llm-systems-en-70fcc1cd.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261108-memory-and-knowledge-systems-ch-05-hybrid-llm-systems-en-70fcc1cd.html</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Memory and Knowledge Systems Hybrid Large Language Model (LLM) systems represent an architectural approach that combines the generative and reasoning capabilities of language models with external knowledge, retrieval mechanisms, persistent memory, and executable tools.</description>
     </item>
   </channel>
 </rss>

@@ -13,6 +13,18 @@
     "hero_image": "https://blog.jetbrains.com/wp-content/uploads/2026/12/Siva.webp"
   },
   {
+    "title": "Compare Cheap App Logging for Small SaaS Across 2 Owners (Nightly Attribution)",
+    "date": "2026-12-05",
+    "category": "Coding & Community",
+    "summary": "TL;DR: start with hosted structured-log search for a marketplace's nightly pipeline when the job is reconstructing a run and attributing its resource use; choose self-hosted logging when control over the system justifies owning its capacity and on-call obligations.",
+    "link": "auto/20261205-compare-cheap-app-logging-for-small-saas-across-2-owners-nig-5814c3bc.html",
+    "source_url": "https://dev.to/elvrythn486209/compare-cheap-app-logging-for-small-saas-across-2-owners-nightly-attribution-7cm",
+    "source_name": "DEV Community",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3
+  },
+  {
     "title": "Python Image Compression Settings for Quality and Bytes in Support APIs",
     "date": "2026-12-04",
     "category": "Coding & Community",

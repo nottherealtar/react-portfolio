@@ -9,6 +9,14 @@
       "reading_minutes": 3
     },
     {
+      "title": "Compare Cheap App Logging for Small SaaS Across 2 Owners (Nightly Attribution)",
+      "link": "auto/20261205-compare-cheap-app-logging-for-small-saas-across-2-owners-nig-5814c3bc.html",
+      "date": "2026-12-05",
+      "summary": "TL;DR: start with hosted structured-log search for a marketplace's nightly pipeline when the job is reconstructing a run and attributing its resource use; choose self-hosted logging when control over the system justifies",
+      "category": "Coding & Community",
+      "reading_minutes": 3
+    },
+    {
       "title": "Python Image Compression Settings for Quality and Bytes in Support APIs",
       "link": "auto/20261204-python-image-compression-settings-for-quality-and-bytes-in-s-a522077f.html",
       "date": "2026-12-04",
@@ -86,14 +94,6 @@
       "date": "2026-11-28",
       "summary": "Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of announcing an operational overhaul, sit with your engineers and ",
       "category": "Coding & Community",
-      "reading_minutes": 3
-    },
-    {
-      "title": "Every GTA game that never came to PC, ranked",
-      "link": "auto/20261128-every-gta-game-that-never-came-to-pc-ranked-b9c48bb0.html",
-      "date": "2026-11-28",
-      "summary": "Still, some of the music goes entertainingly hard. Still, there’s a nagging sense that if Rockstar had truly committed to the GBA they might have made something genuinely excellent. Grand Theft Auto: Vice City Stories – ",
-      "category": "Gaming & Industry",
       "reading_minutes": 3
     }
   ]

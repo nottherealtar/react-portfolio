@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop | TarsOnlineCafe</title>
+  <meta name="description" content="Since then I&#x27;ve shipped three releases that change where the editor runs, what goes into an exported game and how quickly you can inspect scripts in Play.…">
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261206-what-changed-in-nib-from-1-1-0-to-1-2-2-desktop-updates-2d-e-d9398630.html">
+  <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Joshua Coetzer">
+  <meta name="theme-color" content="#050403">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TarsOnlineCafe">
+  <meta property="og:locale" content="en_ZA">
+  <meta property="og:title" content="What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop">
+  <meta property="og:description" content="Since then I&#x27;ve shipped three releases that change where the editor runs, what goes into an exported game and how quickly you can inspect scripts in Play.…">
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/auto/20261206-what-changed-in-nib-from-1-1-0-to-1-2-2-desktop-updates-2d-e-d9398630.html">
+  <meta property="article:published_time" content="2026-12-06T12:00:00.000Z">
+  <meta property="article:author" content="Joshua Coetzer">
+  <meta property="article:section" content="Coding &amp; Community">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop">
+  <meta name="twitter:description" content="Since then I&#x27;ve shipped three releases that change where the editor runs, what goes into an exported game and how quickly you can inspect scripts in Play.…">
+  <meta property="og:image" content="https://www.tarsonlinecafe.work/og-share.png">
+  <meta property="og:image:alt" content="What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop">
+  <meta name="twitter:image" content="https://www.tarsonlinecafe.work/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop", "description": "Since then I've shipped three releases that change where the editor runs, what goes into an exported game and how quickly you can inspect scripts in Play.…", "datePublished": "2026-12-06T12:00:00.000Z", "dateModified": "2026-12-06T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Person", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/logo.png"}}, "image": "https://www.tarsonlinecafe.work/og-share.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20261206-what-changed-in-nib-from-1-1-0-to-1-2-2-desktop-updates-2d-e-d9398630.html"}, "isBasedOn": "https://dev.to/mooradxo/what-changed-in-nib-from-110-to-122-desktop-updates-2d-exports-and-the-script-loop-n6o", "wordCount": 477}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/styles/themes.css">
+  <link rel="stylesheet" href="/styles/site-atmosphere.css">
+  <link rel="stylesheet" href="/styles/nav.css">
+  <link rel="stylesheet" href="/styles/ember-blog.css">
+  <style>
+    /* Article body rhythm — visual chrome is ember-blog.css */
+    .section-intro {
+      font-size: 0.92rem;
+      color: rgba(245, 238, 229, 0.72);
+      margin: -0.35rem 0 1.1rem;
+      line-height: 1.55;
+    }
+    .img-disclaimer {
+      font-size: 0.82rem;
+      color: rgba(245, 238, 229, 0.65);
+      margin: -0.25rem 0 0.85rem;
+    }
+    .figure-grid {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="site-atmosphere" aria-hidden="true">
+    <div class="site-atmosphere__glow site-atmosphere__glow--1"></div>
+    <div class="site-atmosphere__glow site-atmosphere__glow--2"></div>
+    <div class="site-atmosphere__glow site-atmosphere__glow--3"></div>
+    <div class="site-atmosphere__grain"></div>
+  </div>
+  <div id="canvas-container"></div>
+  <nav class="site-nav scrolled" role="navigation" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="TarsOnlineCafe home">
+      <img class="nav-logo-mark" src="/67793100.png" alt="" width="28" height="28" decoding="async" />
+      <span>TarsOnlineCafe</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Portfolio</a></li>
+      <li><a href="/blog/blog.html" class="active">Blog</a></li>
+    </ul>
+    <a href="/#contact" class="nav-cta">Let's Talk →</a>
+    <button type="button" class="nav-hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="nav-mobile-overlay" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="/">Portfolio</a>
+    <a href="/blog/blog.html">Blog</a>
+    <a href="/#contact" class="nav-mobile-cta">Let's Talk →</a>
+  </div>
+
+  <div class="page-bg">
+    <main class="wrap">
+      <article class="article-shell">
+        <div class="eyebrow">Automation brief</div>
+        <div class="meta">
+          <span class="pill">Coding &amp; Community</span>
+          <span class="pill">~2 min read</span>
+          <span>2026-12-06</span>
+          <span>DEV Community</span>
+        </div>
+        <h1>What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop</h1>
+        <p class="lede">Since then I&#x27;ve shipped three releases that change where the editor runs, what goes into an exported game and how quickly you can inspect scripts in Play. 1.2.1 makes the export match the project The export pipeline offers 2D, 3D and full runtime profiles. On NIB Desktop 1.2.1 or later, open Updates and choose Check for updates.</p>
+
+        <h2>Key details from the source</h2>
+        <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
+        <p>The 1.1.0 release focused on the edit, save, reopen and export loop. 1.2.0 puts the editor on the Windows desktop The standalone Windows x64 Desktop Preview arrived alongside the local browser build. The engine gained cascaded directional shadows, local environment probes, multi-floor 3D navigation, 2D tilemaps and collisions, layered character animation and more UI controls.</p>
+        <p>These changes are described in the 1.2.0 notes . For a pure 2D export, the 2D profile leaves out the 3D renderer, terrain and 3D physics payload. The documented sample moved from roughly 1.83 MB gzip for the 1.2.0 runtime to roughly 192 KB gzip for the 1.2.1 pure 2D runtime.</p>
+        <p>Your assets and scripts still determine the size of your game. ES modules also let project scripts share utilities through relative imports. The 2D workflow gained pixel-perfect cameras, bitmap fonts, visible-tile culling and per-texture filtering.</p>
+        <p>Export checks cover Chromium, Firefox and WebKit, including emulated mobile pixel ratios. 1.2.2 shortens the path from code to Play Sync VS Code Types writes nib.d.ts and supplies a project configuration without overwriting an existing jsconfig.json . Nested scripts can hot reload, with an optional Play restart.</p>
+        <p>The Console can take you to the source line, and the live Play inspector lets you change runtime script fields while keeping saved scene values and Undo history intact. For level and HUD work, the Tilemap Brush can paint, fill and pick tiles in the viewport. The UI Designer adds drag-and-resize handles, anchor presets and preview frames for different screen sizes.</p>
+        <p>Mobile web exports also have better safe area handling and iOS Safari audio unlock. KTX2 textures and progressive level preloading are available for games that need them. Windows x64 Desktop Preview for a Windows installation without separate Node.js.</p>
+        <p>Browser Editor ZIP for a local editor with Node.js 22.12+ and desktop Chromium. The Desktop updater reads the signed JSON manifest and runtime package attached to the GitHub release, verifies them, and supports a pre-update project backup and rollback. The release page lists both update files and all download checksums.</p>
+
+
+
+        <h2>Why this matters</h2>
+        <p>The 1.1.0 release focused on the edit, save, reopen and export loop. It highlights where brittle integrations become operational debt as vendors iterate quickly.</p>
+
+        <h2>Operational takeaways</h2>
+        <ul>
+          <li>I develop NIB, a visual 2D and 3D game editor with JavaScript gameplay.</li>
+          <li>These changes are described in the 1.2.0 notes .</li>
+          <li>Export checks cover Chromium, Firefox and WebKit, including emulated mobile pixel ratios.</li>
+        </ul>
+
+        <div class="source-row">
+          <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
+          <a href="https://dev.to/mooradxo/what-changed-in-nib-from-110-to-122-desktop-updates-2d-exports-and-the-script-loop-n6o" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+        </div>
+
+        <a class="back" href="/blog/blog.html">← Back to journal</a>
+      </article>
+    </main>
+  </div>
+  <script defer src="/scripts/site-atmosphere.js"></script>
+  <script defer src="/scripts/nav.js"></script>
+</body>
+</html>

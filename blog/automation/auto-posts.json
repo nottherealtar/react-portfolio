@@ -1,5 +1,17 @@
 [
   {
+    "title": "What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop",
+    "date": "2026-12-06",
+    "category": "Coding & Community",
+    "summary": "Since then I've shipped three releases that change where the editor runs, what goes into an exported game and how quickly you can inspect scripts in Play. 1.2.1 makes the export match the project The export pipeline offers 2D, 3D and full runtime profiles. On NIB Desktop 1.2.1 or later, open Updates and choose Check for updates.",
+    "link": "auto/20261206-what-changed-in-nib-from-1-1-0-to-1-2-2-desktop-updates-2d-e-d9398630.html",
+    "source_url": "https://dev.to/mooradxo/what-changed-in-nib-from-110-to-122-desktop-updates-2d-exports-and-the-script-loop-n6o",
+    "source_name": "DEV Community",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 2
+  },
+  {
     "title": "Java Annotated Monthly – December 2026",
     "date": "2026-12-05",
     "category": "Developer Tools",

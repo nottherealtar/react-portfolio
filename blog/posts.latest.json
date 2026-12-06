@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop",
+      "link": "auto/20261206-what-changed-in-nib-from-1-1-0-to-1-2-2-desktop-updates-2d-e-d9398630.html",
+      "date": "2026-12-06",
+      "summary": "Since then I've shipped three releases that change where the editor runs, what goes into an exported game and how quickly you can inspect scripts in Play. 1.2.1 makes the export match the project The export pipeline offe",
+      "category": "Coding & Community",
+      "reading_minutes": 2
+    },
+    {
       "title": "Java Annotated Monthly – December 2026",
       "link": "auto/20261205-java-annotated-monthly-december-2026-759096ee.html",
       "date": "2026-12-05",
@@ -87,14 +95,6 @@
       "summary": "Why Context-Window Hygiene Matters First Before touching packaging, the core engineering problem we were solving was runaway token burn in agentic coding IDEs: Unbounded file reads: Asking an agent to inspect one functio",
       "category": "Coding & Community",
       "reading_minutes": 4
-    },
-    {
-      "title": "How Do You Introduce DevOps Practices to a Team That's Never Used Them?",
-      "link": "auto/20261128-how-do-you-introduce-devops-practices-to-a-team-that-s-never-43a94b52.html",
-      "date": "2026-11-28",
-      "summary": "Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of announcing an operational overhaul, sit with your engineers and ",
-      "category": "Coding & Community",
-      "reading_minutes": 3
     }
   ]
 }

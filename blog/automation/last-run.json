@@ -1,20 +1,20 @@
 {
   "status": "ok",
-  "timestamp": "2026-12-06T23:19:17.405503+00:00",
+  "timestamp": "2026-12-07T16:56:15.722810+00:00",
   "extractive_engine": {
     "enabled": true,
     "embedding_model_configured": true
   },
   "fetched_candidates": 619,
-  "unseen_candidates": 594,
+  "unseen_candidates": 593,
   "blocked_domain_candidates": 11,
   "selected_candidates": 1,
   "generated_posts": [
     {
-      "title": "Andrew Hulshult, composer for Amid Evil, Dusk, and Doom, has almost 5,000 hours in Hunt: Showdown: 'I feel like I've corrupted most of the New Blood developers'",
-      "link": "auto/20261206-andrew-hulshult-composer-for-amid-evil-dusk-and-doom-has-alm-32d597e0.html",
-      "score": 121.1939,
-      "source": "PC Gamer",
+      "title": "Java vs. Python in Enterprise AI: Cloud APIs, NPU/GPU Drivers, ONNX Runtime, and Laptop Energy",
+      "link": "auto/20261207-java-vs-python-in-enterprise-ai-cloud-apis-npu-gpu-drivers-o-0a5b5070.html",
+      "score": 155.9834,
+      "source": "DEV Community",
       "text_engine": "embedding-mmr"
     }
   ],

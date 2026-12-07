@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Java vs. Python in Enterprise AI: Cloud APIs, NPU/GPU Drivers, ONNX Runtime, and Laptop Energy",
+      "link": "auto/20261207-java-vs-python-in-enterprise-ai-cloud-apis-npu-gpu-drivers-o-0a5b5070.html",
+      "date": "2026-12-07",
+      "summary": "Between 2023 and 2026, thousands of enterprises made an expensive architectural reflex: to add AI features, they stood up a completely separate Python microservice stack ( FastAPI , LangChain , pip / conda , Celery worke",
+      "category": "Coding & Community",
+      "reading_minutes": 4
+    },
+    {
       "title": "What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop",
       "link": "auto/20261206-what-changed-in-nib-from-1-1-0-to-1-2-2-desktop-updates-2d-e-d9398630.html",
       "date": "2026-12-06",
@@ -86,14 +94,6 @@
       "date": "2026-11-29",
       "summary": "Over on the Gaming Leaks and Rumours subreddit there's a three-minute gameplay concept clip for Star Wars: Orca. This was the game EA Vancouver was working on, reusing assets from the previously canceled Star Wars game c",
       "category": "Gaming & Industry",
-      "reading_minutes": 2
-    },
-    {
-      "title": "Corevia vs Laravel vs CodeIgniter vs Symfony: Does PHP Really Need Another Framework?",
-      "link": "auto/20261129-corevia-vs-laravel-vs-codeigniter-vs-symfony-does-php-really-4ad98f7c.html",
-      "date": "2026-11-29",
-      "summary": "PHP already has a mature ecosystem of application frameworks. Yii provides productive application development through features such as Active Record, caching, validation, and official extensions for code generation and b",
-      "category": "Coding & Community",
       "reading_minutes": 2
     }
   ]

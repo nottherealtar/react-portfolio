@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Test Automation Frameworks in 2026: What The Survey Data Shows",
+      "link": "auto/20261207-test-automation-frameworks-in-2026-what-the-survey-data-show-76c2ebf4.html",
+      "date": "2026-12-07",
+      "summary": "This article looks at what test automation frameworks nearly 2,000 people who work on testing actually use. Over three years, the trend is the clearest one in our testing data: Respondents who work on testing · 2024–2026",
+      "category": "Developer Tools",
+      "reading_minutes": 3
+    },
+    {
       "title": "Java vs. Python in Enterprise AI: Cloud APIs, NPU/GPU Drivers, ONNX Runtime, and Laptop Energy",
       "link": "auto/20261207-java-vs-python-in-enterprise-ai-cloud-apis-npu-gpu-drivers-o-0a5b5070.html",
       "date": "2026-12-07",
@@ -87,14 +95,6 @@
       "summary": "What actually goes wrong when an agent fails halfway An agent that does real work is a loop: ask the model what to do, run a tool, add the result, ask again. That makes it worse: retrying the whole task re-runs the steps",
       "category": "Coding & Community",
       "reading_minutes": 3
-    },
-    {
-      "title": "Leaked footage shows an early look at EA's canceled Star Wars game codenamed Orca, which would have reused assets from the previous Star Wars game EA canceled, but was canned in favor of a different Star Wars game, which was then also canceled",
-      "link": "auto/20261129-leaked-footage-shows-an-early-look-at-ea-s-canceled-star-war-ac2ffea3.html",
-      "date": "2026-11-29",
-      "summary": "Over on the Gaming Leaks and Rumours subreddit there's a three-minute gameplay concept clip for Star Wars: Orca. This was the game EA Vancouver was working on, reusing assets from the previously canceled Star Wars game c",
-      "category": "Gaming & Industry",
-      "reading_minutes": 2
     }
   ]
 }

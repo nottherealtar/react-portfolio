@@ -1,5 +1,17 @@
 [
   {
+    "title": "Test Automation Frameworks in 2026: What The Survey Data Shows",
+    "date": "2026-12-07",
+    "category": "Developer Tools",
+    "summary": "This article looks at what test automation frameworks nearly 2,000 people who work on testing actually use. Over three years, the trend is the clearest one in our testing data: Respondents who work on testing · 2024–2026 Playwright doubles, Selenium and Cypress slip Which of the following test frameworks do you use, if any? 20.2% have no automated functional testing at all , and only 18.",
+    "link": "auto/20261207-test-automation-frameworks-in-2026-what-the-survey-data-show-76c2ebf4.html",
+    "source_url": "https://blog.jetbrains.com/teamcity/2026/12/test-automation-frameworks/",
+    "source_name": "JetBrains Blog",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3
+  },
+  {
     "title": "Java vs. Python in Enterprise AI: Cloud APIs, NPU/GPU Drivers, ONNX Runtime, and Laptop Energy",
     "date": "2026-12-07",
     "category": "Coding & Community",

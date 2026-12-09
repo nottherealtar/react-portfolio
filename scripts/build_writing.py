@@ -341,16 +341,16 @@ def render_index(posts: list[dict]) -> None:
     earlier = """
         <article class="card">
           <p class="meta">2024-12-01 · Mathematics</p>
-          <h2><a href="/blog/runge-kutta-4-method.html">Runge-Kutta 4 Method Explorer</a></h2>
-          <p>An older note with an RK4 calculator. Kept for the archive.</p>
+          <h2><a href="/blog/runge-kutta-4-method.html">Seeing an RK4 step</a></h2>
+          <p>A calculator so I can see an RK4 step instead of just reading it.</p>
         </article>
         <article class="card">
           <p class="meta">2024-06-10 · Projects</p>
-          <h2><a href="/blog/job-search-agent.html">Job Search Agent</a></h2>
-          <p>An older note about an open-source job-search tool. Kept for the archive.</p>
+          <h2><a href="/blog/job-search-agent.html">Someone else's job search bot</a></h2>
+          <p>Not my project. Someone else's bot that looks for jobs and drafts a letter.</p>
         </article>
     """
-    description = "Notes I write about this portfolio, client work, and tools I publish."
+    description = "Stuff I actually wrote. The server, a few tools, and the one client site that's live."
     graph = {
         "@context": "https://schema.org",
         "@type": "Blog",

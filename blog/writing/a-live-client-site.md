@@ -1,6 +1,6 @@
 ---
-title: A client site that is already live
-description: What the homepage already says about WeSolveYourProblem, the Cape Town site at solvemyproblem.co.za. Nothing here is new beyond that public page.
+title: The one site you can open today
+description: solvemyproblem.co.za. A Cape Town marketing site I already talk about on the homepage. Jacques likes it. I reply within 24 hours.
 date: 2026-12-08
 tags: work, web
 draft: false
@@ -10,17 +10,14 @@ kicker: Work
 imageAlt: Workbench of kraft paper with a ceramic cup, coffee ring, beans, pencil, screwdriver and index card.
 ---
 
-The work section on the homepage is about one site you can open today: [solvemyproblem.co.za](https://solvemyproblem.co.za/). It is a marketing site for WeSolveYourProblem, a Cape Town agency. The public description on my homepage is email marketing, lead generation, CRM integration, and business automation, built so a visitor can become an enquiry.
+The work section is one site you can open today. [solvemyproblem.co.za](https://solvemyproblem.co.za/). WeSolveYourProblem, a Cape Town agency.
 
-What is already on that page:
+It's a marketing site. Email, leads, CRM, automation. Built so a visitor can ask for a quote instead of bouncing. Services, how the work goes, an FAQ, and the quote forms. Those enquiry paths are for a quote business. The homepage calls them POPIA compliant. It's live.
 
-- It is a multi-page site with services, process, FAQ, and quote request flows.
-- The enquiry paths are for a quote-based business and are described as POPIA-compliant.
-- The service lines on the site are email marketing, automation, and CRM integration.
-- It is in production.
-- The homepage lists three labels beside it: Live, a 24-hour response promise, and POPIA.
-- Jacques Trevor Brown, who owns the company, is quoted on my homepage: "I love the site. It's exactly what I want."
+On my homepage I put Live next to it, a 24 hour response promise, and POPIA. That's the public version.
 
-That is the public account. I am not adding traffic numbers, conversion rates, or a stack I have not already named. The case study page has the same facts and links back to the live site: [WeSolveYourProblem](/work/wesolveyourproblem/).
+Jacques Trevor Brown owns the company. His line, on my homepage, is "I love the site. It's exactly what I want."
 
-If you want something in the same shape, the contact form on the homepage is the path. I reply within 24 hours. That promise is the one already written under the form.
+Same story on the [case study](/work/wesolveyourproblem/). I don't have traffic numbers I'm willing to publish, so this page doesn't grow any.
+
+If you want something in that shape, use the contact form. I reply within 24 hours. That promise is already under the form.

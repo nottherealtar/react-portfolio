@@ -1,6 +1,6 @@
 ---
-title: Cogs for a Red Discord bot
-description: TarsOnlineCogs is a public set of Red DiscordBot cogs. This note only repeats the install lines and cog names published in that repository.
+title: Cogs for my Red bot
+description: Cafe games and a few community tools for Red DiscordBot. One repo add, then load tarscafe.
 date: 2026-12-04
 tags: discord, tools
 draft: false
@@ -10,9 +10,9 @@ kicker: Tools
 imageAlt: Cafe-table diorama of cream, kraft, charcoal and caramel blocks with a game controller and keypad.
 ---
 
-[TarsOnlineCogs](https://github.com/nottherealtar/TarsOnlineCogs) is a public repository of v3 cogs for [Red-DiscordBot](https://github.com/Cog-Creators/Red-DiscordBot). The README says they are by nottherealtar. The line under the title is "Cafe vibes, button games, MEE6-style community tools."
+I run a Red bot, and I wanted it to feel like the cafe, not like a default install. Games, a welcome, the odd community tool. That's [TarsOnlineCogs](https://github.com/nottherealtar/TarsOnlineCogs). v3 cogs, for [Red-DiscordBot](https://github.com/Cog-Creators/Red-DiscordBot).
 
-The quick start in the README is:
+If you already use Red, this is the bit you type:
 
 ```text
 [p]repo add TarsOnlineCafe https://github.com/nottherealtar/TarsOnlineCogs
@@ -21,6 +21,8 @@ The quick start in the README is:
 [p]tarscafe
 ```
 
-A later block names a community pack and these cogs: `serverassistant`, `levelroles`, `giveaways`, `customcommands`, `sticky`, and `tarscafe`. The same page says `serverassistant` covers moderation, anti-spam, autorole, verify, XP, starboard, reaction roles, and polls. `levelroles` assigns roles at level thresholds. `giveaways` is described as button enter, auto-end, and reroll. `cooldownbuddy` is the AFK cog (`/brb`), and the README says not to install a separate `afk` cog.
+There's a community pack next to the games. Moderation, anti-spam, a verify step, XP, starboard, reaction roles, polls. Roles at a level. Giveaways you enter with a button. And an AFK command, `/brb`, from `cooldownbuddy`.
 
-The repository root also contains directories whose names are the cog packages, including `beanduel`, `cafeblackjack`, `cafeslots`, `cafewelcome`, `coffee`, `complimentroulette`, `roasttoast`, `suggestme`, and `thankyou`. I am not describing how each one plays. That would go past the names in the tree.
+Don't also load a separate AFK cog. They step on each other.
+
+I'm not going to describe every game. Blackjack, slots, a bean duel, a roast, a thank-you. You'll see them once it's loaded.

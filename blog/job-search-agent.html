@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Deep Dive: Job Search Agent AI Project | Joshua Coetzer</title>
-  <meta name="description" content="How I read the Job Search Agent project: architecture, the pieces that do the work, and how to run it." />
+  <title>Someone else's job search bot | Joshua Coetzer</title>
+  <meta name="description" content="Not mine. A public Python project that searches jobs and drafts applications. I'm not pasting their code here." />
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/job-search-agent.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Joshua Coetzer" />
   <meta name="theme-color" content="#fffef2" />
-  <meta property="og:title" content="Deep Dive: Job Search Agent AI Project" />
-  <meta property="og:description" content="How I read the Job Search Agent project: architecture, the pieces that do the work, and how to run it." />
+  <meta property="og:title" content="Someone else's job search bot" />
+  <meta property="og:description" content="Not mine. A public Python project that searches jobs and drafts applications. I'm not pasting their code here." />
   <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/job-search-agent.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="TarsOnlineCafe" />
@@ -21,7 +21,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/inter.css" />
   <link rel="stylesheet" href="/styles/paper-blog.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Deep Dive: Job Search Agent AI Project","description":"How I read the Job Search Agent project: architecture, the pieces that do the work, and how to run it.","url":"https://www.tarsonlinecafe.work/blog/job-search-agent.html","datePublished":"2024-06-10","author":{"@type":"Person","name":"Joshua Coetzer","url":"https://www.tarsonlinecafe.work/"},"publisher":{"@type":"Organization","name":"TarsOnlineCafe","url":"https://www.tarsonlinecafe.work/"},"mainEntityOfPage":"https://www.tarsonlinecafe.work/blog/job-search-agent.html","keywords":"AI, Job Search, Automation, Python","inLanguage":"en-ZA"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Someone else's job search bot","description":"Not mine. A public Python project that searches jobs and drafts applications. I'm not pasting their code here.","url":"https://www.tarsonlinecafe.work/blog/job-search-agent.html","datePublished":"2024-06-10","author":{"@type":"Person","name":"Joshua Coetzer","url":"https://www.tarsonlinecafe.work/"},"publisher":{"@type":"Organization","name":"TarsOnlineCafe","url":"https://www.tarsonlinecafe.work/"},"mainEntityOfPage":"https://www.tarsonlinecafe.work/blog/job-search-agent.html","keywords":"AI, Job Search, Automation, Python","inLanguage":"en-ZA"}</script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -35,84 +35,12 @@
   </header>
   <main id="content" class="sheet">
     <p class="kicker"><a href="/blog/blog.html">Blog</a> · 2024-06-10 · AI projects</p>
-    <h1>Deep Dive: Job Search Agent AI Project</h1>
+    <h1>Someone else's job search bot</h1>
     <article>
-<p>I use this note to walk through Job Search Agent, an open-source tool that searches for jobs and drafts applications. The repository is <a href="https://github.com/surapuramakhil-org/Job_search_agent">surapuramakhil-org/Job_search_agent</a>. What follows is the architecture, the core pieces, and how I would run it.</p>
-<h2>What it does</h2>
-<ul>
-<li>It searches for jobs and prepares applications with AI agents.</li>
-<li>The stack named in the project is LangChain, OpenAI, and Streamlit.</li>
-<li>It covers resume parsing, job scraping, and a cover letter written for one role.</li>
-</ul>
-<h2>Installation and setup</h2>
-<p>Clone the repo and install the dependencies:</p>
-<pre><code>git clone https://github.com/surapuramakhil-org/Job_search_agent.git
-cd Job_search_agent
-pip install -r requirements.txt</code></pre>
-<p>Set an OpenAI API key in the environment:</p>
-<pre><code>export OPENAI_API_KEY=your-key-here</code></pre>
-<h2>Core architecture</h2>
-<p>The project is split into agents for scraping, parsing, and applying. The entry point is main.py:</p>
-<pre><code># main.py
-import streamlit as st
-from src.job_search_agent import JobSearchAgent
-
-def main():
-    st.title("Job Search Agent")
-    agent = JobSearchAgent()
-    # UI and logic
-
-if __name__ == "__main__":
-    main()</code></pre>
-<h2>The JobSearchAgent class</h2>
-<p>This class runs the workflow: scrape jobs, parse a resume, then apply.</p>
-<pre><code># src/job_search_agent.py
-class JobSearchAgent:
-    def __init__(self):
-        pass
-
-    def search_jobs(self, query):
-        pass
-
-    def parse_resume(self, resume_path):
-        pass
-
-    def generate_cover_letter(self, job, resume_info):
-        pass</code></pre>
-<h2>Scraping and parsing</h2>
-<p>Job scraping lives in job_scraper.py:</p>
-<pre><code># src/job_scraper.py
-def scrape_jobs(query):
-    # requests and BeautifulSoup against job boards
-    return jobs_list</code></pre>
-<p>Resume parsing uses pdfminer or a similar library:</p>
-<pre><code># src/resume_parser.py
-def parse_resume(resume_path):
-    return resume_info</code></pre>
-<h2>Cover letters</h2>
-<p>The agent asks a LangChain OpenAI model for a letter matched to one job and one resume:</p>
-<pre><code># src/cover_letter_generator.py
-from langchain.llms import OpenAI
-
-def generate_cover_letter(job, resume_info):
-    prompt = f"Write a cover letter for {job['title']} using my resume: {resume_info}"
-    llm = OpenAI()
-    return llm(prompt)</code></pre>
-<h2>Streamlit UI</h2>
-<p>The Streamlit app is where I would upload a resume, type a query, and track applications.</p>
-<pre><code>st.file_uploader("Upload your resume")
-st.text_input("Job search query")
-if st.button("Search and apply"):
-    pass</code></pre>
-<h2>What I would extend</h2>
-<ul>
-<li>Add another job board in job_scraper.py.</li>
-<li>Tighten resume parsing with NLP.</li>
-<li>Connect LinkedIn or another API.</li>
-<li>Give the UI a clearer application log.</li>
-</ul>
-<p>The repository is the place to read the rest and to contribute.</p>
-    </article>
+<p>This one isn't mine. <a href="https://github.com/surapuramakhil-org/Job_search_agent">Job Search Agent</a> is someone else's public project. The idea is a script that looks for jobs and drafts the application.</p>
+<p>Python. A Streamlit window. From what they published, it can scrape listings, read a resume, and ask a model for a cover letter. You'd clone it, install the requirements, and set an OpenAI key.</p>
+<p>I'm not going to paste their files or tell you how I'd extend them. I haven't lived in that code. If you want the detail, it's in their repo.</p>
+</article>
     <p class="actions"><a href="/blog/blog.html">Back to blog</a></p>
   </main>
   <footer class="foot">

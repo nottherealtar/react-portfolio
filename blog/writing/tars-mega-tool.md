@@ -1,6 +1,6 @@
 ---
-title: Tars Mega Tool, a Python console utility
-description: What the public Tars-Mega-Tool repository actually says it is. A Python console utility, with the feature list taken from that README.
+title: Tars Mega Tool
+description: A Windows console I wrote in Python, for the boring machine chores I didn't want to do by hand.
 date: 2026-12-06
 tags: tools, python
 draft: false
@@ -10,13 +10,10 @@ kicker: Tools
 imageAlt: Small charcoal mini PC with an amber status light, ceramic blocks, braided cable and a coffee mug on a paper shelf.
 ---
 
-[Tars-Mega-Tool](https://github.com/nottherealtar/Tars-Mega-Tool) is a public repository under nottherealtar. It is not a fork. The description on the repository is a Python system utility for moving common automation into a command line tool on Windows.
+I got tired of doing the same Windows chores by hand. So I wrote [Tars Mega Tool](https://github.com/nottherealtar/Tars-Mega-Tool).
 
-The README calls it Tars Mega Tool and says it is a Python utility with a console interface. The sections in that README name these areas:
+Python, because I wanted it working in a console, not as some polished app. Windows is the machine I actually point it at. It also notices if it's on Linux or a Mac, so it doesn't just fall over there.
 
-- System performance analysis, memory and resource tools, cleanup routines, and Windows registry and configuration tuning.
-- Privilege handling through Windows UAC, plus OS detection for Windows, Linux, and macOS.
-- A colorized console, an interactive menu, progress indicators, and error messages.
-- A modular layout, logging, batch operations, Ctrl+C handling, and dependency checks.
+It's a menu. You look at what's eating the machine, you clean a bit up, you get out. Coloured text, so I'm not staring at a grey wall of errors. If I hit Ctrl+C it stops, which sounds obvious until a tool doesn't.
 
-I am not adding results, timings, or a user count. Those are not in the README. The source of the list above is the repository itself.
+The repo is public. Not a fork.

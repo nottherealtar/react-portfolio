@@ -1,6 +1,6 @@
 ---
-title: A small Discord rich presence window
-description: TarsActivity is a public Python window for setting a custom Discord rich presence, using pypresence and tkinter. The features below are the ones named in its README.
+title: A small window for my Discord status
+description: I didn't want to edit code every time I changed my Discord status, so I made a little Python window for it.
 date: 2026-12-05
 tags: tools, discord
 draft: false
@@ -10,15 +10,10 @@ kicker: Tools
 imageAlt: Roasted coffee beans flowing in a stream into a charcoal espresso cup on cream paper.
 ---
 
-[TarsActivity](https://github.com/nottherealtar/TarsActivity) is a public repository. It is not a fork. The repository description calls it a simple template for a Python rich presence application. The README title is "Discord Rich Presence GUI".
+Changing a Discord rich presence in code, every time I changed my mind, got old. So I made a window. [TarsActivity](https://github.com/nottherealtar/TarsActivity).
 
-The README says the window is Python, the Discord connection is the `pypresence` library, and the interface is tkinter. It lists these controls:
+Python, because that was the quick path. The window is tkinter, which already comes with Python. Discord itself is `pypresence`. You need Python 3, that library, and `validators`.
 
-- Details, state, images, buttons, timestamps, and party size.
-- URL checks on the buttons.
-- Save and load presets.
-- A client ID field, an update action, and a clear action.
+You run `python RichPresence.py`, put in a client id, fill in the status, and hit update. Details, state, images, buttons, a timestamp, party size. Buttons get a URL check so I don't ship a broken link. Save and load if I don't want to retype it. Clear if I want the status gone.
 
-The run steps in the README are: `python RichPresence.py`, enter a client ID and the status fields, then choose Update Presence. Save Preset and Load Preset keep the current fields. Clear Presence removes the status.
-
-The README lists three requirements: Python 3, `pypresence`, `validators`, and tkinter, which it says ships with Python. It also says pull requests are welcome, and that a large change should start with an issue.
+That's the whole tool.

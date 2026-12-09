@@ -1,63 +1,63 @@
 [
   {
-    "title": "Building this portfolio on paper",
+    "title": "This site, in my own words",
     "date": "2026-12-09",
     "category": "portfolio, web",
-    "summary": "How I built the TarsOnlineCafe homepage: a static page, cream paper, and a hero that stays still on a phone.",
+    "summary": "Cream paper, one amber accent, and a homepage I publish myself. The logo spins. The 3D bit waits.",
     "link": "building-this-portfolio.html",
     "draft": false,
     "automated": false
   },
   {
-    "title": "A client site that is already live",
+    "title": "The one site you can open today",
     "date": "2026-12-08",
     "category": "work, web",
-    "summary": "What the homepage already says about WeSolveYourProblem, the Cape Town site at solvemyproblem.co.za. Nothing here is new beyond that public page.",
+    "summary": "solvemyproblem.co.za. A Cape Town marketing site I already talk about on the homepage. Jacques likes it. I reply within 24 hours.",
     "link": "a-live-client-site.html",
     "draft": false,
     "automated": false
   },
   {
-    "title": "Public tools under nottherealtar",
+    "title": "Tools I've put on GitHub",
     "date": "2026-12-07",
     "category": "tools, github",
-    "summary": "A short list of original public GitHub repositories under nottherealtar, using only each repository's own description. Still a draft until the list is checked.",
+    "summary": "A short list of my own public repos. Still a draft. I want to check each line before this is indexed.",
     "link": "public-tools.html",
     "draft": true,
     "automated": false
   },
   {
-    "title": "Tars Mega Tool, a Python console utility",
+    "title": "Tars Mega Tool",
     "date": "2026-12-06",
     "category": "tools, python",
-    "summary": "What the public Tars-Mega-Tool repository actually says it is. A Python console utility, with the feature list taken from that README.",
+    "summary": "A Windows console I wrote in Python, for the boring machine chores I didn't want to do by hand.",
     "link": "tars-mega-tool.html",
     "draft": false,
     "automated": false
   },
   {
-    "title": "A small Discord rich presence window",
+    "title": "A small window for my Discord status",
     "date": "2026-12-05",
     "category": "tools, discord",
-    "summary": "TarsActivity is a public Python window for setting a custom Discord rich presence, using pypresence and tkinter. The features below are the ones named in its README.",
+    "summary": "I didn't want to edit code every time I changed my Discord status, so I made a little Python window for it.",
     "link": "discord-rich-presence.html",
     "draft": false,
     "automated": false
   },
   {
-    "title": "Cogs for a Red Discord bot",
+    "title": "Cogs for my Red bot",
     "date": "2026-12-04",
     "category": "discord, tools",
-    "summary": "TarsOnlineCogs is a public set of Red DiscordBot cogs. This note only repeats the install lines and cog names published in that repository.",
+    "summary": "Cafe games and a few community tools for Red DiscordBot. One repo add, then load tarscafe.",
     "link": "tarsonline-cogs.html",
     "draft": false,
     "automated": false
   },
   {
-    "title": "What I learned running cafe survival for Java and Bedrock",
+    "title": "Cafe survival, Java and Bedrock",
     "date": "2026-12-03",
     "category": "minecraft, servers",
-    "summary": "Lessons from the TarsOnlineCafe survival server: Paper, a custom items plugin, Geyser and Floodgate crossplay, and the Bedrock 26.60 join break in December 2026.",
+    "summary": "My own survival server. Crossplay works. Bedrock chat stays off on purpose, and Bedrock 26.60 took the door off in December 2026.",
     "link": "cafe-survival-crossplay.html",
     "draft": false,
     "automated": false

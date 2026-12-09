@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Runge-Kutta 4 Method Explorer | Joshua Coetzer</title>
-  <meta name="description" content="I walk through the Runge-Kutta 4 method and keep a calculator on the page for a few ordinary differential equations." />
+  <title>Seeing an RK4 step | Joshua Coetzer</title>
+  <meta name="description" content="I wanted to see a Runge-Kutta step, rather than only reading the formula. Four slopes, then one move. The calculator is on this page." />
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Joshua Coetzer" />
   <meta name="theme-color" content="#fffef2" />
-  <meta property="og:title" content="Runge-Kutta 4 Method Explorer" />
-  <meta property="og:description" content="I walk through the Runge-Kutta 4 method and keep a calculator on the page for a few ordinary differential equations." />
+  <meta property="og:title" content="Seeing an RK4 step" />
+  <meta property="og:description" content="I wanted to see a Runge-Kutta step, rather than only reading the formula. Four slopes, then one move. The calculator is on this page." />
   <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html" />
   <meta property="og:type" content="article" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/inter.css" />
   <link rel="stylesheet" href="/styles/paper-blog.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Runge-Kutta 4 Method Explorer","description":"I walk through the Runge-Kutta 4 method and keep a calculator on the page for a few ordinary differential equations.","url":"https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html","datePublished":"2024-12-01","author":{"@type":"Person","name":"Joshua Coetzer","url":"https://www.tarsonlinecafe.work/"},"mainEntityOfPage":"https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html","keywords":"Runge-Kutta, RK4, Numerical Methods","inLanguage":"en-ZA"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Seeing an RK4 step","description":"I wanted to see a Runge-Kutta step, rather than only reading the formula. Four slopes, then one move. The calculator is on this page.","url":"https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html","datePublished":"2024-12-01","author":{"@type":"Person","name":"Joshua Coetzer","url":"https://www.tarsonlinecafe.work/"},"mainEntityOfPage":"https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html","keywords":"Runge-Kutta, RK4, Numerical Methods","inLanguage":"en-ZA"}</script>
   <style>
     .rk4-grid { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
     @media (min-width: 960px) { .rk4-grid { grid-template-columns: 1.35fr 0.85fr; align-items: start; } }
@@ -67,19 +67,17 @@
   </header>
   <main id="content" class="sheet">
     <p class="kicker"><a href="/blog/blog.html">Blog</a> · 2024-12-01 · Mathematics</p>
-    <h1>Runge-Kutta 4 Method Explorer</h1>
-    <p class="dek">I use this page to walk through the Runge-Kutta 4 method and to try a few ordinary differential equations in the browser.</p>
+    <h1>Seeing an RK4 step</h1>
+    <p class="dek">I wanted to see the step, rather than only reading it. Four slopes, then one move. The calculator is on this page.</p>
     <div class="rk4-grid">
       <section class="rk4-panel">
-        <h2>Theory behind RK4</h2>
-        <h3>What is the Runge-Kutta 4 method?</h3>
-        <p>The Runge-Kutta 4 (RK4) method is a numerical technique for ordinary differential equations. I like it because it sits between a cheap Euler step and a method that is expensive to evaluate.</p>
+        <h2>The step</h2>
+        <p>RK4 is how I step an ordinary differential equation when Euler is too rough and a fancier method is more work than I want. You take four slopes and blend them.</p>
         <div class="equation">
           <p>General form of a first-order ODE:</p>
           <p>\[ \frac{dy}{dt} = f(t, y), \quad y(t_0) = y_0 \]</p>
         </div>
-        <h3>RK4 algorithm</h3>
-        <p>The method takes four slopes, k1 to k4, and combines them:</p>
+        <p>k1 is where you are. k2 and k3 peek at the middle of the step. k4 looks at the end. Then you move.</p>
         <div class="equation">
           <p>\[ k_1 = f(t_n, y_n) \]</p>
           <p>\[ k_2 = f\left(t_n + \frac{h}{2}, y_n + \frac{h}{2}k_1\right) \]</p>
@@ -88,18 +86,11 @@
           <p>\[ y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4) \]</p>
           <p>\( h \) is the step size, and \( t_{n+1} = t_n + h \).</p>
         </div>
-        <h3>Chart</h3>
         <canvas id="rk4Chart" aria-label="RK4 solution compared with the exact solution"></canvas>
-        <h3>Why I use RK4</h3>
-        <ul>
-          <li>Fourth-order accuracy: the local error shrinks like h to the fourth.</li>
-          <li>It stays stable at step sizes where Euler starts to wander.</li>
-          <li>The same step works for a wide set of equations.</li>
-          <li>Four function evaluations is a fair price for that accuracy.</li>
-        </ul>
+        <p>The error shrinks fast as you take smaller steps, and it doesn't wander the way Euler does when the step is a bit big. Four evaluations. That's the price. I think it's fair.</p>
       </section>
       <section class="rk4-panel">
-        <h2>RK4 calculator</h2>
+        <h2>Try it</h2>
         <form class="rk4-fields" id="rk4Form">
           <label>Select ODE example
             <select id="odeSelect">
@@ -147,26 +138,8 @@
         </div>
       </section>
     </div>
-    <h2>Applications and extensions</h2>
-    <h3>Where I have seen it used</h3>
-    <ul>
-      <li>Population models</li>
-      <li>Chemical reaction kinetics</li>
-      <li>Orbital mechanics</li>
-      <li>Circuit analysis</li>
-      <li>Fluid simulations</li>
-      <li>Economic growth models</li>
-    </ul>
-    <h3>What I would read next</h3>
-    <ul>
-      <li>Adaptive step size</li>
-      <li>Higher-order Runge-Kutta methods</li>
-      <li>Implicit Runge-Kutta methods</li>
-      <li>Systems of differential equations</li>
-      <li>Stiff equations</li>
-      <li>Error estimates</li>
-    </ul>
-    <p>Carl Runge and Martin Kutta published the method around 1900.</p>
+    <p>People use this kind of step for populations, circuits, orbits, fluids. I haven't modelled a planet with it. The point of this page is the calculator.</p>
+    <p>Carl Runge and Martin Kutta published the method around 1900. If a step is being stubborn, adaptive step size is the usual next look. Stiff equations want an implicit method. I haven't gone down that road on this page.</p>
     <p class="actions"><a href="/blog/blog.html">Back to blog</a></p>
   </main>
   <footer class="foot">

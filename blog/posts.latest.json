@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Following Crusader King 3's AI controversy, devs of several other Paradox games like Stellaris, Victoria 3 and Afterworld detail how and why they're using it",
+      "link": "auto/20261208-following-crusader-king-3-s-ai-controversy-devs-of-several-o-6fdd4f64.html",
+      "date": "2026-12-08",
+      "summary": "Last week, the director of Crusader Kings 3 admitted to using AI to help write the game's latest DLC . In terms of current usage, it sounds like it's been embedded in various aspects of game development, from bug reporti",
+      "category": "Gaming & PC",
+      "reading_minutes": 4
+    },
+    {
       "title": "Test Automation Frameworks in 2026: What The Survey Data Shows",
       "link": "auto/20261207-test-automation-frameworks-in-2026-what-the-survey-data-show-76c2ebf4.html",
       "date": "2026-12-07",
@@ -87,14 +95,6 @@
       "summary": "🔍 Building an agentic stack in Envoy: routing models, tokens, and MCP Google Cloud outlines Envoy's agentic stack. Each migrated endpoint is now a Zod contract used by zodValidate middleware for requests and a wrapped re",
       "category": "Coding & Community",
       "reading_minutes": 4
-    },
-    {
-      "title": "What happens when your AI agent fails on step 3? Durable execution for agents",
-      "link": "auto/20261130-what-happens-when-your-ai-agent-fails-on-step-3-durable-exec-416d9644.html",
-      "date": "2026-11-30",
-      "summary": "What actually goes wrong when an agent fails halfway An agent that does real work is a loop: ask the model what to do, run a tool, add the result, ask again. That makes it worse: retrying the whole task re-runs the steps",
-      "category": "Coding & Community",
-      "reading_minutes": 3
     }
   ]
 }

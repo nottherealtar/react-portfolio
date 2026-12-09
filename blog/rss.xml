@@ -5,9 +5,17 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
     <language>en-za</language>
-    <lastBuildDate>Tue, 08 Dec 2026 05:41:52 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 02:34:29 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
+    <item>
+      <title>Following Crusader King 3's AI controversy, devs of several other Paradox games like Stellaris, Victoria 3 and Afterworld detail how and why they're using it</title>
+      <link>https://www.tarsonlinecafe.work/blog/auto/20261208-following-crusader-king-3-s-ai-controversy-devs-of-several-o-6fdd4f64.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261208-following-crusader-king-3-s-ai-controversy-devs-of-several-o-6fdd4f64.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Gaming &amp; PC</category>
+      <description>Last week, the director of Crusader Kings 3 admitted to using AI to help write the game's latest DLC . In terms of current usage, it sounds like it's been embedded in various aspects of game development, from bug reporting, game system prototyping, design documentation, and general programming and bug fixing.</description>
+    </item>
     <item>
       <title>Test Automation Frameworks in 2026: What The Survey Data Shows</title>
       <link>https://www.tarsonlinecafe.work/blog/auto/20261207-test-automation-frameworks-in-2026-what-the-survey-data-show-76c2ebf4.html</link>
@@ -399,14 +407,6 @@
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
       <category>Developer Tools</category>
       <description>This release connects Rider more closely with the Godot Editor, improves debugging for Unreal Engine and custom C++ engines, adds support for Unity CoreCLR Players, and introduces new Lua and Verse plugins in Beta. For a lighter, Verse-focused setup, open the generated .code-workspace file.</description>
-    </item>
-    <item>
-      <title>Node.js Document Upload and Signed Download from Private Object Storage for Logistics</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261111-node-js-document-upload-and-signed-download-from-private-obj-1aaf3036.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261111-node-js-document-upload-and-signed-download-from-private-obj-1aaf3036.html</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>An object key can make operational boundaries obvious: The snapshot ID matters more than the filename. A logistics customer can upload several documents named delivery-note.pdf , and a replacement should not silently change the bytes that an earlier audit refers to. It keeps the authorization decision testable and prevents a storage SDK from becoming the place where tenant policy is hidden.</description>
     </item>
   </channel>
 </rss>

@@ -1,5 +1,18 @@
 [
   {
+    "title": "Following Crusader King 3's AI controversy, devs of several other Paradox games like Stellaris, Victoria 3 and Afterworld detail how and why they're using it",
+    "date": "2026-12-08",
+    "category": "Gaming & PC",
+    "summary": "Last week, the director of Crusader Kings 3 admitted to using AI to help write the game's latest DLC . In terms of current usage, it sounds like it's been embedded in various aspects of game development, from bug reporting, game system prototyping, design documentation, and general programming and bug fixing.",
+    "link": "auto/20261208-following-crusader-king-3-s-ai-controversy-devs-of-several-o-6fdd4f64.html",
+    "source_url": "https://www.rockpapershotgun.com/following-crusader-king-3s-ai-controversy-devs-of-several-other-paradox-games-like-stellaris-victoria-3-and-afterworld-detail-how-and-why-theyre-using-it",
+    "source_name": "Rock Paper Shotgun",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 4,
+    "hero_image": "https://assetsio.gnwcdn.com/afterworld-cult.jpg?width=690&quality=85&format=jpg&auto=webp"
+  },
+  {
     "title": "Test Automation Frameworks in 2026: What The Survey Data Shows",
     "date": "2026-12-07",
     "category": "Developer Tools",

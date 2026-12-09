@@ -68,7 +68,7 @@ function MarkImage({ width, height, className, priority = 'nav' }) {
   return (
     <picture>
       <source media="(min-width: 761px)" srcSet={creamMarkWebp} type="image/webp" />
-      <img className={className} src={creamMarkWebp} alt="" width={width} height={height} decoding="async" />
+      <img className={className} src={navMarkWebp} alt="" width={width} height={height} decoding="async" />
     </picture>
   )
 }
@@ -536,103 +536,13 @@ function BrandOrb() {
   )
 }
 
-const heroPosterAlt =
-  'Cream ceramic globe with coffee-stain continents inside a coffee-ring orbit on kraft paper, roast grounds drifting.'
-
-const phonePosterSizes = '(max-width: 760px) 92vw, 640px'
-
-function HeroPoster() {
-  return (
-    <picture className="hero-poster">
-      <source
-        media="(max-width: 760px) and (prefers-reduced-motion: no-preference)"
-        type="image/avif"
-        sizes={phonePosterSizes}
-        srcSet="/media/hero/hero-poster-phone-480.avif 480w, /media/hero/hero-poster-phone-640.avif 640w, /media/hero/hero-poster-phone-720.avif 720w"
-      />
-      <source
-        media="(max-width: 760px) and (prefers-reduced-motion: no-preference)"
-        type="image/webp"
-        sizes={phonePosterSizes}
-        srcSet="/media/hero/hero-poster-phone-480.webp 480w, /media/hero/hero-poster-phone-640.webp 640w, /media/hero/hero-poster-phone-720.webp 720w"
-      />
-      <img
-        alt={heroPosterAlt}
-        width={640}
-        height={480}
-        decoding="async"
-        fetchPriority="high"
-      />
-    </picture>
-  )
-}
-
-function AmbientLoop({ active }) {
-  const ref = useRef(null)
-  useEffect(() => {
-    if (!active || !ref.current) return undefined
-    const video = ref.current
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      video.pause()
-      return undefined
-    }
-    let idleId = 0
-    let timer = 0
-    const start = () => {
-      video.play().catch(() => {})
-    }
-    if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(start, { timeout: 6000 })
-    else timer = window.setTimeout(start, 4000)
-    return () => {
-      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
-      if (timer) window.clearTimeout(timer)
-      video.pause()
-    }
-  }, [active])
-  if (!active) return null
-  return (
-    <video
-      ref={ref}
-      className="hero-ambient"
-      muted
-      playsInline
-      loop
-      preload="none"
-      poster="/media/video/ambient-loop-poster-1280x720.webp"
-      aria-hidden="true"
-    >
-      <source src="/media/video/ambient-loop-1280x720.webm" type="video/webm" />
-      <source src="/media/video/ambient-loop-1280x720.mp4" type="video/mp4" />
-    </video>
-  )
-}
-
 function Hero({ scrollProgress }) {
   const fieldReady = useDeferredField()
-  const [stillLarge, setStillLarge] = useState(false)
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const small = window.matchMedia('(max-width: 760px)').matches
-    const save = Boolean(navigator.connection && navigator.connection.saveData)
-    const mem = navigator.deviceMemory
-    const lowMemory = typeof mem === 'number' && mem > 0 && mem <= 4
-    setStillLarge(!reduce && !small && !save && lowMemory)
-  }, [])
 
   return (
     <section id="hero" className="hero">
       <div className="hero__stage">
         <div className="ember-field ember-field--static" aria-hidden="true" />
-        <HeroPoster />
-        {stillLarge ? (
-          <picture className="hero-poster hero-poster--force">
-            <source srcSet="/media/hero/hero-poster-square-1440x1440.avif" type="image/avif" />
-            <source srcSet="/media/hero/hero-poster-square-1440x1440.webp" type="image/webp" />
-            <img src="/media/hero/hero-poster-square-1440x1440.webp" alt={heroPosterAlt} width={1440} height={1440} decoding="async" />
-          </picture>
-        ) : null}
-        <AmbientLoop active={stillLarge && !fieldReady} />
         {fieldReady ? (
           <Suspense fallback={null}>
             <EmberField scrollProgress={scrollProgress} />

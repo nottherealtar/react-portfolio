@@ -6,7 +6,7 @@
   <title>TypeScript `Exclude` and `Extract` in Depth: Filtering Union Types for Real API Contracts | TarsOnlineCafe</title>
   <meta name="description" content="TypeScript Exclude and Extract in Depth: Filtering Union Types for Real API Contracts Most union type problems stem from treating them as static lists…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260819-typescript-exclude-and-extract-in-depth-filtering-union-type-aff8f76f.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="TypeScript `Exclude` and `Extract` in Depth: Filtering Union Types for Real API Contracts">
   <meta property="og:description" content="TypeScript Exclude and Extract in Depth: Filtering Union Types for Real API Contracts Most union type problems stem from treating them as static lists…">
@@ -223,7 +223,7 @@
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>This article was written with the assistance of AI, under human supervision and review. This article was written with the assistance of AI, under human supervision and review. Teams ship API route handlers that accept internal-only paths in public contexts, event systems that route admin actions to customer callbacks, and database queries that accidentally expose soft-deleted records.</p>
-        <p>The compiler stays silent because these are all valid union members—just in the wrong context. The failure mode here is subtle but expensive. A public API endpoint that accepts &quot;/admin/users&quot; | &quot;/public/users&quot; will happily receive admin routes at runtime.</p>
+        <p>The compiler stays silent because these are all valid union members, just in the wrong context. The failure mode here is subtle but expensive. A public API endpoint that accepts &quot;/admin/users&quot; | &quot;/public/users&quot; will happily receive admin routes at runtime.</p>
         <p>The type system sees no violation because both paths belong to the union. The security audit finds the hole six months later. TypeScript&#x27;s Exclude and Extract utilities solve this by transforming unions at compile time.</p>
         <p>Applied correctly, these primitives turn union types into domain-constrained contracts that fail fast during development. Teams that use Exclude and Extract defensively catch these violations in pull requests, not production incidents. Both utilities operate on unions distributively, applying the condition to each member independently rather than treating the union as a whole.</p>
         <p>When T is a union, the compiler distributes this check across each member, filtering out matches. The practical consequence matters more than the mechanics. When an API defines routes as type AllRoutes = &quot;/admin/delete&quot; | &quot;/admin/create&quot; | &quot;/public/read&quot; | &quot;/public/list&quot; , developers need a way to derive PublicRoutes without manually duplicating subsets.</p>
@@ -254,7 +254,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/jsmanifest/typescript-exclude-and-extract-in-depth-filtering-union-types-for-real-api-contracts-24k3" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/jsmanifest/typescript-exclude-and-extract-in-depth-filtering-union-types-for-real-api-contracts-24k3" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

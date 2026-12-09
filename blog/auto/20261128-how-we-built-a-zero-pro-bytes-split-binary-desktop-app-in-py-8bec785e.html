@@ -7,7 +7,7 @@
   <meta name="description" content="Why Context-Window Hygiene Matters First Before touching packaging, the core engineering problem we were solving was runaway token burn in agentic coding…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261128-how-we-built-a-zero-pro-bytes-split-binary-desktop-app-in-py-8bec785e.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -108,8 +108,8 @@
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>When you ship a commercial Python desktop developer tool, standard single-file packaging ( PyInstaller / Nuitka / cx_Freeze ) has a well-known problem: anyone can unpack your installer in thirty seconds with pyinstxtractor and read every if is_pro: check in plain bytecode. While building Token Czar v2.0 (our local PreToolUse context-window and prompt-cache hygiene guard for Claude Code, Cursor, and Antigravity), we wanted two things that usually fight each other: A 100% free, clean, zero-telemetry Lite desktop app any developer can…</p>
         <p>Here is the exact split-binary architecture we ended up shipping, and the real production edge cases we hit along the way. Full-file overwrites: Emitting an entire 600-line file via write_file(Overwrite=true) instead of a surgical diff hunk wastes output tokens and inflates history. Cold prompt-cache cliffs: Letting a long thread cross a 5-minute TTL boundary or accumulate &gt;165K tokens triggers expensive cache misses on the very next tool call.</p>
-        <p>Our &lt;5 ms local PreToolUse hook intercepts unwindowed reads over 350 lines and returns a compact Python AST symbol map ( Lstart-Lend ) (or 80-line [CHUNK] anchors for JSON/shaders/configs) plus a 50-line header, so the agent jumps straight to the exact function window on its first read. Note: Token Czar is a local context-hygiene tool, not a provider billing cap—always configure hard monthly spend limits directly in your model provider dashboard. Context-reduction percentages vary by repo and workflow.</p>
-        <p>Note: Token Czar is a local context-hygiene tool, not a provider billing cap—always configure hard monthly spend limits directly in your model provider dashboard. Context-reduction percentages vary by repo and workflow. The Zero-Pro-Bytes Split-Binary Architecture Instead of hiding paid features behind a boolean flag, the Free Lite build ( TokenCzar-Setup-v2.0.0.exe ) ships only : The Lite GUI/CLI host ( WebView2 + local hook installer) A 32-byte Ed25519 public verification key ( VERISTRUX_ED25519_PUB_B64 ) Zero Pro modules, zero…</p>
+        <p>Our &lt;5 ms local PreToolUse hook intercepts unwindowed reads over 350 lines and returns a compact Python AST symbol map ( Lstart-Lend ) (or 80-line [CHUNK] anchors for JSON/shaders/configs) plus a 50-line header, so the agent jumps straight to the exact function window on its first read. Note: Token Czar is a local context-hygiene tool, not a provider billing cap, always configure hard monthly spend limits directly in your model provider dashboard. Context-reduction percentages vary by repo and workflow.</p>
+        <p>Note: Token Czar is a local context-hygiene tool, not a provider billing cap, always configure hard monthly spend limits directly in your model provider dashboard. Context-reduction percentages vary by repo and workflow. The Zero-Pro-Bytes Split-Binary Architecture Instead of hiding paid features behind a boolean flag, the Free Lite build ( TokenCzar-Setup-v2.0.0.exe ) ships only : The Lite GUI/CLI host ( WebView2 + local hook installer) A 32-byte Ed25519 public verification key ( VERISTRUX_ED25519_PUB_B64 ) Zero Pro modules, zero…</p>
         <p>When a user activates a paid Pro license key, the app performs a single HTTPS handshake (~400 ms end-to-end): Canonical Ed25519 Verification on Both Sides One subtle pitfall when signing JSON in Cloudflare Workers (JavaScript) and verifying in Python ( cryptography ) is key-order drift. Both sides must serialize identical canonical bytes: Because JSON.stringify in V8 uses no whitespace and json.dumps(..., sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;)) matches it byte-for-byte for flat ASCII payloads, signature verification succeeds…</p>
         <p>eula: &quot;&quot; when a client omits an optional field) returns a 422 RequestValidationError array of Pydantic error objects. Always strip empty keys before forwarding metadata, and explicitly format array detail payloads instead of coercing them with String(detail) (which produces &quot;[object Object]&quot; ). R2 for Sub-1 MiB Native Payloads: For a 143 KB gzipped .pyd artifact, Cloudflare Workers KV handles up to 25 MiB per value, serves globally at the edge, requires no separate object-storage billing setup, and supports native expirationTtl on…</p>
         <p>Try the Free Lite Build or Inspect the Stack Download Token Czar v2.0 Free Lite (Windows x64 .exe , 0 Pro bytes, verified SHA-256): GitHub Releases ( tokenczar-v2.0.0 ) Full Specs, Optional Pro Tier &amp; Legal/Privacy Docs: https://veristrux.com/ MIT Open-Core Prompt-Injection Sanitizer ( iron-veil ): https://github.com/argoness-prime/iron-veil If you&#x27;re building local developer tools or MCP hooks in Python, happy to answer questions about Cython .pyd hot-loading, WebCrypto Ed25519 PKCS#8 wrapping, or PreToolUse AST windowing in the…</p>
@@ -117,18 +117,18 @@
 
 
         <h2>Why this matters</h2>
-        <p>The Zero-Pro-Bytes Split-Binary Architecture Instead of hiding paid features behind a boolean flag, the Free Lite build ( TokenCzar-Setup-v2.0.0.exe ) ships only : The Lite GUI/CLI host ( WebView2 + local hook installer) A 32-byte Ed25519 public verification key ( VERISTRUX_ED25519_PUB_B64 ) Zero Pro modules, zero Pro strings, zero Pro symbols—enforced by an automated zlib-decompression audit stage during build. It helps prioritize where automation budgets and vendor reviews should focus next quarter.</p>
+        <p>The Zero-Pro-Bytes Split-Binary Architecture Instead of hiding paid features behind a boolean flag, the Free Lite build ( TokenCzar-Setup-v2.0.0.exe ) ships only : The Lite GUI/CLI host ( WebView2 + local hook installer) A 32-byte Ed25519 public verification key ( VERISTRUX_ED25519_PUB_B64 ) Zero Pro modules, zero Pro strings, zero Pro symbols, enforced by an automated zlib-decompression audit stage during build. It helps prioritize where automation budgets and vendor reviews should focus next quarter.</p>
 
         <h2>Operational takeaways</h2>
         <ul>
-          <li>Literally zero Pro code bytes inside the free binary—so there is nothing to crack, patch, or decompile out of the free download.</li>
+          <li>Literally zero Pro code bytes inside the free binary, so there is nothing to crack, patch, or decompile out of the free download.</li>
           <li>Our &lt;5 ms local PreToolUse hook intercepts unwindowed reads over 350 lines and returns a compact Python AST symbol map ( Lstart-Lend ) (or 80-line [CHUNK] anchors for…</li>
           <li>R2 for Sub-1 MiB Native Payloads: For a 143 KB gzipped .pyd artifact, Cloudflare Workers KV handles up to 25 MiB per value, serves globally at the edge, requires no separate…</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/argoness-prime/how-we-built-a-zero-pro-bytes-split-binary-desktop-app-in-python-ed25519-cloudflare-workers-kv--1nmo" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/argoness-prime/how-we-built-a-zero-pro-bytes-split-binary-desktop-app-in-python-ed25519-cloudflare-workers-kv--1nmo" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

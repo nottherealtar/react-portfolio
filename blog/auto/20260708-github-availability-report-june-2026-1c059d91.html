@@ -6,7 +6,7 @@
   <title>GitHub availability report: June 2026 | TarsOnlineCafe</title>
   <meta name="description" content="That number is lower than we’d hoped, because we paused the ramp for roughly a month after a stability incident on May 21 made it clear the environment…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260708-github-availability-report-june-2026-1c059d91.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="GitHub availability report: June 2026">
   <meta property="og:description" content="That number is lower than we’d hoped, because we paused the ramp for roughly a month after a stability incident on May 21 made it clear the environment…">
@@ -219,8 +219,8 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>Last month, we added a new section to our monthly reports with updates on GitHub’s availability work and the infrastructure investments behind it. The response and the questions we heard made one thing clear: customers want more of this, not less—including when the news is mixed. The short version of June: We made real structural progress, we paused deliberately when a ramp went sideways, and we missed a target that we’ve now re-baselined.</p>
-        <p>Monolith traffic in Azure peaked at 45% in Central US this month. We restarted the ramp on June 17 with a new per-turnup stability gate that requires the environment to be verifiably healthy before each step up. Going more slowly with more confidence is the right trade—a controlled pause is preferable to relearning the same lessons at higher load.</p>
+        <p>Last month, we added a new section to our monthly reports with updates on GitHub’s availability work and the infrastructure investments behind it. The response and the questions we heard made one thing clear: customers want more of this, not less, including when the news is mixed. The short version of June: We made real structural progress, we paused deliberately when a ramp went sideways, and we missed a target that we’ve now re-baselined.</p>
+        <p>Monolith traffic in Azure peaked at 45% in Central US this month. We restarted the ramp on June 17 with a new per-turnup stability gate that requires the environment to be verifiably healthy before each step up. Going more slowly with more confidence is the right trade, a controlled pause is preferable to relearning the same lessons at higher load.</p>
         <p>Git in Azure grew from 30% to a peak of 43% (HTTP and SSH combined) over the month, and we missed our June target of 50%. We expect Git to plateau near 45% for now because of two deliberate decisions to avoid added user latency: we are waiting on additional vPoP traffic to route to Central US rather than backhauling IAD HUB Git traffic, and we are routing only HTTP for now because SSH has no read/write split at the edge. We continue to prioritize this, but we don’t have a new target to share.</p>
         <p>We’ll keep working as quickly and safely as possible and will report the specific numbers in our next update. Underneath those headline numbers, we made progress that we are particularly excited about. Our new extracted pull requests service, pullsd, is now handling 100% of anonymous pull request reads in production; this traffic is no longer served by the monolith.</p>
         <p>Reposd, our new extracted repository service, became the first extracted service to serve production REST traffic from Azure, ramping to 50% of read traffic before we proactively turned it down for a Redis capacity constraint. There was no incident and no rollback under duress. Our new users service is now offloading roughly 500,000 queries per second at peak from our primary database, with the physical migration of authentication and authorization tables landing in early July.</p>
@@ -242,7 +242,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://github.blog/news-insights/company-news/github-availability-report-june-2026/" target="_blank" rel="noopener noreferrer">GitHub Blog — original article</a>
+          <a href="https://github.blog/news-insights/company-news/github-availability-report-june-2026/" target="_blank" rel="noopener noreferrer">GitHub Blog: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

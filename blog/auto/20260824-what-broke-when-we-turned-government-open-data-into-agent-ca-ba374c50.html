@@ -6,7 +6,7 @@
   <title>What Broke When We Turned Government Open Data Into Agent-Callable Evidence | TarsOnlineCafe</title>
   <meta name="description" content="It is not enough for a production system that has to answer a consequential question next month, after the publisher changes a field, caps a response, moves…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260824-what-broke-when-we-turned-government-open-data-into-agent-ca-ba374c50.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="What Broke When We Turned Government Open Data Into Agent-Callable Evidence">
   <meta property="og:description" content="It is not enough for a production system that has to answer a consequential question next month, after the publisher changes a field, caps a response, moves…">
@@ -219,13 +219,13 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>Government open data looks deceptively easy from a distance. What has to exist between an official government publisher and a software system—or an AI agent—before the result deserves to be called evidence? This post is the practical answer we have reached so far.</p>
+        <p>Government open data looks deceptively easy from a distance. What has to exist between an official government publisher and a software system, or an AI agent, before the result deserves to be called evidence? This post is the practical answer we have reached so far.</p>
         <p>It is not a claim that government data can be made perfectly clean. It is an account of the failure modes we hit, the architecture we adopted, and the boundaries we refuse to erase. A successful HTTP response is not a complete dataset The first serious failure mode is pagination.</p>
         <p>Government-data platforms often impose a maximum record count. A response can be valid JSON, have a 200 status, and still represent only the first page. ArcGIS feature services expose controls such as resultOffset and resultRecordCount , and may signal that a transfer limit was exceeded.</p>
         <p>Socrata datasets similarly support paging and query controls. If a collector ignores those contracts, “the source returned 1,000 rows” can quietly become “the jurisdiction has 1,000 records.” Discover the publisher&#x27;s page limit. Track page count, observed row count, and source-reported totals where available.</p>
         <p>Reject a monitoring baseline when the selected query is capped, partial, or structurally inconsistent. The important product decision is step four. A partial page is useful for exploration, but it cannot prove that a record disappeared between two runs.</p>
         <p>“No match” is not a negative legal conclusion Suppose an address lookup returns no permit record. The selected publisher may not cover the full legal regime. We use an explicit, fail-closed decision vocabulary: This vocabulary is deliberately less dramatic than a binary yes/no result.</p>
-        <p>An API should not manufacture certainty because a consumer wants a Boolean. If a downstream workflow requires a Boolean, the customer should own the policy that maps evidence states to an action—and should preserve the original state for review. Provenance has to survive normalization Normalization is necessary.</p>
+        <p>An API should not manufacture certainty because a consumer wants a Boolean. If a downstream workflow requires a Boolean, the customer should own the policy that maps evidence states to an action, and should preserve the original state for review. Provenance has to survive normalization Normalization is necessary.</p>
         <p>It is also where evidence can lose its identity. We normalize names, addresses, dates, identifiers, and source-specific statuses, but retain enough lineage to answer: Which authority published this record? Which endpoint, file, or dataset did it come from?</p>
 
 
@@ -242,7 +242,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/civicdataforge/what-broke-when-we-turned-government-open-data-into-agent-callable-evidence-1m81" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/civicdataforge/what-broke-when-we-turned-government-open-data-into-agent-callable-evidence-1m81" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

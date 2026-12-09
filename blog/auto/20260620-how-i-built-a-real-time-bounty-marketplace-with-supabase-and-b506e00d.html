@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>How I Built a Real-Time Bounty Marketplace with Supabase and 14-Layer Security at the Edge | TarsOnlineCafe</title>
-  <meta name="description" content="The result is BountyClaimer — a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across…">
+  <meta name="description" content="The result is BountyClaimer: a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260620-how-i-built-a-real-time-bounty-marketplace-with-supabase-and-b506e00d.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How I Built a Real-Time Bounty Marketplace with Supabase and 14-Layer Security at the Edge">
-  <meta property="og:description" content="The result is BountyClaimer — a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across…">
+  <meta property="og:description" content="The result is BountyClaimer: a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across…">
   <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/auto/20260620-how-i-built-a-real-time-bounty-marketplace-with-supabase-and-b506e00d.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="How I Built a Real-Time Bounty Marketplace with Supabase and 14-Layer Security at the Edge">
-  <meta name="twitter:description" content="The result is BountyClaimer — a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across…">
+  <meta name="twitter:description" content="The result is BountyClaimer: a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across…">
   <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How I Built a Real-Time Bounty Marketplace with Supabase and 14-Layer Security at the Edge", "description": "The result is BountyClaimer — a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across…", "datePublished": "2026-06-20T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Organization", "name": "TarsOnlineCafe"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20260620-how-i-built-a-real-time-bounty-marketplace-with-supabase-and-b506e00d.html"}, "isBasedOn": "https://dev.to/kevan_baptiste/how-i-built-a-real-time-bounty-marketplace-with-supabase-and-14-layer-security-at-the-edge-1i58", "wordCount": 652}
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How I Built a Real-Time Bounty Marketplace with Supabase and 14-Layer Security at the Edge", "description": "The result is BountyClaimer: a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across…", "datePublished": "2026-06-20T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Organization", "name": "TarsOnlineCafe"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20260620-how-i-built-a-real-time-bounty-marketplace-with-supabase-and-b506e00d.html"}, "isBasedOn": "https://dev.to/kevan_baptiste/how-i-built-a-real-time-bounty-marketplace-with-supabase-and-14-layer-security-at-the-edge-1i58", "wordCount": 652}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -209,18 +209,18 @@
           <span>DEV Community</span>
         </div>
         <h1>How I Built a Real-Time Bounty Marketplace with Supabase and 14-Layer Security at the Edge</h1>
-        <p class="lede">The result is BountyClaimer — a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across every layer of the stack.</p>
+        <p class="lede">The result is BountyClaimer: a real-time marketplace running on Supabase + Vercel with a security system baked into Edge middleware and scattered across every layer of the stack.</p>
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>I wanted to build a platform where anyone can post a task (a &quot;bounty&quot;), set a reward, and have people complete it with verifiable proof. Think freelance work, but optimized for quick, composable task completion — with proof submission as the core trust mechanism. Backend: Supabase (PostgreSQL, Realtime, Storage, Auth) Security: Custom &quot;Armadillo&quot; system (14 layers) Architecture Pattern: Phoenix Architecture for real-time state consistency Post — A user posts a bounty with a reward and description Claim — Others browse and claim…</p>
-        <p>One pattern I&#x27;m particularly proud of is what I call the Phoenix Architecture — a real-time state management approach that ensures every client sees the same truth without polling. The core idea: instead of each client fetching data and hoping it&#x27;s current, database changes (bounty status updates, proof submissions, claim state transitions) are broadcast out via Supabase Realtime. Every connected client receives the same event stream and updates locally.</p>
-        <p>No polling, no stale data, no &quot;refresh to see new submissions.&quot; Combined with server-side validation in PostgreSQL functions, this means business rules are enforced at the database level and the UI reflects reality immediately. 🛡️ Security at the Edge (The Armadillo System) The most interesting engineering challenge was Armadillo — a layered security system that operates at Vercel&#x27;s Edge network, intercepting every request before it reaches the application. It&#x27;s designed around defense-in-depth: What it checks (at the Edge, before a…</p>
-        <p>Scanner probes, injection attempts, and DDoS patterns are stopped at the network boundary. There&#x27;s also a client-side component that runs in the browser — fingerprinting, behavioral analysis, and monitoring that feeds data back to the system. Between the Edge middleware, the database layer, and the client, no request goes unchecked.</p>
+        <p>I wanted to build a platform where anyone can post a task (a &quot;bounty&quot;), set a reward, and have people complete it with verifiable proof. Think freelance work, but optimized for quick, composable task completion: with proof submission as the core trust mechanism. Backend: Supabase (PostgreSQL, Realtime, Storage, Auth) Security: Custom &quot;Armadillo&quot; system (14 layers) Architecture Pattern: Phoenix Architecture for real-time state consistency Post: A user posts a bounty with a reward and description Claim: Others browse and claim…</p>
+        <p>One pattern I&#x27;m particularly proud of is what I call the Phoenix Architecture: a real-time state management approach that ensures every client sees the same truth without polling. The core idea: instead of each client fetching data and hoping it&#x27;s current, database changes (bounty status updates, proof submissions, claim state transitions) are broadcast out via Supabase Realtime. Every connected client receives the same event stream and updates locally.</p>
+        <p>No polling, no stale data, no &quot;refresh to see new submissions.&quot; Combined with server-side validation in PostgreSQL functions, this means business rules are enforced at the database level and the UI reflects reality immediately. 🛡️ Security at the Edge (The Armadillo System) The most interesting engineering challenge was Armadillo: a layered security system that operates at Vercel&#x27;s Edge network, intercepting every request before it reaches the application. It&#x27;s designed around defense-in-depth: What it checks (at the Edge, before a…</p>
+        <p>Scanner probes, injection attempts, and DDoS patterns are stopped at the network boundary. There&#x27;s also a client-side component that runs in the browser: fingerprinting, behavioral analysis, and monitoring that feeds data back to the system. Between the Edge middleware, the database layer, and the client, no request goes unchecked.</p>
         <p>All critical operations (bounty creation, proof submission, claim settlement) go through PostgreSQL functions. This keeps business logic next to the data and prevents race conditions that could occur with API-layer checks. The pattern is straightforward: validate → execute → return.</p>
-        <p>If validation fails at the database level, no amount of API trickery can bypass it. Fewer initial proof types — Supporting everything (image, video, audio, text) from day one adds complexity. Whitelist static files in middleware early — Static assets like manifest files can accidentally trigger your own security puzzles if you forget to exempt them.</p>
-        <p>Supabase type regeneration — After schema changes, regenerate TypeScript types immediately. Building a marketplace with real money involved means security isn&#x27;t a feature — it&#x27;s the foundation. The Armadillo system started as a simple rate limiter and grew into something much more comprehensive.</p>
-        <p>The Edge middleware approach means attacks are stopped before they consume resources, and the Phoenix Architecture pattern keeps real-time state consistent without complex client-side logic. The platform is live at bountyclaimer.com — I&#x27;d love feedback on the workflow, the architecture, or anything that stands out. Thanks for taking the time to read about my project:)</p>
+        <p>If validation fails at the database level, no amount of API trickery can bypass it. Fewer initial proof types: Supporting everything (image, video, audio, text) from day one adds complexity. Whitelist static files in middleware early: Static assets like manifest files can accidentally trigger your own security puzzles if you forget to exempt them.</p>
+        <p>Supabase type regeneration: After schema changes, regenerate TypeScript types immediately. Building a marketplace with real money involved means security isn&#x27;t a feature: it&#x27;s the foundation. The Armadillo system started as a simple rate limiter and grew into something much more comprehensive.</p>
+        <p>The Edge middleware approach means attacks are stopped before they consume resources, and the Phoenix Architecture pattern keeps real-time state consistent without complex client-side logic. The platform is live at bountyclaimer.com: I&#x27;d love feedback on the workflow, the architecture, or anything that stands out. Thanks for taking the time to read about my project:)</p>
 
 
 
@@ -231,12 +231,12 @@
         <ul>
           <li>No polling, no stale data, no &quot;refresh to see new submissions.&quot; Combined with server-side validation in PostgreSQL functions, this means business rules are enforced at the…</li>
           <li>The Edge middleware approach means attacks are stopped before they consume resources, and the Phoenix Architecture pattern keeps real-time state consistent without complex…</li>
-          <li>The platform is live at bountyclaimer.com — I&#x27;d love feedback on the workflow, the architecture, or anything that stands out.</li>
+          <li>The platform is live at bountyclaimer.com: I&#x27;d love feedback on the workflow, the architecture, or anything that stands out.</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/kevan_baptiste/how-i-built-a-real-time-bounty-marketplace-with-supabase-and-14-layer-security-at-the-edge-1i58" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/kevan_baptiste/how-i-built-a-real-time-bounty-marketplace-with-supabase-and-14-layer-security-at-the-edge-1i58" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

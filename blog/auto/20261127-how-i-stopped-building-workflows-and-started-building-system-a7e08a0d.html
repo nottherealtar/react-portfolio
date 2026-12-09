@@ -7,7 +7,7 @@
   <meta name="description" content="The voice provider changes, the CRM changes, the workflow stays. Notice what is not in that list: there is no step that says &quot;the AI handles it.&quot; Every step…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261127-how-i-stopped-building-workflows-and-started-building-system-a7e08a0d.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -104,14 +104,14 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>I kept shipping workflows that worked in the demo and broke on Monday. That is the short version of the last few months. I built a lot of different things — for clients, for businesses we work with, for our own operations, and a few just to see if an idea could become a working product.</p>
+        <p>I kept shipping workflows that worked in the demo and broke on Monday. That is the short version of the last few months. I built a lot of different things: for clients, for businesses we work with, for our own operations, and a few just to see if an idea could become a working product.</p>
         <p>And the pattern that kept repeating was the same: the workflow was the easy part. This post is the honest version: the architecture I actually use, one system broken down end to end, what breaks in production, and the four checks I run before I call anything done. The architecture I build everything on Every system I build follows the same five layers.</p>
-        <p>I did not invent this in a slide deck — it is what the working systems ended up looking like: The point of the layers: you can swap any one of them without rebuilding the system. Most &quot;AI projects&quot; I see are one layer pretending to be a system. The clearest example is a debt recovery system.</p>
-        <p>The voice agent is the part people ask about. Here is the whole thing: Files come in over FTP and get upserted into Supabase. A scheduler decides what to call and when — do-not-contact rules, permitted hours.</p>
+        <p>I did not invent this in a slide deck: it is what the working systems ended up looking like: The point of the layers: you can swap any one of them without rebuilding the system. Most &quot;AI projects&quot; I see are one layer pretending to be a system. The clearest example is a debt recovery system.</p>
+        <p>The voice agent is the part people ask about. Here is the whole thing: Files come in over FTP and get upserted into Supabase. A scheduler decides what to call and when: do-not-contact rules, permitted hours.</p>
         <p>ElevenLabs runs staged scripts, not one long prompt. Payments go through Twilio Pay keypad capture, so the LLM never sees card digits. The same shape shows up in everything else I built in this period: A &quot;Where Is My Order?&quot; support agent Utility and water company solutions for UK businesses A run of proof of concepts and internal systems Different businesses, same five layers, same rule: if a step cannot fail cleanly, the system is not finished.</p>
-        <p>One study of 85 businesses found 62% of inbound calls go unanswered. It is a system problem — nobody built the capture, the routing, the follow-up and the logging around the phone. A missed call is only a missed call if nothing happens after it.</p>
+        <p>One study of 85 businesses found 62% of inbound calls go unanswered. It is a system problem: nobody built the capture, the routing, the follow-up and the logging around the phone. A missed call is only a missed call if nothing happens after it.</p>
         <p>A name is spelled two ways, an order number is missing a digit, a phone field has a note in it. If your system trusts the input, it breaks on the second day. Validate at the capture layer, not at the AI layer.</p>
-        <p>An agent inventing a time, forgetting a step, or promising something the business cannot do — that costs you a customer. Staged scripts and guardrails exist for this exact reason. Every system needs a clean point where a human takes over.</p>
+        <p>An agent inventing a time, forgetting a step, or promising something the business cannot do: that costs you a customer. Staged scripts and guardrails exist for this exact reason. Every system needs a clean point where a human takes over.</p>
 
         <h2>Images from the source</h2>
         <p class="img-disclaimer">HTTPS thumbnails linked for context; rights remain with the original publisher.</p>
@@ -126,13 +126,13 @@
         <h2>Operational takeaways</h2>
         <ul>
           <li>And the pattern that kept repeating was the same: the workflow was the easy part.</li>
-          <li>It is a system problem — nobody built the capture, the routing, the follow-up and the logging around the phone.</li>
+          <li>It is a system problem: nobody built the capture, the routing, the follow-up and the logging around the phone.</li>
           <li>The fix is the system around the voice.</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/bishal_paul_ai/how-i-stopped-building-workflows-and-started-building-systems-96a" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/bishal_paul_ai/how-i-stopped-building-workflows-and-started-building-systems-96a" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

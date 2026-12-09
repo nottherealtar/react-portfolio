@@ -1,412 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>TarsOnlineCafe Blog — Automation Signals</title>
+    <title>TarsOnlineCafe Blog</title>
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
-    <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
+    <description>Notes from Joshua Coetzer on TarsOnlineCafe: the portfolio, public client work, and tools he publishes.</description>
     <language>en-za</language>
-    <lastBuildDate>Wed, 09 Dec 2026 02:34:29 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 15:56:37 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
     <item>
-      <title>Following Crusader King 3's AI controversy, devs of several other Paradox games like Stellaris, Victoria 3 and Afterworld detail how and why they're using it</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261208-following-crusader-king-3-s-ai-controversy-devs-of-several-o-6fdd4f64.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261208-following-crusader-king-3-s-ai-controversy-devs-of-several-o-6fdd4f64.html</guid>
+      <title>Building this portfolio on paper</title>
+      <link>https://www.tarsonlinecafe.work/blog/building-this-portfolio.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/building-this-portfolio.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <category>portfolio, web</category>
+      <description>How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.</description>
+    </item>
+    <item>
+      <title>A client site that is already live</title>
+      <link>https://www.tarsonlinecafe.work/blog/a-live-client-site.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/a-live-client-site.html</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Gaming &amp; PC</category>
-      <description>Last week, the director of Crusader Kings 3 admitted to using AI to help write the game's latest DLC . In terms of current usage, it sounds like it's been embedded in various aspects of game development, from bug reporting, game system prototyping, design documentation, and general programming and bug fixing.</description>
+      <category>work, web</category>
+      <description>What the homepage already says about WeSolveYourProblem, the Cape Town site at solvemyproblem.co.za. Nothing here is new beyond that public page.</description>
     </item>
     <item>
-      <title>Test Automation Frameworks in 2026: What The Survey Data Shows</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261207-test-automation-frameworks-in-2026-what-the-survey-data-show-76c2ebf4.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261207-test-automation-frameworks-in-2026-what-the-survey-data-show-76c2ebf4.html</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Developer Tools</category>
-      <description>This article looks at what test automation frameworks nearly 2,000 people who work on testing actually use. Over three years, the trend is the clearest one in our testing data: Respondents who work on testing · 2024–2026 Playwright doubles, Selenium and Cypress slip Which of the following test frameworks do you use, if any? 20.2% have no automated functional testing at all , and only 18.</description>
+      <title>Runge-Kutta 4 Method Explorer</title>
+      <link>https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html</guid>
+      <pubDate>Sun, 01 Dec 2024 00:00:00 +0000</pubDate>
+      <category>Mathematics &amp; Programming</category>
+      <description>Interactive exploration of the Runge-Kutta 4 method for solving ordinary differential equations with theory, examples, and live calculator.</description>
     </item>
     <item>
-      <title>Java vs. Python in Enterprise AI: Cloud APIs, NPU/GPU Drivers, ONNX Runtime, and Laptop Energy</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261207-java-vs-python-in-enterprise-ai-cloud-apis-npu-gpu-drivers-o-0a5b5070.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261207-java-vs-python-in-enterprise-ai-cloud-apis-npu-gpu-drivers-o-0a5b5070.html</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Between 2023 and 2026, thousands of enterprises made an expensive architectural reflex: to add AI features, they stood up a completely separate Python microservice stack ( FastAPI , LangChain , pip / conda , Celery workers) next to their existing Java core.</description>
-    </item>
-    <item>
-      <title>What changed in NIB from 1.1.0 to 1.2.2: Desktop updates, 2D exports and the script loop</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261206-what-changed-in-nib-from-1-1-0-to-1-2-2-desktop-updates-2d-e-d9398630.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261206-what-changed-in-nib-from-1-1-0-to-1-2-2-desktop-updates-2d-e-d9398630.html</guid>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Since then I've shipped three releases that change where the editor runs, what goes into an exported game and how quickly you can inspect scripts in Play. 1.2.1 makes the export match the project The export pipeline offers 2D, 3D and full runtime profiles. On NIB Desktop 1.2.1 or later, open Updates and choose Check for updates.</description>
-    </item>
-    <item>
-      <title>Andrew Hulshult, composer for Amid Evil, Dusk, and Doom, has almost 5,000 hours in Hunt: Showdown: 'I feel like I've corrupted most of the New Blood developers'</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261206-andrew-hulshult-composer-for-amid-evil-dusk-and-doom-has-alm-32d597e0.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261206-andrew-hulshult-composer-for-amid-evil-dusk-and-doom-has-alm-32d597e0.html</guid>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Gaming &amp; Industry</category>
-      <description>It's about getting out my frustration just from working in the entertainment industry and also just seeing the world around me." Hulshult took a break from writing albums and scoring gaming's hottest slaughter-fests to give me a guided tour of his Steam library. Doom 2016, I spent a lot of time with.</description>
-    </item>
-    <item>
-      <title>Java Annotated Monthly – December 2026</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261205-java-annotated-monthly-december-2026-759096ee.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261205-java-annotated-monthly-december-2026-759096ee.html</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Developer Tools</category>
-      <description>November kept the Java world on its toes, with a security scare that had everyone patching, a fresh IntelliJ IDEA release, more JDK 28 news, new tutorials, Kotlin updates, and plenty of AI experiments. Building with AI Agents: From Idea to Production is a 10-part video series that walks through building an application with AI agents covering Agent Skills, Agent Harness, MCP, and Spec Driven Development.</description>
-    </item>
-    <item>
-      <title>Compare Cheap App Logging for Small SaaS Across 2 Owners (Nightly Attribution)</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261205-compare-cheap-app-logging-for-small-saas-across-2-owners-nig-5814c3bc.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261205-compare-cheap-app-logging-for-small-saas-across-2-owners-nig-5814c3bc.html</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>TL;DR: start with hosted structured-log search for a marketplace's nightly pipeline when the job is reconstructing a run and attributing its resource use; choose self-hosted logging when control over the system justifies owning its capacity and on-call obligations.</description>
-    </item>
-    <item>
-      <title>Python Image Compression Settings for Quality and Bytes in Support APIs</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261204-python-image-compression-settings-for-quality-and-bytes-in-s-a522077f.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261204-python-image-compression-settings-for-quality-and-bytes-in-s-a522077f.html</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>For a hypothetical workload, suppose an approved rendition is 200 KB and is delivered 30 times during a support case. How should ecommerce image compression settings balance quality against delivered bytes? A policy should identify output dimensions, format, transparency behavior, encoder configuration, and the version of the background-removal recipe.</description>
-    </item>
-    <item>
-      <title>Comparing the 5 Best LLM Gateways for Routing, Cost Control, &amp; Security</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261203-comparing-the-5-best-llm-gateways-for-routing-cost-control-s-9b8e6f1d.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261203-comparing-the-5-best-llm-gateways-for-routing-cost-control-s-9b8e6f1d.html</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>LiteLLM: Self-hosted, MIT license, per-key budgets and rate limits across 100+ providers. OpenRouter: Hosted, 700+ models, list-price inference plus a 5.5% fee on Standard credit purchases. Best for: Teams that want to self-host the gateway and control budgets per key.</description>
-    </item>
-    <item>
-      <title>Visual Studio Code 1.149</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261202-visual-studio-code-1-149-ac676207.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261202-visual-studio-code-1-149-ac676207.html</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Developer Tools</category>
-      <description>This week, opt in to smoother scrolling and faster, lighter syntax highlighting, and preview PDFs right in VS Code. GPU rendering in the editor (Experimental) Setting : editor.experimentalGpuAcceleration Open in VS Code Open in VS Code Insiders In this release, you can try an experimental GPU-accelerated renderer that reduces CPU work per frame and keeps scrolling smooth in large or dense editors.</description>
-    </item>
-    <item>
-      <title>Closing the knowledge loop</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261202-closing-the-knowledge-loop-db199a32.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261202-closing-the-knowledge-loop-db199a32.html</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Careers</category>
-      <description>We are closing the knowledge loop—empowering developers and agents to capture context in-flow and verify it through Model Context Protocol (MCP). With this release, we're making it effortless to author and push text knowledge back into permission-controlled Scopes without switching tools.</description>
-    </item>
-    <item>
-      <title>Integration Digest for November 2026</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261201-integration-digest-for-november-2026-a43f228c.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261201-integration-digest-for-november-2026-a43f228c.html</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>🔍 Building an agentic stack in Envoy: routing models, tokens, and MCP Google Cloud outlines Envoy's agentic stack. Each migrated endpoint is now a Zod contract used by zodValidate middleware for requests and a wrapped res.json for responses.</description>
-    </item>
-    <item>
-      <title>What happens when your AI agent fails on step 3? Durable execution for agents</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261130-what-happens-when-your-ai-agent-fails-on-step-3-durable-exec-416d9644.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261130-what-happens-when-your-ai-agent-fails-on-step-3-durable-exec-416d9644.html</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>What actually goes wrong when an agent fails halfway An agent that does real work is a loop: ask the model what to do, run a tool, add the result, ask again. That makes it worse: retrying the whole task re-runs the steps that already succeeded. Each step has its own timeout and retries.</description>
-    </item>
-    <item>
-      <title>Leaked footage shows an early look at EA's canceled Star Wars game codenamed Orca, which would have reused assets from the previous Star Wars game EA canceled, but was canned in favor of a different Star Wars game, which was then also canceled</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261129-leaked-footage-shows-an-early-look-at-ea-s-canceled-star-war-ac2ffea3.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261129-leaked-footage-shows-an-early-look-at-ea-s-canceled-star-war-ac2ffea3.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Gaming &amp; Industry</category>
-      <description>Over on the Gaming Leaks and Rumours subreddit there's a three-minute gameplay concept clip for Star Wars: Orca. This was the game EA Vancouver was working on, reusing assets from the previously canceled Star Wars game codenamed Ragtag that was developed by Visceral under Amy Hennig's direction. Orca ended up in the trash compactor and EA Vancouver pivoted to a Star Wars Battlefront spin-off codenamed Viking.</description>
-    </item>
-    <item>
-      <title>Corevia vs Laravel vs CodeIgniter vs Symfony: Does PHP Really Need Another Framework?</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261129-corevia-vs-laravel-vs-codeigniter-vs-symfony-does-php-really-4ad98f7c.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261129-corevia-vs-laravel-vs-codeigniter-vs-symfony-does-php-really-4ad98f7c.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>PHP already has a mature ecosystem of application frameworks. Yii provides productive application development through features such as Active Record, caching, validation, and official extensions for code generation and background jobs. Corevia combines traditional application development with a native action-based workflow runtime.</description>
-    </item>
-    <item>
-      <title>How We Built a Zero-Pro-Bytes Split-Binary Desktop App in Python (Ed25519 + Cloudflare Workers KV + Native Cython .pyd)</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261128-how-we-built-a-zero-pro-bytes-split-binary-desktop-app-in-py-8bec785e.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261128-how-we-built-a-zero-pro-bytes-split-binary-desktop-app-in-py-8bec785e.html</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Why Context-Window Hygiene Matters First Before touching packaging, the core engineering problem we were solving was runaway token burn in agentic coding IDEs: Unbounded file reads: Asking an agent to inspect one function in a 1,400-line file frequently dumps 800 lines into active context, then re-bills those tokens on every subsequent turn.</description>
-    </item>
-    <item>
-      <title>How Do You Introduce DevOps Practices to a Team That's Never Used Them?</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261128-how-do-you-introduce-devops-practices-to-a-team-that-s-never-43a94b52.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261128-how-do-you-introduce-devops-practices-to-a-team-that-s-never-43a94b52.html</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Mandating Kubernetes, Terraform, or full test suites on day one overwhelms a team that still deploys via file transfers or manual shell scripts. Instead of announcing an operational overhaul, sit with your engineers and build a value stream map of the existing delivery path, tracing every handoff, approval delay, manual check, and environment inconsistency from an approved pull request to production.</description>
-    </item>
-    <item>
-      <title>Every GTA game that never came to PC, ranked</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261128-every-gta-game-that-never-came-to-pc-ranked-b9c48bb0.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261128-every-gta-game-that-never-came-to-pc-ranked-b9c48bb0.html</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Gaming &amp; Industry</category>
-      <description>Still, some of the music goes entertainingly hard. Still, there’s a nagging sense that if Rockstar had truly committed to the GBA they might have made something genuinely excellent. Grand Theft Auto: Vice City Stories – PSP, PS2, iOS (2006) You know you’re in for a rough ride when there’s pop-in in the opening cutscene.</description>
-    </item>
-    <item>
-      <title>Sandboxes, secure inference, and keeping agents from going rogue</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261127-sandboxes-secure-inference-and-keeping-agents-from-going-rog-de0da3fa.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261127-sandboxes-secure-inference-and-keeping-agents-from-going-rog-de0da3fa.html</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Careers</category>
-      <description>First, Ryan sits down with Ivan Burazin, CEO and co-founder of Daytona, to talk about what sandboxes actually are, why the Hugging Face breakout was both alarming and entirely predictable, and why performance—not security—is what most enterprises are actually buying. What does this mean for the sandboxed methodology of protecting agents from doing whatever they want? Ivan Burazin: It's essentially a VM.</description>
-    </item>
-    <item>
-      <title>How I Stopped Building Workflows and Started Building Systems</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261127-how-i-stopped-building-workflows-and-started-building-system-a7e08a0d.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261127-how-i-stopped-building-workflows-and-started-building-system-a7e08a0d.html</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>The voice provider changes, the CRM changes, the workflow stays. Notice what is not in that list: there is no step that says "the AI handles it." Every step has a rule, a record, and a next step when it fails. I build for what breaks in real life: messy data, dropped calls, missed webhooks.</description>
-    </item>
-    <item>
-      <title>When AI Writes the Code, What Counts as Evidence?</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261125-when-ai-writes-the-code-what-counts-as-evidence-48929741.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261125-when-ai-writes-the-code-what-counts-as-evidence-48929741.html</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Careers</category>
-      <description>The developer receives changed files and a reassuring summary; the investigation often disappears. When an engineer eventually supplies a verified answer, the system could link that answer to future occurrences of the same kind of failure. When a new question is appropriate, the agent's session can provide a better draft than a bare exception string.</description>
-    </item>
-    <item>
-      <title>How to choose the next safe step in application modernization</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261125-how-to-choose-the-next-safe-step-in-application-modernizatio-60ccd11a.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261125-how-to-choose-the-next-safe-step-in-application-modernizatio-60ccd11a.html</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Developer Platform</category>
-      <description>Before you recommend a change, build a small evidence inventory: Manifests, lockfiles, entry points, and deployable components Verified commands for installing, building, testing, packaging, and running Runtime pins in containers, CI workflows, deployment files, and developer tooling External contracts such as APIs, database behavior, file formats, and user workflows End-of-life frameworks and dependencies, with…</description>
-    </item>
-    <item>
-      <title>How Many Websites Use Odoo? 104,967, and Why PostgreSQL Shows Almost the Same Count</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261125-how-many-websites-use-odoo-104-967-and-why-postgresql-shows-e10c6442.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261125-how-many-websites-use-odoo-104-967-and-why-postgresql-shows-e10c6442.html</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>As of November 16, 2026, webatla counts 104,967 websites running Odoo, 0.032% of the 325.8 million websites it tracks. What follows is that count read by someone who builds, hosts or inherits Odoo sites. PostgreSQL and Less: two rows that most likely track Odoo Anyone who filters technology data by database or stylesheet tooling should look at this before trusting the result.</description>
-    </item>
-    <item>
-      <title>Prompt Injection Fixes Need Regression Tests</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261124-prompt-injection-fixes-need-regression-tests-c684a800.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261124-prompt-injection-fixes-need-regression-tests-c684a800.html</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Careers</category>
-      <description>A patched injection could come back after, say, a model upgrade with no change to the prompt. That’s because companies build their security programs in a way that keeps security apart from delivery and doesn’t take into account the stakeholders who ship changes every week, where specialists run an adversarial review once or twice a year, patch whatever that review finds and move on.</description>
-    </item>
-    <item>
-      <title>Ladybird Alpha: How to Test Your Website in a Brand New Browser Engine</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261124-ladybird-alpha-how-to-test-your-website-in-a-brand-new-brows-0b5bf33b.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261124-ladybird-alpha-how-to-test-your-website-in-a-brand-new-brows-0b5bf33b.html</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>The alpha post also asks directly: "If you build websites, try yours in Ladybird and tell us what breaks. Step 1: Install it like untrusted software The alpha post is direct about security: "A new browser gets hacked, over and over, and that's part of the process, so we make no promises about security today." The project's SECURITY.md adds a known limitation.</description>
-    </item>
-    <item>
-      <title>A Developer's Due-Diligence Checklist Before You Hire a Web Agency in India (2026)</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261124-a-developer-s-due-diligence-checklist-before-you-hire-a-web-b203a03f.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261124-a-developer-s-due-diligence-checklist-before-you-hire-a-web-b203a03f.html</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Ask the agency for one of these: A sanitized sample repository from a past project A 30-minute screen-share walkthrough of a codebase Their internal coding standards or linting config Consistent structure â€” components, routes, services and config separated logically. You want deploys to be boring and reproducible. Test their live portfolio sites yourself, on mobile settings.</description>
-    </item>
-    <item>
-      <title>Best GitHub Actions Alternatives in 2026: What 838 Organizations Actually Use</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261123-best-github-actions-alternatives-in-2026-what-838-organizati-6e643611.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261123-best-github-actions-alternatives-in-2026-what-838-organizati-6e643611.html</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Developer Tools</category>
-      <description>We also counted every Actions incident in GitHub’s availability reports for 2026 and followed what developers say about Actions in public discussions. And the most common choice isn’t a replacement at all: 63% of organizations that use GitHub Actions already run a second CI/CD tool next to it. Organizations using GitHub Actions · open answers Why teams keep a second tool next to Actions</description>
-    </item>
-    <item>
-      <title>Lambda Is No Longer Just One Function: 10 AWS Changes Before re:Invent 2026</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261122-lambda-is-no-longer-just-one-function-10-aws-changes-before-7ac07158.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261122-lambda-is-no-longer-just-one-function-10-aws-changes-before-7ac07158.html</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>AWS renamed it on October 12, 2026, and you probably haven't even heard about it. A Lambda function is now three things AWS says it plainly in an AWS Compute Blog post from November 19, 2026 : Lambda now has three form factors: Event Functions, Web Functions and MicroVMs. It's simply a way to run Event Functions on managed EC2 instances in your account, through a so-called capacity provider.</description>
-    </item>
-    <item>
-      <title>Browser Upload Security: Implementing Presigned URLs for Tenant Media Storage</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261122-browser-upload-security-implementing-presigned-urls-for-tena-485e7446.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261122-browser-upload-security-implementing-presigned-urls-for-tena-485e7446.html</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>A presigned URL is the right primitive for browser-to-object-storage uploads, but it is not an authorization system by itself. For a media service backing up many tenants, the effective-cost choice is the one that keeps upload bytes off your application servers while preserving a server-owned tenant boundary.</description>
-    </item>
-    <item>
-      <title>Training Artifact Retention: Node.js Multipart Uploads Explained</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261121-training-artifact-retention-node-js-multipart-uploads-explai-4f3d4b74.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261121-training-artifact-retention-node-js-multipart-uploads-explai-4f3d4b74.html</guid>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>The important design decision is not “which object store has the nicest upload API?” It is whether every artifact has a stable identity, an explicit deletion date, and a record of what happened when deletion or upload was retried. The flow has three storage calls: create a session, upload each part, and complete the session.</description>
-    </item>
-    <item>
-      <title>How to Run Long-Running AI Agents in Production (2026): Runtime Limits, Durable State, and Surviving Restarts and Outages</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261120-how-to-run-long-running-ai-agents-in-production-2026-runtime-ddf6bab3.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261120-how-to-run-long-running-ai-agents-in-production-2026-runtime-ddf6bab3.html</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Run agent replicas in two or more locations, across providers if a provider outage must not stop the agent, and keep checkpoints in a store every location can reach. Production agents need a runtime that does not stop them after a few minutes, a state layer that survives process death, and enough redundancy to stay up through infrastructure failures.</description>
-    </item>
-    <item>
-      <title>API Integration Testing: A Practical Guide to Testing APIs, Databases, and Microservices</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261120-api-integration-testing-a-practical-guide-to-testing-apis-da-340db125.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261120-api-integration-testing-a-practical-guide-to-testing-apis-da-340db125.html</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>API Integration Testing: A Practical Guide to Testing APIs, Databases, and Microservices Modern applications rarely work as standalone systems. Sending the same request and verifying the database record, payment service interaction, and failure handling is API integration testing. Integration testing helps validate how an API behaves when a dependency returns an error, times out, or sends an unexpected response.</description>
-    </item>
-    <item>
-      <title>Top Version Control Tools: What the Data Shows</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261119-top-version-control-tools-what-the-data-shows-6a9f1dee.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261119-top-version-control-tools-what-the-data-shows-6a9f1dee.html</guid>
-      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Developer Tools</category>
-      <description>GitLab ranks second in both groups, but the gap is much smaller among those hosting professional projects there. Share of developers, weighted survey results Source: JetBrains Developer Ecosystem Survey 2026. For a public project, GitHub’s familiarity can be an advantage.</description>
-    </item>
-    <item>
-      <title>Microsoft Ignite 2026: What’s new in Azure, the platform purpose-built for AI</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261117-microsoft-ignite-2026-what-s-new-in-azure-the-platform-purpo-a35ccb41.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261117-microsoft-ignite-2026-what-s-new-in-azure-the-platform-purpo-a35ccb41.html</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Cloud Automation</category>
-      <description>Azure AI core : AI on infrastructure you control. It also gives your teams a path on Azure to build, run, and continuously improve those agents. Ignite session: AI infrastructure from cloud to Edge Azure sets up and tunes the infrastructure for you, so your teams spend less time on configuration and more time moving models and agents into production.</description>
-    </item>
-    <item>
-      <title>Microsoft and Oracle bring agentic AI into flow of enterprise work</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261117-microsoft-and-oracle-bring-agentic-ai-into-flow-of-enterpris-adc72adc.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261117-microsoft-and-oracle-bring-agentic-ai-into-flow-of-enterpris-adc72adc.html</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Cloud Automation</category>
-      <description>Our new integrations let AI agents reason across Oracle’s business-critical data—from finance and supply chain to HR and customer operations—and the work context Microsoft Work IQ understands across meetings, email, documents, and Teams.</description>
-    </item>
-    <item>
-      <title>Maintainers don’t need more AI bug reports. They need fixes.</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261117-maintainers-don-t-need-more-ai-bug-reports-they-need-fixes-aa9ce3de.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261117-maintainers-don-t-need-more-ai-bug-reports-they-need-fixes-aa9ce3de.html</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Developer Platform</category>
-      <description>Anyone pointing a new model at a project should ask its maintainers first and come with fixes, not just findings. Reports and fixes stayed on GitHub, where maintainers already work. The result: Codename MDASH, using Microsoft’s MAI Cyber model, flagged thousands of possible issues across the six projects.</description>
-    </item>
-    <item>
-      <title>Introducing Azure Catalyst agentic modernization and new AI infrastructure innovations</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261117-introducing-azure-catalyst-agentic-modernization-and-new-ai-a64734f2.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261117-introducing-azure-catalyst-agentic-modernization-and-new-ai-a64734f2.html</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Cloud Automation</category>
-      <description>This week, we’re introducing innovations across Microsoft Azure that set a new standard for how the cloud powers AI: expanded AI core capabilities in Azure to build what’s next, and Azure Catalyst, an intelligent agent-led solution to modernize the apps, data, and infrastructure that already run the business.</description>
-    </item>
-    <item>
-      <title>Genesis AI raises $500 million to deploy glove-wearing robots</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261117-genesis-ai-raises-500-million-to-deploy-glove-wearing-robots-04d3ec1b.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261117-genesis-ai-raises-500-million-to-deploy-glove-wearing-robots-04d3ec1b.html</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Tech &amp; Startups</category>
-      <description>To make his case, Xian hosted TechCrunch at Genesis AI’s Silicon Valley facility, where its physical AI model operated a pair of off-the-shelf robotic arms. The startup’s focus on dexterity — the robot’s ability to do stuff with its hands — and gathering the right data to achieve it sets it apart from competitors like Figure or Agility. For truly generalized robotic intelligence, Genesis needs more data.</description>
-    </item>
-    <item>
-      <title>Continuous improvement comes to Microsoft Foundry</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261117-continuous-improvement-comes-to-microsoft-foundry-6e8f62d2.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261117-continuous-improvement-comes-to-microsoft-foundry-6e8f62d2.html</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Cloud Automation</category>
-      <description>Agents on Foundry get better the more you use them. That means you get the right model for the job, while balancing performance, latency, and cost. Foundry: Running and continuously improving agents at scale Once you’ve built your agent, you need a place to run it, govern it, and improve it for all your teams, in every region, alongside hundreds or thousands of other agents.</description>
-    </item>
-    <item>
-      <title>Jordan Belfort’s new AI voice startup, Tone, wants to sell like the ‘Wolf of Wall Street’</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261116-jordan-belfort-s-new-ai-voice-startup-tone-wants-to-sell-lik-98a6b939.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261116-jordan-belfort-s-new-ai-voice-startup-tone-wants-to-sell-lik-98a6b939.html</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Tech &amp; Startups</category>
-      <description>It’s easy to argue the market is already saturated with AI voice startups and technologies, and Tone comes with added risk: Belfort’s co-founder in the business is longtime investor Shervin Pishevar, who has a controversial past of his own. It’s a very unique way of going about building a voice, and it stems from a system of influence and persuasion I’ve been teaching since the late 1980s. One tonality at a time.</description>
-    </item>
-    <item>
-      <title>Freshworks alums raise $53M to take on Salesforce, HubSpot with AI-native CRM</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261116-freshworks-alums-raise-53m-to-take-on-salesforce-hubspot-wit-8cd345b9.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261116-freshworks-alums-raise-53m-to-take-on-salesforce-hubspot-wit-8cd345b9.html</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Tech &amp; Startups</category>
-      <description>Dreamteam co-founder and CEO Anand Venkatraman (pictured above, right) told TechCrunch that he had repeatedly encountered problems with traditional CRM platforms over more than 25 years in enterprise software, including at Salesforce and Freshworks.</description>
-    </item>
-    <item>
-      <title>My Cron Job Returns 200 When Every Fetch Fails</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261115-my-cron-job-returns-200-when-every-fetch-fails-236637f8.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261115-my-cron-job-returns-200-when-every-fetch-fails-236637f8.html</guid>
-      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Layer one: an error reporter. Something pings it every 15 minutes, it fetches new jobs per category, scores them against each user's profile with Claude, and emails the good ones. The post calls this a wrong-but-working failure.</description>
-    </item>
-    <item>
-      <title>The Simulator, Not the Archive: Your AI SRE Learns Somewhere Else</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261114-the-simulator-not-the-archive-your-ai-sre-learns-somewhere-e-2e19e375.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261114-the-simulator-not-the-archive-your-ai-sre-learns-somewhere-e-2e19e375.html</guid>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Machine learning changes incident remediation only when the agent learns from verified outcomes, not from history. An incident archive records one unrepeatable response per failure, so training on it clones what tired humans did. The simulator, not the archive: the follow-up to the harness argument.</description>
-    </item>
-    <item>
-      <title>The AI graveyard: a running list of projects and startups that didn’t make it</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261114-the-ai-graveyard-a-running-list-of-projects-and-startups-tha-7134e7e1.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261114-the-ai-graveyard-a-running-list-of-projects-and-startups-tha-7134e7e1.html</guid>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Tech &amp; Startups</category>
-      <description>Below is a look at some of the most notable AI products, startups, launches, and bets that have shut down, pivoted, or significantly missed expectations. One of the more recent examples was its attempt to turn ChatGPT into a broader “ super app .</description>
-    </item>
-    <item>
-      <title>KubeCon NA 2026 Live: The Identity Crisis of AI Agents and the First Announcements from Salt Lake City</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261114-kubecon-na-2026-live-the-identity-crisis-of-ai-agents-and-th-b5ef433d.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261114-kubecon-na-2026-live-the-identity-crisis-of-ai-agents-and-th-b5ef433d.html</guid>
-      <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>The identity crisis of agents, the integration of MCP into platforms like OpenShift, and the packaged management of agent skills are not fringe topics but the central construction sites for 2027. The coming months will show whether the outlined solution approaches — per-instance identities, versioned skills, and platform-agnostic AI gateways — prove themselves in practice.</description>
-    </item>
-    <item>
-      <title>Security Risks of Deploying Vibe-Coded Apps to Production, and Who Fixes Each One</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261113-security-risks-of-deploying-vibe-coded-apps-to-production-an-951aac30.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261113-security-risks-of-deploying-vibe-coded-apps-to-production-an-951aac30.html</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>The main security concerns with deploying vibe-coded apps to production are code-level flaws the builder never reviewed (injection, broken authorization, insecure defaults), risky dependencies, hardcoded secrets, over-permissive infrastructure, and no record of who changed what.</description>
-    </item>
-    <item>
-      <title>GitHub availability report: October 2026</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261113-github-availability-report-october-2026-126f7948.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261113-github-availability-report-october-2026-126f7948.html</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Developer Platform</category>
-      <description>The short version of October: we added substantial independently scalable Azure capacity and removed several ways that failures could escalate. Actions jobs stayed queued or failed to start because the service that assigns jobs to GitHub-hosted runners stopped working reliably. We traced the failures to the networking issue.</description>
-    </item>
-    <item>
-      <title>Two small models ship in my Markdown editor. Three more didn't.</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261112-two-small-models-ship-in-my-markdown-editor-three-more-didn-22b64f77.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261112-two-small-models-ship-in-my-markdown-editor-three-more-didn-22b64f77.html</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Each model picks one answer from a fixed list, like which language a code block is in. It got 391 suggestions right at 93.8% precision, against 380 at 93.1% for the model already in the app. Marksage is a Markdown editor I built.</description>
-    </item>
-    <item>
-      <title>The Kubernetes Upgrade Trap: A Practical Roadmap to Escape Deprecated APIs, Broken Add-ons, and Endless Delays</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261112-the-kubernetes-upgrade-trap-a-practical-roadmap-to-escape-de-b02ca669.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261112-the-kubernetes-upgrade-trap-a-practical-roadmap-to-escape-de-b02ca669.html</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Applications, Helm charts, operators, admission controllers, networking components, storage drivers, monitoring agents, and automation tools must all support the target version. Let's build a practical roadmap that helps teams stop postponing Kubernetes upgrades and start treating them as regular platform maintenance. For example, a workload might still use an API that Kubernetes deprecated several releases ago.</description>
-    </item>
-    <item>
-      <title>Rider 2026.3 for Game Development: Lua and Verse Plugins, Better C++ Debugging, and Closer Godot Integration</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261111-rider-2026-3-for-game-development-lua-and-verse-plugins-bett-5438e536.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261111-rider-2026-3-for-game-development-lua-and-verse-plugins-bett-5438e536.html</guid>
-      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Developer Tools</category>
-      <description>This release connects Rider more closely with the Godot Editor, improves debugging for Unreal Engine and custom C++ engines, adds support for Unity CoreCLR Players, and introduces new Lua and Verse plugins in Beta. For a lighter, Verse-focused setup, open the generated .code-workspace file.</description>
+      <title>Deep Dive: Job Search Agent AI Project</title>
+      <link>https://www.tarsonlinecafe.work/blog/job-search-agent.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/job-search-agent.html</guid>
+      <pubDate>Mon, 10 Jun 2024 00:00:00 +0000</pubDate>
+      <category>AI News &amp; Projects</category>
+      <description>A detailed breakdown of the Job Search Agent AI project: architecture, code, and how it automates job hunting.</description>
     </item>
   </channel>
 </rss>

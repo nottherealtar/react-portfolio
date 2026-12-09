@@ -7,7 +7,7 @@
   <meta name="description" content="When a WAF can identify characteristics of HTTP requests that exploit a particular vulnerability, a rule may block those requests and buy time until the…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261030-waf-is-useful-but-it-does-not-provide-complete-protection-wh-91a39033.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -108,9 +108,9 @@
         <p>There Are Boundaries to What a WAF Can Protect Because a WAF operates at the entry point for web traffic, it can be effective against attacks that can be identified from the contents of that traffic. However, determining whether an application&#x27;s internal processing is correct, whether a logged-in user is entitled to access particular data, or whether a server or middleware component has an underlying weakness is not the WAF&#x27;s role. Virtual Patching Is Not a Substitute for a Permanent Fix This does not mean that a WAF can never…</p>
         <p>This approach is known as virtual patching . However, virtual patching does not fix vulnerable code. It is effective only against attack patterns that the WAF can recognize in traffic it inspects.</p>
         <p>If an attacker changes the attack method or input format, or uses a route that bypasses the WAF, the protection may no longer apply. OWASP also explains that virtual patching should be used alongside permanent code remediation, and that the possibility of bypass must be evaluated. [2] A WAF is therefore not a mechanism that makes vulnerability remediation unnecessary.</p>
-        <p>It can serve as a temporary risk-reduction measure when an update or code change takes time, but the organization must still establish a deadline and assign an owner for the permanent fix. Attacks That Look Like Legitimate Traffic Are Difficult for a WAF to Recognize Attacks targeting websites and APIs do not always involve malicious strings or obviously abnormal requests. An attacker may register and log in just like an ordinary user, obtain a legitimate session, and then call APIs directly—without going through the normal website…</p>
+        <p>It can serve as a temporary risk-reduction measure when an update or code change takes time, but the organization must still establish a deadline and assign an owner for the permanent fix. Attacks That Look Like Legitimate Traffic Are Difficult for a WAF to Recognize Attacks targeting websites and APIs do not always involve malicious strings or obviously abnormal requests. An attacker may register and log in just like an ordinary user, obtain a legitimate session, and then call APIs directly, without going through the normal website…</p>
         <p>The term “site-based attack” does not identify a single, clearly defined attack method. In this article, we use the more concrete term “legitimate-looking API abuse” to describe this class of threats. It is not one specific technique; it can include authorization flaws in authenticated APIs, automation of business workflows, misuse of sessions, and related issues.</p>
-        <p>An attacker registers an account and logs in just like an ordinary user. Using the legitimate logged-in session, the attacker examines API requests that a browser sends during normal use. The attacker changes values in the requests—such as order numbers, customer IDs, or reservation numbers—or directly calls APIs that are not exposed through the normal user interface.</p>
+        <p>An attacker registers an account and logs in just like an ordinary user. Using the legitimate logged-in session, the attacker examines API requests that a browser sends during normal use. The attacker changes values in the requests, such as order numbers, customer IDs, or reservation numbers, or directly calls APIs that are not exposed through the normal user interface.</p>
         <p>If the server does not adequately verify authorization, the attacker may retrieve another user&#x27;s information or perform an action that should not be permitted. The attacker automates or repeats the same operations at scale, potentially harvesting information, occupying reservation slots, buying up inventory, or abusing points and coupons. In this situation, the HTTP requests may be correctly formatted and accompanied by a valid logged-in session.</p>
 
         <h2>Images from the source</h2>
@@ -126,13 +126,13 @@
         <h2>Operational takeaways</h2>
         <ul>
           <li>It is not one specific technique; it can include authorization flaws in authenticated APIs, automation of business workflows, misuse of sessions, and related issues.</li>
-          <li>The attacker changes values in the requests—such as order numbers, customer IDs, or reservation numbers—or directly calls APIs that are not exposed through the normal user…</li>
+          <li>The attacker changes values in the requests, such as order numbers, customer IDs, or reservation numbers, or directly calls APIs that are not exposed through the normal user…</li>
           <li>From the WAF&#x27;s perspective, the traffic may look like an ordinary user calling a legitimate API.</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/nabbisen/waf-is-useful-but-it-does-not-provide-complete-protection-what-executives-and-managers-need-to-49lm" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/nabbisen/waf-is-useful-but-it-does-not-provide-complete-protection-what-executives-and-managers-need-to-49lm" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

@@ -6,7 +6,7 @@
   <title>Distributed Tracing for LLM Agents: When MCP Makes Tool Calls Observable | TarsOnlineCafe</title>
   <meta name="description" content="In practice, many incidents live in the action layer : a downstream API that time out, a tool that returns a business error inside a successful RPC, a…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260524-distributed-tracing-for-llm-agents-when-mcp-makes-tool-calls-a8c1033a.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Distributed Tracing for LLM Agents: When MCP Makes Tool Calls Observable">
   <meta property="og:description" content="In practice, many incidents live in the action layer : a downstream API that time out, a tool that returns a business error inside a successful RPC, a…">
@@ -219,30 +219,30 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>How application observability extends to stochastic agent loops — and why the tool boundary matters. Production failures in LLM systems are often misattributed to the model. Standard logs capture completions; they rarely preserve the causal chain decision → tool invocation → observation → next decision .</p>
-        <p>It compares classic APM to agent telemetry , explains how the Model Context Protocol (MCP) gives observability a stable integration point, and points to a minimal reference stack (OpenTelemetry, optional Logfire, Jaeger) where host and tool server share one trace_id . Reference implementation: github.com/ekb-dev-ai/mcp-trace-demo LLM telemetry vs classic APM — and what MCP transfers Classic APM assumes a largely deterministic call graph : a request enters a service, fans out to databases and queues, each hop becomes a span with…</p>
+        <p>How application observability extends to stochastic agent loops: and why the tool boundary matters. Production failures in LLM systems are often misattributed to the model. Standard logs capture completions; they rarely preserve the causal chain decision → tool invocation → observation → next decision .</p>
+        <p>It compares classic APM to agent telemetry , explains how the Model Context Protocol (MCP) gives observability a stable integration point, and points to a minimal reference stack (OpenTelemetry, optional Logfire, Jaeger) where host and tool server share one trace_id . Reference implementation: github.com/ekb-dev-ai/mcp-trace-demo LLM telemetry vs classic APM: and what MCP transfers Classic APM assumes a largely deterministic call graph : a request enters a service, fans out to databases and queues, each hop becomes a span with…</p>
         <p>OpenTelemetry succeeded because that graph is finite and repeatable across deployments. Execution is a loop , not a handler: the runtime may call a language model, parse a structured action, invoke an external capability, append the result to context, and repeat. The expensive and risky steps are inference (variable latency, token cost) and side effects (tools, APIs, subprocesses).</p>
-        <p>A trace that only wraps “the agent” or only logs final text cannot answer operational questions such as: which tool ran, with what arguments, how long it took, and whether the failure was transport-level or semantic. Two partial fixes are common and both are incomplete: Completion logging — auditable, but detached from tool causality. A single root span around the agent — one box in Jaeger, no visibility into the tool subprocess or remote server.</p>
+        <p>A trace that only wraps “the agent” or only logs final text cannot answer operational questions such as: which tool ran, with what arguments, how long it took, and whether the failure was transport-level or semantic. Two partial fixes are common and both are incomplete: Completion logging: auditable, but detached from tool causality. A single root span around the agent: one box in Jaeger, no visibility into the tool subprocess or remote server.</p>
         <p>What is needed is the same abstraction microservices already use: distributed tracing across process boundaries, with LLM-specific spans nested inside. MCP does not replace OpenTelemetry; it defines where the tool boundary sits. The protocol specifies discovery, typed tool schemas, and invocation ( tools/call ).</p>
-        <p>SEP-414 allows W3C trace context in params._meta , so propagation can cross stdio pipes or HTTP the way it crosses service meshes. An MCP server—whether a local subprocess or a remote host—is observability-wise a peer service : its own service.name , its own spans, joinable to the host via trace_id . The host records orchestration and model rounds; the server records tool execution; exporters merge them into one waterfall.</p>
-        <p>In short: HTTP gave APM a stable wire format for service-to-service calls; MCP gives APM a stable wire format for model-to-tool calls . The agent loop stays stochastic; the act step becomes inspectable. Without tying this to any particular domain, a minimal useful trace for one agent run typically includes: The operational payoff is attribution : distinguish “bad reasoning” from “slow dependency” from “tool returned an error payload the model misread.” Architecture pattern (host + MCP server) Host process — agent framework, model…</p>
-        <p>Tool process — MCP server exposing one or more tools. Transport — often stdio (subprocess with JSON-RPC on stdin/stdout) or HTTP for remote servers. Backend — OTLP to Jaeger, Grafana Tempo, Logfire, etc.</p>
+        <p>SEP-414 allows W3C trace context in params._meta , so propagation can cross stdio pipes or HTTP the way it crosses service meshes. An MCP server, whether a local subprocess or a remote host, is observability-wise a peer service : its own service.name , its own spans, joinable to the host via trace_id . The host records orchestration and model rounds; the server records tool execution; exporters merge them into one waterfall.</p>
+        <p>In short: HTTP gave APM a stable wire format for service-to-service calls; MCP gives APM a stable wire format for model-to-tool calls . The agent loop stays stochastic; the act step becomes inspectable. Without tying this to any particular domain, a minimal useful trace for one agent run typically includes: The operational payoff is attribution : distinguish “bad reasoning” from “slow dependency” from “tool returned an error payload the model misread.” Architecture pattern (host + MCP server) Host process: agent framework, model…</p>
+        <p>Tool process: MCP server exposing one or more tools. Transport: often stdio (subprocess with JSON-RPC on stdin/stdout) or HTTP for remote servers. Backend: OTLP to Jaeger, Grafana Tempo, Logfire, etc.</p>
 
 
 
         <h2>Why this matters</h2>
-        <p>Tool process — MCP server exposing one or more tools. It is a useful datapoint for how AI-assisted engineering and operations are converging in production. It highlights where brittle integrations become operational debt as vendors iterate quickly.</p>
+        <p>Tool process: MCP server exposing one or more tools. It is a useful datapoint for how AI-assisted engineering and operations are converging in production. It highlights where brittle integrations become operational debt as vendors iterate quickly.</p>
 
         <h2>Operational takeaways</h2>
         <ul>
-          <li>Reference implementation: github.com/ekb-dev-ai/mcp-trace-demo LLM telemetry vs classic APM — and what MCP transfers Classic APM assumes a largely deterministic call graph : a…</li>
+          <li>Reference implementation: github.com/ekb-dev-ai/mcp-trace-demo LLM telemetry vs classic APM: and what MCP transfers Classic APM assumes a largely deterministic call graph : a…</li>
           <li>Without tying this to any particular domain, a minimal useful trace for one agent run typically includes: The operational payoff is attribution : distinguish “bad reasoning”…</li>
-          <li>Tool code can add business spans beneath the MCP handle span—latency, domain errors, structured attributes—without changing the protocol: Distinguish RPC success + business…</li>
+          <li>Tool code can add business spans beneath the MCP handle span, latency, domain errors, structured attributes, without changing the protocol: Distinguish RPC success + business…</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/ekb-dev/distributed-tracing-for-llm-agents-when-mcp-makes-tool-calls-observable-54gb" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/ekb-dev/distributed-tracing-for-llm-agents-when-mcp-makes-tool-calls-observable-54gb" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

@@ -7,7 +7,7 @@
   <meta name="description" content="Here is a dated, method-transparent look at what the most popular MCP servers actually say and ship. the breaking 2026-07-28 revision (stateless _meta…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261007-the-20-most-popular-mcp-servers-scanned-what-s-actually-in-t-c322db83.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -107,12 +107,12 @@
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>Pennyforge · dated evidence report, 2026-10-07 · follow-up to our dated MCP security timeline The Model Context Protocol has been around since November 2024, and it moved fast: the official TypeScript/Python SDK alone pulled 242 million npm downloads last month (npm registry, checked 2026-10-07), and GitHub now lists 33,674 repositories tagged mcp-server . NSA published &quot;Model Context Protocol (MCP): Security Design Considerations for AI-Driven Automation&quot; and said the protocol&#x27;s &quot;rapid proliferation has outpaced the development of…</p>
-        <p>We then ran a local static analyzer over every source file with five heuristic signals: F1 — instructions in tool descriptions. Patterns like &quot;you must&quot;, &quot;always&quot;, &quot;prefer&quot;, &quot;call this before…&quot; — the &quot;tool poisoning&quot; family: behavior-steering text that agents read but humans usually don&#x27;t. Descriptions that mention your database, credentials, environment variables, tokens, files, or arbitrary commands.</p>
-        <p>Every external domain referenced in source (docs, tests and code — not proof of live egress). Markers of the pre-2026-07-28 protocol ( initialize handshake, Mcp-Session-Id ) vs. Upfront limitations: these are pattern matches on source, not runtime tests; a match can be a false positive (a legitimate &quot;always&quot; in a math description); stars measure attention, not adoption.</p>
+        <p>We then ran a local static analyzer over every source file with five heuristic signals: F1: instructions in tool descriptions. Patterns like &quot;you must&quot;, &quot;always&quot;, &quot;prefer&quot;, &quot;call this before…&quot;: the &quot;tool poisoning&quot; family: behavior-steering text that agents read but humans usually don&#x27;t. Descriptions that mention your database, credentials, environment variables, tokens, files, or arbitrary commands.</p>
+        <p>Every external domain referenced in source (docs, tests and code: not proof of live egress). Markers of the pre-2026-07-28 protocol ( initialize handshake, Mcp-Session-Id ) vs. Upfront limitations: these are pattern matches on source, not runtime tests; a match can be a false positive (a legitimate &quot;always&quot; in a math description); stars measure attention, not adoption.</p>
         <p>We kept the analyzer and all match text for inspection. Steering language is normal, including at the biggest official servers. 41 instruction-pattern matches across 8 of 20 repos.</p>
-        <p>Verbatim examples (truncated): ChromeDevTools/chrome-devtools-mcp (53.1k★): &quot;…ALWAYS prefer this tool over multiple individual…&quot; upstash/context7 (62.8k★): &quot;You MUST call this function before…&quot; mcp-use/mcp-use (10.7k★): &quot;Call this BEFORE using create_view for the first time.&quot; czlonkowski/n8n-mcp (23.0k★): &quot;Always available — node info, search, validation, etc.&quot; None of these are obviously malicious — steering hints are often useful. The point of the report-card format is to make the pattern visible before you connect, because the…</p>
-        <p>The reference repo&#x27;s environment tool: &quot;Returns all environment variables, helpful for debugging&quot; — accurate, and worth knowing. n8n-mcp&#x27;s diagnostic tool: &quot;Include detailed debug information including full environment variables and API response details&quot; — meaning a single diagnostic call can return your env to the model. That&#x27;s a design choice; we flag it, not judge it.</p>
-        <p>Ten weeks after the breaking spec revision, almost nobody has migrated. The 2026-07-28 MCP revision removed the initialize handshake and Mcp-Session-Id sessions entirely — every request now carries protocol version and capabilities in _meta , and server/discover is the new front door. Ten weeks on: 0 of 20 repos show a clean new-spec signal, 11 show only old-spec markers, 4 show a mix, 5 are indeterminate (our extractor couldn&#x27;t find direct RPC code — SDK-only usage).</p>
+        <p>Verbatim examples (truncated): ChromeDevTools/chrome-devtools-mcp (53.1k★): &quot;…ALWAYS prefer this tool over multiple individual…&quot; upstash/context7 (62.8k★): &quot;You MUST call this function before…&quot; mcp-use/mcp-use (10.7k★): &quot;Call this BEFORE using create_view for the first time.&quot; czlonkowski/n8n-mcp (23.0k★): &quot;Always available: node info, search, validation, etc.&quot; None of these are obviously malicious: steering hints are often useful. The point of the report-card format is to make the pattern visible before you connect, because the…</p>
+        <p>The reference repo&#x27;s environment tool: &quot;Returns all environment variables, helpful for debugging&quot;: accurate, and worth knowing. n8n-mcp&#x27;s diagnostic tool: &quot;Include detailed debug information including full environment variables and API response details&quot;: meaning a single diagnostic call can return your env to the model. That&#x27;s a design choice; we flag it, not judge it.</p>
+        <p>Ten weeks after the breaking spec revision, almost nobody has migrated. The 2026-07-28 MCP revision removed the initialize handshake and Mcp-Session-Id sessions entirely: every request now carries protocol version and capabilities in _meta , and server/discover is the new front door. Ten weeks on: 0 of 20 repos show a clean new-spec signal, 11 show only old-spec markers, 4 show a mix, 5 are indeterminate (our extractor couldn&#x27;t find direct RPC code: SDK-only usage).</p>
         <p>The 91k-star official reference repo is still old-spec. That&#x27;s not a criticism; it&#x27;s a migration status, dated today. The ecosystem chur ns faster than its directories.</p>
 
 
@@ -122,14 +122,14 @@
 
         <h2>Operational takeaways</h2>
         <ul>
-          <li>The 2026-07-28 MCP revision removed the initialize handshake and Mcp-Session-Id sessions entirely — every request now carries protocol version and capabilities in _meta , and…</li>
-          <li>Ten weeks on: 0 of 20 repos show a clean new-spec signal, 11 show only old-spec markers, 4 show a mix, 5 are indeterminate (our extractor couldn&#x27;t find direct RPC code —…</li>
+          <li>The 2026-07-28 MCP revision removed the initialize handshake and Mcp-Session-Id sessions entirely: every request now carries protocol version and capabilities in _meta , and…</li>
+          <li>Ten weeks on: 0 of 20 repos show a clean new-spec signal, 11 show only old-spec markers, 4 show a mix, 5 are indeterminate (our extractor couldn&#x27;t find direct RPC code , …</li>
           <li>Inventory dependent integrations and add regression checks before you widen rollout.</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/pennyforgehq/the-20-most-popular-mcp-servers-scanned-whats-actually-in-their-tool-descriptions-14cj" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/pennyforgehq/the-20-most-popular-mcp-servers-scanned-whats-actually-in-their-tool-descriptions-14cj" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

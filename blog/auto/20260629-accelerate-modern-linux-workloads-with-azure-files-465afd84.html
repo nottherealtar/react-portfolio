@@ -6,7 +6,7 @@
   <title>Accelerate modern Linux workloads with Azure Files | TarsOnlineCafe</title>
   <meta name="description" content="Azure Files helps teams make that transition with fully managed file storage for Linux workloads. In this blog, we explore how Azure Files NFS supports…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260629-accelerate-modern-linux-workloads-with-azure-files-465afd84.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Accelerate modern Linux workloads with Azure Files">
   <meta property="og:description" content="Azure Files helps teams make that transition with fully managed file storage for Linux workloads. In this blog, we explore how Azure Files NFS supports…">
@@ -224,7 +224,7 @@
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>Linux workloads are evolving quickly as organizations modernize on-premises Linux applications, adopt cloud-native architectures, and build new AI and data-intensive pipelines in the cloud. As this shift accelerates, teams need a managed file platform that delivers the performance, resilience, security, and flexibility required to support these workloads in Azure. It combines familiar file access with built-in performance, data protection, security, and Azure service integration, making it easier to run shared file storage in the…</p>
         <p>Speed up AI and data-intensive workloads AI inferencing is where a trained model is loaded and serves predictions. Before any request is answered, the model’s weights, which capture what the model learned during training, must be read from storage into the serving instance. As models have grown to tens or hundreds of gigabytes, that loading step heavily influences how quickly an endpoint starts and scales.</p>
-        <p>It happens every time a replica spins up, and because GPUs are among the most expensive resources in the stack, every minute they sit idle waiting on weights is money wasted. Traditionally, teams embed model weights directly in the container image or have each replica download its own copy—producing bloated images, duplicated data, and cold starts that stretch to minutes just when an inference fleet needs to scale fast. With Azure Files, the weights live once on a file share that every replica mounts and reads simultaneously: images…</p>
+        <p>It happens every time a replica spins up, and because GPUs are among the most expensive resources in the stack, every minute they sit idle waiting on weights is money wasted. Traditionally, teams embed model weights directly in the container image or have each replica download its own copy, producing bloated images, duplicated data, and cold starts that stretch to minutes just when an inference fleet needs to scale fast. With Azure Files, the weights live once on a file share that every replica mounts and reads simultaneously: images…</p>
         <p>Support for the Linux NFS nconnect mount option allows a client to establish multiple parallel TCP connections to the same file share, which can improve throughput at scale. The new Zonal placement lets you co-locate file shares in the same availability zone as your GPU virtual machines, reducing round-trip latency for the data-intensive reads these workloads depend on. The provisioned v2 billing model lets you size IOPS and throughput independently to keep GPUs fed.</p>
         <p>The result is faster scaling, higher GPU utilization, lower cost per inference, and a more responsive experience for your customers. Scale cloud-native applications with shared storage Cloud-native applications often need shared storage that works directly with Kubernetes-based deployment models. This is especially important for workloads that need ReadWriteMany (RWX) access, persistent shared state, or storage that evolves with the application.</p>
         <p>Azure Files integrates with Azure Kubernetes Service through the Azure Files CSI driver , enabling Kubernetes-native workflows such as dynamic provisioning through StorageClasses, expandable persistent volumes, and shared storage across multiple pods with ReadWriteMany access. The cloud-native story is also about scale and speed. The new file share experience supports up to 10,000 file shares per subscription per region, helping teams support large multi-tenant or high-density environments.</p>
@@ -249,7 +249,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://azure.microsoft.com/en-us/blog/accelerate-modern-linux-workloads-with-azure-files/" target="_blank" rel="noopener noreferrer">Microsoft Azure Blog — original article</a>
+          <a href="https://azure.microsoft.com/en-us/blog/accelerate-modern-linux-workloads-with-azure-files/" target="_blank" rel="noopener noreferrer">Microsoft Azure Blog: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

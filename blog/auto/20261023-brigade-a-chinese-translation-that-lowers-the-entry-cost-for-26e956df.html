@@ -7,7 +7,7 @@
   <meta name="description" content="Let me describe what the project claims to be, then what the translation actually changes for a Chinese-speaking developer. Brigade is a self-hosted…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261023-brigade-a-chinese-translation-that-lowers-the-entry-cost-for-26e956df.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -102,23 +102,23 @@
           <span>DEV Community</span>
         </div>
         <h1>brigade: A Chinese Translation That Lowers the Entry Cost for a Self-Hosted Agent System</h1>
-        <p class="lede">Let me describe what the project claims to be, then what the translation actually changes for a Chinese-speaking developer. Brigade is a self-hosted personal AI agent system. Everything past it — isolated agents with separate workspaces and credentials, persistent memory, a skills system, a cron scheduler, sub-agent fan-out, org hierarchy — the README gestures at but the excerpt I&#x27;m working from doesn&#x27;t detail.</p>
+        <p class="lede">Let me describe what the project claims to be, then what the translation actually changes for a Chinese-speaking developer. Brigade is a self-hosted personal AI agent system. Everything past it: isolated agents with separate workspaces and credentials, persistent memory, a skills system, a cron scheduler, sub-agent fan-out, org hierarchy: the README gestures at but the excerpt I&#x27;m working from doesn&#x27;t detail.</p>
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>The original spinabot/brigade repository lists 0 stars. The Chinese translation, yangshun2005/brigade-cn , was published on 2026-10-23 and also has 0 stars. Neither number is impressive, and I&#x27;m not going to pretend otherwise.</p>
-        <p>What makes the translation worth a look is not popularity — it&#x27;s that brigade itself is a fairly dense piece of software, and the Chinese version adds a guided entry layer on top of a straight translation of the README. The README frames it as &quot;a team of AI agents running on a real org chart, sharing one long-term memory called Tideline.&quot; The practical consequences of that framing: Agents delegate tasks to each other. A model can be swapped mid-task without losing context.</p>
+        <p>What makes the translation worth a look is not popularity: it&#x27;s that brigade itself is a fairly dense piece of software, and the Chinese version adds a guided entry layer on top of a straight translation of the README. The README frames it as &quot;a team of AI agents running on a real org chart, sharing one long-term memory called Tideline.&quot; The practical consequences of that framing: Agents delegate tasks to each other. A model can be swapped mid-task without losing context.</p>
         <p>Whatever one agent learns is available to the others through the shared memory. Actions can be executed across &quot;1,000+ apps&quot; you already use. The deployment story is deliberately small: the same crew is said to run on a Raspberry Pi or a server.</p>
         <p>Default storage is a small filesystem install; you can switch to a self-hosted Convex database if you need it. Models supported include Claude, GPT, Gemini, Llama, and local Ollama. The access story is broader than a terminal.</p>
-        <p>The README lists a chat TUI, plus WhatsApp, Telegram, Slack, Discord, iMessage, and BlueBubbles — and mentions watches, Meta smart glasses, and Meta Quest as entry points. The privacy claims are specific enough to quote rather than paraphrase: no account creation, no SaaS in the middle, no telemetry, API keys stay on your machine. Privileged operations wait for your approval.</p>
-        <p>Two commands, macOS and Linux only per the README: The script installs Node if needed and doesn&#x27;t require sudo. There&#x27;s also an expose subcommand that puts your agent on the public internet. The README gives it a theatrical name — B³, &quot;Brigade Bloody Benchmark&quot; — and describes the mechanics plainly enough: HTTPS at the edge, no account, no config, Cloudflare by default, or bring your own relay from bore , frp , or sish (all open source).</p>
-        <p>An invisible key travels with the request; unauthorized visitors get a 401. The page states this explicitly: the lower section is a faithful Chinese rendering of the original documentation, and the original English README is kept alongside as README_en.md . Second, a section the translation calls 「中文快速上手」 — a supplementary guide that is not part of the original.</p>
+        <p>The README lists a chat TUI, plus WhatsApp, Telegram, Slack, Discord, iMessage, and BlueBubbles: and mentions watches, Meta smart glasses, and Meta Quest as entry points. The privacy claims are specific enough to quote rather than paraphrase: no account creation, no SaaS in the middle, no telemetry, API keys stay on your machine. Privileged operations wait for your approval.</p>
+        <p>Two commands, macOS and Linux only per the README: The script installs Node if needed and doesn&#x27;t require sudo. There&#x27;s also an expose subcommand that puts your agent on the public internet. The README gives it a theatrical name: B³, &quot;Brigade Bloody Benchmark&quot;: and describes the mechanics plainly enough: HTTPS at the edge, no account, no config, Cloudflare by default, or bring your own relay from bore , frp , or sish (all open source).</p>
+        <p>An invisible key travels with the request; unauthorized visitors get a 401. The page states this explicitly: the lower section is a faithful Chinese rendering of the original documentation, and the original English README is kept alongside as README_en.md . Second, a section the translation calls 「中文快速上手」: a supplementary guide that is not part of the original.</p>
         <p>The page is upfront about this being added content rather than translated content. Environment requirements: OS, hardware, Node runtime, storage options, model access, network. That last list is the part I&#x27;d actually point people at.</p>
 
 
 
         <h2>Why this matters</h2>
-        <p>What makes the translation worth a look is not popularity — it&#x27;s that brigade itself is a fairly dense piece of software, and the Chinese version adds a guided entry layer on top of a straight translation of the README. It is a useful datapoint for how AI-assisted engineering and operations are converging in production.</p>
+        <p>What makes the translation worth a look is not popularity: it&#x27;s that brigade itself is a fairly dense piece of software, and the Chinese version adds a guided entry layer on top of a straight translation of the README. It is a useful datapoint for how AI-assisted engineering and operations are converging in production.</p>
 
         <h2>Operational takeaways</h2>
         <ul>
@@ -129,7 +129,7 @@
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/sun_young_517829fc09d0c05/brigade-a-chinese-translation-that-lowers-the-entry-cost-for-a-self-hosted-agent-system-52ac" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/sun_young_517829fc09d0c05/brigade-a-chinese-translation-that-lowers-the-entry-cost-for-a-self-hosted-agent-system-52ac" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

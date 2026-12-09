@@ -7,7 +7,7 @@
   <meta name="description" content="As repair items from these incidents, we’ve made significant improvements to our capacity monitoring and management, retry policies that led to bigger…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260910-github-availability-report-august-2026-a105b3ce.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -110,7 +110,7 @@
         <p>We repeated the pattern with two more primaries on August 27. We have further primaries scheduled over the coming weeks, increasing in complexity as we learn from each failover. Reads from migrated services peaked at 60.4%, while reads from GitHub’s monolith peaked at 64.3% in Azure.</p>
         <p>Away from the regional migration, the 24-table authentication-core cohort moved off GitHub’s oldest shared database, mysql1, removing approximately one million queries per second from its replicas. Separate query-hygiene changes removed another 120,000 queries per second and eliminated approximately 59,000 seconds of wasted database work per hour. Job-routing changes moved 33% of jobs from a constrained production cluster to spare capacity, reducing peak cache CPU utilization from 98% to 80% and adding an estimated three months of…</p>
         <p>This is a near-term containment measure, not the finish line; the August outage reinforced the need for more durable capacity and isolation, which continues. In addition to unauthenticated traffic already being served, now authenticated reads for the first production cohort reached 100%. Investments in Git overload protection served 6.4% more traffic while improving 95th-percentile duration by 24% and maximum delay by 78%.</p>
-        <p>Broader load-shedding protections at the edge also made progress, enabling levers that can protect GitHub under unexpected load—in fact, these protections were used in mitigating the aforementioned incidents in August. Pull request monitoring now measures merge, review, and comment failures independently, where high read volume could otherwise mask a failing write path. On August 21, automated high impact incident detection began combining customer-support signals with service telemetry.</p>
+        <p>Broader load-shedding protections at the edge also made progress, enabling levers that can protect GitHub under unexpected load, in fact, these protections were used in mitigating the aforementioned incidents in August. Pull request monitoring now measures merge, review, and comment failures independently, where high read volume could otherwise mask a failing write path. On August 21, automated high impact incident detection began combining customer-support signals with service telemetry.</p>
         <p>API monitoring was also recalibrated and validated over 30 days, reducing noise and improving signal quality. These changes improve detection and response. The next month of work includes moving the next database primaries, continuing to migrate services and corresponding traffic to Azure, chipping away at database health particularly on shared-databases, adding more automation around capacity management and auto-scaling, and extending dependency-failure handling across more of the pull request experience.</p>
 
         <h2>Images from the source</h2>
@@ -130,13 +130,13 @@
         <h2>Operational takeaways</h2>
         <ul>
           <li>We’ve also continued to make great progress across many durable work streams.</li>
-          <li>Broader load-shedding protections at the edge also made progress, enabling levers that can protect GitHub under unexpected load—in fact, these protections were used in…</li>
+          <li>Broader load-shedding protections at the edge also made progress, enabling levers that can protect GitHub under unexpected load, in fact, these protections were used in…</li>
           <li>A routine deployment to an internal actions service briefly reduced running capacity in one data center, and within minutes the service mesh and remaining pods saturated.</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://github.blog/news-insights/company-news/github-availability-report-august-2026/" target="_blank" rel="noopener noreferrer">GitHub Blog — original article</a>
+          <a href="https://github.blog/news-insights/company-news/github-availability-report-august-2026/" target="_blank" rel="noopener noreferrer">GitHub Blog: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

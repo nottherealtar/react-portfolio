@@ -6,7 +6,7 @@
   <title>&quot;half-open&quot; twice is not the same state: the bug that shaped breakwater 1.0 | TarsOnlineCafe</title>
   <meta name="description" content="When the cooldown elapses, exactly one of them probes the recovering dependency while the rest keep waiting. The instance decides: reopen the circuit. The…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260815-half-open-twice-is-not-the-same-state-the-bug-that-shaped-br-07ac9ba4.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="&quot;half-open&quot; twice is not the same state: the bug that shaped breakwater 1.0">
   <meta property="og:description" content="When the cooldown elapses, exactly one of them probes the recovering dependency while the rest keep waiting. The instance decides: reopen the circuit. The…">
@@ -215,18 +215,18 @@
           <span>DEV Community</span>
         </div>
         <h1>&quot;half-open&quot; twice is not the same state: the bug that shaped breakwater 1.0</h1>
-        <p class="lede">When the cooldown elapses, exactly one of them probes the recovering dependency while the rest keep waiting. The instance decides: reopen the circuit. The real fix: identify the period, not the state The fix is a fence — a monotonic token the store mints on every successful transition: The swap lands only if the state is still from and nothing has transitioned since you read that fence.</p>
+        <p class="lede">When the cooldown elapses, exactly one of them probes the recovering dependency while the rest keep waiting. The instance decides: reopen the circuit. The real fix: identify the period, not the state The fix is a fence: a monotonic token the store mints on every successful transition: The swap lands only if the state is still from and nothing has transitioned since you read that fence.</p>
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>breakwater is my resilience toolkit for Node.js — retry, circuit breaker, timeout, bulkhead, rate limiting, stale-while-open caching, all composable, with observability built in. It just hit 1.0.0 , and the headline feature is the one no Node library did well: a circuit breaker whose state is shared across every instance of your service . The others fail fast immediately, without each having to discover the same outage on their own users.</p>
-        <p>This post is about the two things I got wrong on the way there, because they were both the kind of wrong that looks right. Part 1: a state machine where the same name means two different things A circuit breaker is a tiny state machine. In one process you protect transitions with nothing at all — JavaScript is single-threaded, and the code between two await s cannot be interrupted.</p>
-        <p>So the store interface had: Atomic in Redis via a Lua script. That decision travels — a Lua round trip to Redis, a few milliseconds. In those milliseconds, another probe succeeds , reaches the majority, and closes the circuit.</p>
-        <p>The circuit reopens, waits out the cooldown, and enters half-open again . And it is completely wrong — that decision belonged to a period that ended three transitions ago, and it just killed a recovery that had nothing to do with it. This is the ABA problem , and it is easy to miss here because the states have names .</p>
-        <p>It is not: it is a label that the circuit wears repeatedly, and comparing labels tells you nothing about whether you are still in the world you made your decision in. My first fix was a patch, and I knew it I noticed the race before I had a distributed store — the in-process breaker had the same window whenever a custom store was async. So I patched it: after the swap succeeded, check whether the period had flipped, and if it had, swap the state back .</p>
+        <p>breakwater is my resilience toolkit for Node.js: retry, circuit breaker, timeout, bulkhead, rate limiting, stale-while-open caching, all composable, with observability built in. It just hit 1.0.0 , and the headline feature is the one no Node library did well: a circuit breaker whose state is shared across every instance of your service . The others fail fast immediately, without each having to discover the same outage on their own users.</p>
+        <p>This post is about the two things I got wrong on the way there, because they were both the kind of wrong that looks right. Part 1: a state machine where the same name means two different things A circuit breaker is a tiny state machine. In one process you protect transitions with nothing at all: JavaScript is single-threaded, and the code between two await s cannot be interrupted.</p>
+        <p>So the store interface had: Atomic in Redis via a Lua script. That decision travels: a Lua round trip to Redis, a few milliseconds. In those milliseconds, another probe succeeds , reaches the majority, and closes the circuit.</p>
+        <p>The circuit reopens, waits out the cooldown, and enters half-open again . And it is completely wrong: that decision belonged to a period that ended three transitions ago, and it just killed a recovery that had nothing to do with it. This is the ABA problem , and it is easy to miss here because the states have names .</p>
+        <p>It is not: it is a label that the circuit wears repeatedly, and comparing labels tells you nothing about whether you are still in the world you made your decision in. My first fix was a patch, and I knew it I noticed the race before I had a distributed store: the in-process breaker had the same window whenever a custom store was async. So I patched it: after the swap succeeded, check whether the period had flipped, and if it had, swap the state back .</p>
         <p>I shipped it because the alternative was redesigning the store contract, and I wasn&#x27;t ready. The stale decision from step 4 now carries fence 7 against a store holding fence 10. Redis refuses it, atomically, in the same script.</p>
         <p>Both compensating transitions were deleted . The code got shorter, which is how you know the design got better. Two details that fell out of it, and that I would not have thought to add: The failed swap returns where the circuit actually is.</p>
-        <p>Losing a race used to cost a second round trip to find out what happened. Now the outcome carries the current snapshot — you lose the race and refresh your view in one shot. openedAt lives in Redis, stamped from the server clock.</p>
+        <p>Losing a race used to cost a second round trip to find out what happened. Now the outcome carries the current snapshot: you lose the race and refresh your view in one shot. openedAt lives in Redis, stamped from the server clock.</p>
 
 
 
@@ -236,13 +236,13 @@
         <h2>Operational takeaways</h2>
         <ul>
           <li>The circuit reopens, waits out the cooldown, and enters half-open again .</li>
-          <li>And it is completely wrong — that decision belonged to a period that ended three transitions ago, and it just killed a recovery that had nothing to do with it.</li>
+          <li>And it is completely wrong: that decision belonged to a period that ended three transitions ago, and it just killed a recovery that had nothing to do with it.</li>
           <li>Two swaps are not one swap: between them, another instance sees the wrong state, and the compensating swap can itself fail.</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/pinceladasdaweb/half-open-twice-is-not-the-same-state-the-bug-that-shaped-breakwater-10-4m6c" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/pinceladasdaweb/half-open-twice-is-not-the-same-state-the-bug-that-shaped-breakwater-10-4m6c" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

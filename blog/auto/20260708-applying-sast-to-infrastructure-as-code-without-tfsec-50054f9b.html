@@ -6,7 +6,7 @@
   <title>Applying SAST to Infrastructure as Code (Without TFSec) | TarsOnlineCafe</title>
   <meta name="description" content="TFSec is the tool most people reach for first, but it&#x27;s not the only option on the OWASP Source Code Analysis Tools list . Checkov&#x27;s multi-framework support…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260708-applying-sast-to-infrastructure-as-code-without-tfsec-50054f9b.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Applying SAST to Infrastructure as Code (Without TFSec)">
   <meta property="og:description" content="TFSec is the tool most people reach for first, but it&#x27;s not the only option on the OWASP Source Code Analysis Tools list . Checkov&#x27;s multi-framework support…">
@@ -219,13 +219,13 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>Terraform, Pulumi, OpenTofu, and CloudFormation files are code too — and they get misconfigured just as often as a backend service. A public S3 bucket, a security group open to 0.0.0.0/0 , or an unencrypted RDS instance are all bugs you can catch before apply ever runs. In this article I&#x27;ll use Checkov , a free, open-source policy-as-code scanner built by Bridgecrew (now part of Palo Alto Networks), to scan a Terraform project end to end — from a local scan to a GitHub Actions gate that blocks merges on critical misconfigurations.</p>
+        <p>Terraform, Pulumi, OpenTofu, and CloudFormation files are code too: and they get misconfigured just as often as a backend service. A public S3 bucket, a security group open to 0.0.0.0/0 , or an unencrypted RDS instance are all bugs you can catch before apply ever runs. In this article I&#x27;ll use Checkov , a free, open-source policy-as-code scanner built by Bridgecrew (now part of Palo Alto Networks), to scan a Terraform project end to end: from a local scan to a GitHub Actions gate that blocks merges on critical misconfigurations.</p>
         <p>The same approach works with OpenTofu and Pulumi projects too, since Checkov understands HCL directly and also has native support for Pulumi&#x27;s rendered plan output and CloudFormation/ARM/Kubernetes manifests. 100% open source (Apache 2.0), actively maintained, thousands of built-in policies. No account or API key required to run locally or in CI.</p>
-        <p>Supports custom policies written in Python or YAML if the built-in rule set doesn&#x27;t cover something specific to your org. The sample infrastructure A small AWS setup with a few intentionally introduced misconfigurations — the kind that get merged during a rushed sprint: Five issues live here: a public S3 bucket with no encryption or versioning, SSH exposed to the world, a hardcoded database password, an unencrypted publicly-accessible RDS instance, and an IAM policy with wildcard permissions. Installing and running Checkov locally…</p>
-        <p>Tuning it: a config file for reproducible scans Create a .checkov.yaml at the repo root so local runs and CI runs always agree: hard-fail-on / soft-fail-on is the key mechanism here: critical and high findings break the build, medium/low ones get reported without blocking — the same &quot;gate on what matters&quot; principle you&#x27;d apply to any SAST tool. Machine-readable output for pipelines The SARIF output is worth calling out: GitHub natively understands SARIF and can render findings directly in the Security &gt; Code scanning alerts tab and…</p>
-        <p>The remediated version of the same file, which passes with zero critical/high findings: Running checkov -d . --config-file .checkov.yaml again returns zero critical or high findings. IaC misconfigurations are just as scannable as application code, and TFSec isn&#x27;t the only tool for the job — the OWASP list points to several free alternatives, including Checkov, Terrascan, and KICS.</p>
-        <p>SARIF output plus GitHub&#x27;s native code-scanning integration gets you inline PR feedback without standing up a separate dashboard. Gate on severity ( hard-fail-on: CRITICAL, HIGH ), report everything else — this keeps the pipeline useful instead of noisy. ## Demo repository The vulnerable Terraform config, the fixed version, .checkov.yaml , and the GitHub Actions workflow above are all in this repo, ready to fork and run: 👉 https://github.com/&lt;your-username&gt;/sast-checkov-iac-demo Fork it, open a pull request, and watch the Security…</p>
-        <p>If this was useful, drop a comment with which IaC tool you&#x27;d like to see covered next — Pulumi with native TypeScript policies, or OpenTofu, are both on my list.</p>
+        <p>Supports custom policies written in Python or YAML if the built-in rule set doesn&#x27;t cover something specific to your org. The sample infrastructure A small AWS setup with a few intentionally introduced misconfigurations: the kind that get merged during a rushed sprint: Five issues live here: a public S3 bucket with no encryption or versioning, SSH exposed to the world, a hardcoded database password, an unencrypted publicly-accessible RDS instance, and an IAM policy with wildcard permissions. Installing and running Checkov locally…</p>
+        <p>Tuning it: a config file for reproducible scans Create a .checkov.yaml at the repo root so local runs and CI runs always agree: hard-fail-on / soft-fail-on is the key mechanism here: critical and high findings break the build, medium/low ones get reported without blocking: the same &quot;gate on what matters&quot; principle you&#x27;d apply to any SAST tool. Machine-readable output for pipelines The SARIF output is worth calling out: GitHub natively understands SARIF and can render findings directly in the Security &gt; Code scanning alerts tab and…</p>
+        <p>The remediated version of the same file, which passes with zero critical/high findings: Running checkov -d . --config-file .checkov.yaml again returns zero critical or high findings. IaC misconfigurations are just as scannable as application code, and TFSec isn&#x27;t the only tool for the job: the OWASP list points to several free alternatives, including Checkov, Terrascan, and KICS.</p>
+        <p>SARIF output plus GitHub&#x27;s native code-scanning integration gets you inline PR feedback without standing up a separate dashboard. Gate on severity ( hard-fail-on: CRITICAL, HIGH ), report everything else: this keeps the pipeline useful instead of noisy. ## Demo repository The vulnerable Terraform config, the fixed version, .checkov.yaml , and the GitHub Actions workflow above are all in this repo, ready to fork and run: 👉 https://github.com/&lt;your-username&gt;/sast-checkov-iac-demo Fork it, open a pull request, and watch the Security…</p>
+        <p>If this was useful, drop a comment with which IaC tool you&#x27;d like to see covered next: Pulumi with native TypeScript policies, or OpenTofu, are both on my list.</p>
 
 
 
@@ -234,14 +234,14 @@
 
         <h2>Operational takeaways</h2>
         <ul>
-          <li>In this article I&#x27;ll use Checkov , a free, open-source policy-as-code scanner built by Bridgecrew (now part of Palo Alto Networks), to scan a Terraform project end to end —…</li>
+          <li>In this article I&#x27;ll use Checkov , a free, open-source policy-as-code scanner built by Bridgecrew (now part of Palo Alto Networks), to scan a Terraform project end to end , …</li>
           <li>Tuning it: a config file for reproducible scans Create a .checkov.yaml at the repo root so local runs and CI runs always agree: hard-fail-on / soft-fail-on is the key mechanism…</li>
-          <li>IaC misconfigurations are just as scannable as application code, and TFSec isn&#x27;t the only tool for the job — the OWASP list points to several free alternatives, including…</li>
+          <li>IaC misconfigurations are just as scannable as application code, and TFSec isn&#x27;t the only tool for the job: the OWASP list points to several free alternatives, including…</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/ikers/applying-sast-to-infrastructure-as-code-without-tfsec-4b3d" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/ikers/applying-sast-to-infrastructure-as-code-without-tfsec-4b3d" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Building this portfolio on paper | TarsOnlineCafe</title>
+  <meta name="description" content="How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md." />
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/building-this-portfolio.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Joshua Coetzer" />
+  <meta name="theme-color" content="#fffef2" />
+  <meta property="og:title" content="Building this portfolio on paper | TarsOnlineCafe" />
+  <meta property="og:description" content="How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md." />
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/building-this-portfolio.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TarsOnlineCafe" />
+  <meta property="og:locale" content="en_ZA" />
+  <meta property="og:image" content="https://www.tarsonlinecafe.work/media/blog/building-this-portfolio-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Building this portfolio on paper | TarsOnlineCafe" />
+  <meta name="twitter:description" content="How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md." />
+  <meta name="twitter:image" content="https://www.tarsonlinecafe.work/media/blog/building-this-portfolio-og.jpg" />
+  <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog" href="https://www.tarsonlinecafe.work/blog/rss.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/paper-blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Building this portfolio on paper", "description": "How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en-ZA", "wordCount": 293, "timeRequired": "PT1M", "keywords": ["portfolio", "web"], "image": "https://www.tarsonlinecafe.work/media/blog/building-this-portfolio-og.jpg", "author": {"@type": "Person", "@id": "https://www.tarsonlinecafe.work/#joshua", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "url": "https://www.tarsonlinecafe.work", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/favicon-512.png"}}, "mainEntityOfPage": "https://www.tarsonlinecafe.work/blog/building-this-portfolio.html"}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
+    <nav aria-label="Blog">
+      <a href="/">Portfolio</a>
+      <a href="/blog/blog.html" aria-current="page">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="menu" href="/blog/blog.html">Index</a>
+  </header>
+  
+  <main id="content" class="sheet">
+    <p class="kicker"><a href="/blog/blog.html">Blog</a> · 2026-12-09 · 1 min read</p>
+    
+    <h1>Building this portfolio on paper</h1>
+    <picture class="cover"><source srcset="/media/blog/cover-b-design-system-1600x900.avif" type="image/avif" /><source srcset="/media/blog/cover-b-design-system-1600x900.webp" type="image/webp" /><img src="/media/blog/cover-b-design-system-1600x900.webp" alt="Flat lay of paper colour swatches, grid paper, ink bottle, pencil and steel ruler on oat paper." width="1600" height="900" decoding="async" /></picture>
+    <p class="dek">How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.</p>
+    <ul class="tags"><li>portfolio</li><li>web</li></ul>
+    <article>
+      <p>This site is the thing I can point at without asking anyone else for permission. The homepage you are on is generated from the Ember variant in <code>mockup/</code>, prerendered to static HTML, and copied to the repository root. Vercel serves that tree. There is no separate hidden source.</p>
+<p>The visual system is written down in <code>DESIGN.md</code>. The page sits on Apothecary Cream (<code>#fffef2</code>), with oat bands for proof, services, process, and contact. Graphite ink (<code>#21201c</code>) does the type and the hairlines. Amber glass (<code>#945c26</code>) is the only hue, used on small labels. Corners stay square. Inter is the only typeface.</p>
+<p>The hero can show a Three.js field, <code>EmberField</code>. On a phone, on a device that reports 4 GB of memory or less, when data saver is on, or when reduced motion is requested, the page keeps the static packaging panel and the brand mark instead of downloading that scene up front. On a larger screen the scene waits until after first paint.</p>
+<p>The sections are the ones already on the page: hero, proof, about, services, work, process, quotes, and contact. The numbers in proof are the ones already stated there: 5+ years, a 24-hour reply on a new brief, and 2020 as the year TarsOnlineCafe was established. I am not adding a client count beside them.</p>
+<p>The blog you are reading is Markdown in <code>blog/writing/</code>. A script turns those files into HTML with a canonical URL, Article structured data, a reading time, tags, and a share image. Older auto-generated news digests are still in <code>blog/auto/</code> so the URLs do not disappear, and they are marked noindex.</p>
+<p>If you want the longer note on how to add a post, it is in <code>blog/BLOG.md</code> in the repository.</p>
+    </article>
+    <aside class="related"><h2>Related</h2><ul><li><a href="/blog/a-live-client-site.html">A client site that is already live</a></li></ul></aside>
+  </main>
+
+  <footer class="foot">
+    <p>TarsOnlineCafe · Joshua Coetzer · Johannesburg</p>
+    <p><a href="/">Portfolio</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://github.com/nottherealtar">GitHub</a></p>
+  </footer>
+</body>
+</html>

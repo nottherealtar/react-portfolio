@@ -7,7 +7,7 @@
   <meta name="description" content="In our silicon design environment, the evaluated EDA workloads ran with 1.30x to 4.15x more performance than on Cobalt 100 across a range of testing…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261105-designing-azure-silicon-on-azure-silicon-eda-workloads-on-co-7f137960.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -106,8 +106,8 @@
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>Every Azure chip Microsoft has built started as electronic design automation (EDA) jobs used to design, test, and validate silicon before it is manufactured. This includes simulation sweeps that run for days, verification regressions that fan out across thousands of cores overnight, and physical signoff runs that use hundreds of gigabytes of memory for a single block. Together, these workloads account for hundreds of millions of compute jobs each year.</p>
         <p>Today we’re sharing early results from our next step in that evolution: running EDA workloads on Azure Cobalt 200 , Azure’s custom compute infrastructure built on the Arm Neoverse CSS V3. Traditionally, EDA workloads ran on fixed, on-premise x86 server capacity, sized for peak demand with periods of underutilization. The shift to cloud-based EDA on Microsoft Azure offered a new level of flexibility, scale, and reliability on compute-intensive silicon design workloads.</p>
-        <p>Using Azure Cobalt-based virtual machine (VM) instances, silicon engineering teams at Microsoft are experiencing significant performance and efficiency improvements on EDA workloads that Azure customers are seeing across many workloads—optimizing the performance and speed of designing increasingly sophisticated silicon for increasingly complex cloud systems. In this blog, we highlight results from Cadence Xcelium and Cadence Spectre, Synopsys PrimeTime and Synopsys VCS, and Siemens Calibre tools. EDA spans workloads with very…</p>
-        <p>Functional and formal verification — throughput-driven, with large numbers of independent jobs running concurrently. Implementation and signoff — memory-intensive and bandwidth-sensitive, with long-running jobs. For computer-aided design (CAD) managers, predictable per-core performance is essential to planning overnight regressions.</p>
+        <p>Using Azure Cobalt-based virtual machine (VM) instances, silicon engineering teams at Microsoft are experiencing significant performance and efficiency improvements on EDA workloads that Azure customers are seeing across many workloads, optimizing the performance and speed of designing increasingly sophisticated silicon for increasingly complex cloud systems. In this blog, we highlight results from Cadence Xcelium and Cadence Spectre, Synopsys PrimeTime and Synopsys VCS, and Siemens Calibre tools. EDA spans workloads with very…</p>
+        <p>Functional and formal verification: throughput-driven, with large numbers of independent jobs running concurrently. Implementation and signoff: memory-intensive and bandwidth-sensitive, with long-running jobs. For computer-aided design (CAD) managers, predictable per-core performance is essential to planning overnight regressions.</p>
         <p>Per-core performance measured on a lightly loaded VM does not necessarily hold as concurrency increases. Verification farms need predictable throughput when VMs are heavily loaded. Cobalt 200 combines physical cores without the overhead of hyperthreading, dedicated 3MB L2 cache per core, and high provisioned memory bandwidth to support concurrent workloads.</p>
         <p>These core and memory architecture characteristics support strong per-core performance at high utilization. We tested Cobalt 200 with workloads from several stages of Microsoft’s silicon development flow, including RTL and gate-level simulation, static timing, physical verification, and analog simulation, comparing job completion time with Cobalt 100 and selected x86 Azure VMs. All tested VMs were configured with the maximum number of cores possible for high throughput 5 , multiple jobs were concurrently executed on the VM to…</p>
         <p>For the Cobalt 100, Cobalt 200, and hx176rs configurations, logical cores are also physical cores. Cadence Xcelium and Synopsys VCS are tools used to simulate and verify digital designs. RTL simulation is central to functional verification and can consume significant compute capacity as teams run large regression suites.</p>
@@ -136,7 +136,7 @@
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://azure.microsoft.com/en-us/blog/designing-azure-silicon-on-azure-silicon-eda-workloads-on-cobalt-200/" target="_blank" rel="noopener noreferrer">Microsoft Azure Blog — original article</a>
+          <a href="https://azure.microsoft.com/en-us/blog/designing-azure-silicon-on-azure-silicon-eda-workloads-on-cobalt-200/" target="_blank" rel="noopener noreferrer">Microsoft Azure Blog: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

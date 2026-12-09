@@ -37,6 +37,13 @@
       ]
     },
     {
+      "source": "/blog/auto/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, follow" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
       "source": "/blog/rss.xml",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=1800, s-maxage=1800" },

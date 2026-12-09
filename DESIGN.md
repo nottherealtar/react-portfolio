@@ -6,7 +6,7 @@ Merged design system for Joshua Coetzer's portfolio. It keeps the cafe in carame
 - **Aesop** for Apothecary Cream, charcoal ink, oat bands, and Amber Glass used only as a small accent.
 - **Emil Kowalski** for quiet Inter type, hierarchy from weight and colour, and warm near-black on bone paper.
 
-The homepage is the first surface on this system. Blog chrome still uses the previous dark Ember palette. See Follow-up.
+The homepage and the blog chrome both use this system. Generated digests in `blog/auto/` keep their URLs and are noindex.
 
 ## Purpose
 
@@ -97,4 +97,4 @@ The legacy `globe/index.js` sphere is not mounted on the current homepage. The l
 
 ## Follow-up
 
-Blog pages, auto-post templates, and `styles/ember-blog.css` still use the dark Ember palette (Syne, Figtree, roast browns, 18px radii). A later pass should map those files onto the tokens in this document without changing post URLs, `posts.json`, or the auto-blog pipeline.
+Blog chrome now uses these paper tokens. New posts live in `blog/writing/*.md`. Files in `blog/auto/` keep their URLs, are `noindex`, and are out of the sitemap. The scheduled auto-blog workflow is paused.

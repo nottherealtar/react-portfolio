@@ -7,7 +7,7 @@
   <meta name="description" content="The Atomic Answer Rule states that every H2 section of a document must answer its query as an independent, self-contained micro-document, without relying on…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261010-the-atomic-answer-rule-engineering-content-for-rag-chunking-7b3176e4.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -107,7 +107,7 @@
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>The architectural rationale is straightforward: AI search engines do not read web pages like human skimmers. They split documents into discrete passages, evaluate their semantic token density, and pass only the highest-scoring chunks to the language model for synthesis. A section that cannot stand alone in isolation is a section that generative engines quietly omit.</p>
-        <p>What is RAG Chunking, and Why Does It Matter for AI Search? RAG chunking is the deterministic process of decomposing a long-form document into smaller, discrete token segments (typically 256 to 512 tokens) so they can be embedded into vector space, indexed, and retrieved against natural-language queries. In a Retrieval-Augmented Generation (RAG) pipeline—such as Perplexity, Google AI Overviews, or enterprise search bots—retrieval happens before generation.</p>
+        <p>What is RAG Chunking, and Why Does It Matter for AI Search? RAG chunking is the deterministic process of decomposing a long-form document into smaller, discrete token segments (typically 256 to 512 tokens) so they can be embedded into vector space, indexed, and retrieved against natural-language queries. In a Retrieval-Augmented Generation (RAG) pipeline, such as Perplexity, Google AI Overviews, or enterprise search bots, retrieval happens before generation.</p>
         <p>When a user asks a question, the search engine does not feed your entire 3,000-word URL into the model context window. It queries a vector database, retrieves the top K most semantically relevant chunks, and discards the rest of your page. Because web publishers cannot predict which chunking algorithm a specific generative engine uses, the only controllable defense is content topology : ensuring every section carries complete, self-contained factual density.</p>
         <p>(Note: Exact retrieval pipelines vary across search engines. Treat these mechanisms as design heuristics, not rigid engine specifications.) Why Do Long &quot;Ultimate Guides&quot; Struggle with Passage Retrieval? Long &quot;ultimate guides&quot; struggle in passage retrieval because their answer-bearing sentences are buried deep within conversational narrative arcs, allowing introductory filler to dilute the semantic density of the surrounding passages.</p>
         <p>Traditional SEO rewarded document length, comprehensive topical breadth, and cumulative keyword coverage. Writers were trained to build &quot;narrative momentum&quot;: an opening hook, three paragraphs on industry changes, historical context, and finally the solution on page three. For a human skimming with a table of contents, this structure is tolerable.</p>
@@ -129,7 +129,7 @@
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/tarikmostafa/the-atomic-answer-rule-engineering-content-for-rag-chunking-and-ai-search-203e" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/tarikmostafa/the-atomic-answer-rule-engineering-content-for-rag-chunking-and-ai-search-203e" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

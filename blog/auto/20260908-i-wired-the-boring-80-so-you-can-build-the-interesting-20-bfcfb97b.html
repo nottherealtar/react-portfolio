@@ -6,7 +6,7 @@
   <title>I Wired the Boring 80% So You Can Build the Interesting 20% | TarsOnlineCafe</title>
   <meta name="description" content="Every new project starts the same way. Backend: NestJS 11 + Fastify + PostgreSQL 16 + Drizzle + Redis + BullMQ Web: TanStack Start (SSR) + TanStack Query +…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260908-i-wired-the-boring-80-so-you-can-build-the-interesting-20-bfcfb97b.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
   <meta property="og:title" content="I Wired the Boring 80% So You Can Build the Interesting 20%">
@@ -219,34 +219,34 @@
           <span>DEV Community</span>
         </div>
         <h1>I Wired the Boring 80% So You Can Build the Interesting 20%</h1>
-        <p class="lede">Every new project starts the same way. Backend: NestJS 11 + Fastify + PostgreSQL 16 + Drizzle + Redis + BullMQ Web: TanStack Start (SSR) + TanStack Query + Zustand + Tailwind 4 + shadcn Mobile: Expo 57 + expo-router + NativeWind (mirrors the web features) Contracts: Zod 4 schemas shared end-to-end — the compiler catches API drift Already wired: fine-grained authorization (RBAC + ReBAC + ABAC), multi-tenancy, GDPR…</p>
+        <p class="lede">Every new project starts the same way. Backend: NestJS 11 + Fastify + PostgreSQL 16 + Drizzle + Redis + BullMQ Web: TanStack Start (SSR) + TanStack Query + Zustand + Tailwind 4 + shadcn Mobile: Expo 57 + expo-router + NativeWind (mirrors the web features) Contracts: Zod 4 schemas shared end-to-end: the compiler catches API drift Already wired: fine-grained authorization (RBAC + ReBAC + ABAC), multi-tenancy, GDPR…</p>
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>Built for the AI era: a production-ready TypeScript modular monolith with guardrails for robot coworkers. Built for the AI era: a production-ready TypeScript modular monolith with guardrails for robot coworkers. You need auth, multi-tenancy, file uploads, notifications, emails, i18n, a web app, a mobile app, tests, observability… and three weeks later you&#x27;re still wiring boilerplate instead of building the thing that actually matters.</p>
-        <p>So I built the starter I always wished existed: a production-grade modular monolith in TypeScript — one repo, one deployable, zero premature microservices — with all the boring-but-critical stuff already done. It&#x27;s open source and free: fork it, change it, make it yours → https://github.com/ihssmaheel-dev/modular-monolith-starter . AI made it possible to build a working app in a weekend.</p>
-        <p>That&#x27;s amazing — but it&#x27;s also where the trouble starts. Once real users, real data, and real money arrive, so do the questions nobody planned for: Where does this business rule even live? Why does changing one screen break three others?</p>
+        <p>So I built the starter I always wished existed: a production-grade modular monolith in TypeScript: one repo, one deployable, zero premature microservices: with all the boring-but-critical stuff already done. It&#x27;s open source and free: fork it, change it, make it yours → https://github.com/ihssmaheel-dev/modular-monolith-starter . AI made it possible to build a working app in a weekend.</p>
+        <p>That&#x27;s amazing: but it&#x27;s also where the trouble starts. Once real users, real data, and real money arrive, so do the questions nobody planned for: Where does this business rule even live? Why does changing one screen break three others?</p>
         <p>How do we delete a user&#x27;s data when the law says we must? How do we ship mobile without rewriting everything? This starter exists so you can have both: move fast on day one, and still sleep well on day one thousand.</p>
-        <p>No microservice maze when you have three developers and a dream. You can always split later, when (and if) you actually need to. Modular — inside that monolith, every feature ( auth , notes , files , notifications …) is a strict module with walls around it.</p>
-        <p>Modules never touch each other&#x27;s database tables. They talk through clean commands, queries, and events — and CI blocks you if you cheat. Lite DDD — each module has small layers: presentation, application, domain, infrastructure.</p>
-        <p>Just enough structure to keep business logic pure and testable, without the enterprise paperwork. Simple to start, safe to scale — easy for a new developer (or an AI agent) to grasp in an afternoon, and solid when the team grows to twenty. Each domain module follows CQRS: thin controllers, single-responsibility commands and queries, pure domain entities, and Drizzle repositories.</p>
-        <p>Application code never throws — it returns neverthrow Results. The kind of boring that sleeps through the night? oRPC + REST with parity — type-safe RPC by default, REST fallback during migrations, interactive Scalar API docs at /api/docs Fine-grained authorization — one vocabulary ( notes:create , team:invite …), ownership checks, tenant and department predicates, enforced via decorators and services Zero-trust multi-tenancy — single or multi-tenant via one flag, automatic row-level isolation, Postgres RLS as defense in depth…</p>
+        <p>No microservice maze when you have three developers and a dream. You can always split later, when (and if) you actually need to. Modular: inside that monolith, every feature ( auth , notes , files , notifications …) is a strict module with walls around it.</p>
+        <p>Modules never touch each other&#x27;s database tables. They talk through clean commands, queries, and events: and CI blocks you if you cheat. Lite DDD: each module has small layers: presentation, application, domain, infrastructure.</p>
+        <p>Just enough structure to keep business logic pure and testable, without the enterprise paperwork. Simple to start, safe to scale: easy for a new developer (or an AI agent) to grasp in an afternoon, and solid when the team grows to twenty. Each domain module follows CQRS: thin controllers, single-responsibility commands and queries, pure domain entities, and Drizzle repositories.</p>
+        <p>Application code never throws: it returns neverthrow Results. The kind of boring that sleeps through the night? oRPC + REST with parity: type-safe RPC by default, REST fallback during migrations, interactive Scalar API docs at /api/docs Fine-grained authorization: one vocabulary ( notes:create , team:invite …), ownership checks, tenant and department predicates, enforced via decorators and services Zero-trust multi-tenancy: single or multi-tenant via one flag, automatic row-level isolation, Postgres RLS as defense in depth…</p>
 
 
 
         <h2>Why this matters</h2>
-        <p>So I built the starter I always wished existed: a production-grade modular monolith in TypeScript — one repo, one deployable, zero premature microservices — with all the boring-but-critical stuff already done. It highlights where brittle integrations become operational debt as vendors iterate quickly.</p>
+        <p>So I built the starter I always wished existed: a production-grade modular monolith in TypeScript: one repo, one deployable, zero premature microservices: with all the boring-but-critical stuff already done. It highlights where brittle integrations become operational debt as vendors iterate quickly.</p>
 
         <h2>Operational takeaways</h2>
         <ul>
           <li>You need auth, multi-tenancy, file uploads, notifications, emails, i18n, a web app, a mobile app, tests, observability… and three weeks later you&#x27;re still wiring boilerplate…</li>
-          <li>Modular — inside that monolith, every feature ( auth , notes , files , notifications …) is a strict module with walls around it.</li>
-          <li>Simple to start, safe to scale — easy for a new developer (or an AI agent) to grasp in an afternoon, and solid when the team grows to twenty.</li>
+          <li>Modular: inside that monolith, every feature ( auth , notes , files , notifications …) is a strict module with walls around it.</li>
+          <li>Simple to start, safe to scale: easy for a new developer (or an AI agent) to grasp in an afternoon, and solid when the team grows to twenty.</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--crema, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/ihssmaheel/i-wired-the-boring-80-so-you-can-build-the-interesting-20-3dfm" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/ihssmaheel/i-wired-the-boring-80-so-you-can-build-the-interesting-20-3dfm" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

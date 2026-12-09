@@ -6,7 +6,7 @@
   <title>Building a Hybrid Docker Orchestrator in Go: The Journey from Single VM to Multi-Node Cluster | TarsOnlineCafe</title>
   <meta name="description" content="Meet Gubernator (or gbnt ), a &quot;Goldilocks&quot; container orchestrator written in Go. To test the orchestrator realistically, we provisioned three Multipass…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260714-building-a-hybrid-docker-orchestrator-in-go-the-journey-from-c4403093.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Building a Hybrid Docker Orchestrator in Go: The Journey from Single VM to Multi-Node Cluster">
   <meta property="og:description" content="Meet Gubernator (or gbnt ), a &quot;Goldilocks&quot; container orchestrator written in Go. To test the orchestrator realistically, we provisioned three Multipass…">
@@ -219,7 +219,7 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>What if you could combine the native simplicity of Docker Compose with the decentralized targeting and reliability of HashiCorp Nomad ? In this post, I want to share how I took Gubernator from a single-node API to a fully decentralized, multi-node VM cluster with autonomous DNS resolution and local ingress routing—all co-authored alongside Antigravity , Google DeepMind&#x27;s agentic AI pair programmer. Kubernetes is the undisputed king of container orchestration, but for small-to-medium projects, homelabs, or edge deployments, it…</p>
+        <p>What if you could combine the native simplicity of Docker Compose with the decentralized targeting and reliability of HashiCorp Nomad ? In this post, I want to share how I took Gubernator from a single-node API to a fully decentralized, multi-node VM cluster with autonomous DNS resolution and local ingress routing, all co-authored alongside Antigravity , Google DeepMind&#x27;s agentic AI pair programmer. Kubernetes is the undisputed king of container orchestration, but for small-to-medium projects, homelabs, or edge deployments, it…</p>
         <p>Docker Swarm is simple but lacks fine-grained task scheduling constraints. Gubernator is designed to fill that sweet spot: Single Binary Portability: The same gbnt binary acts as the Central Manager (holding the centralized SQLite state) and the Worker Agents. Central SQLite with Local Cache: Workers run a local cache so that containers keep running and resolving internal routes even if connectivity to the Manager is lost.</p>
         <p>Instead of routing all external traffic through a single ingress proxy on the Manager, we built a fully decentralized routing scheme: Decentralized DNS (CoreDNS): When a stack is deployed, Gubernator registers the domain (e.g., hello-app.gbnt ) pointing directly to the IP of the Worker VM hosting the container. Localized Ingress (Caddy): Each VM runs its own independent Caddy Ingress container. Decentralized Caddyfiles: Caddy on the Manager only manages reverse-proxy rules for containers running locally on the Manager.</p>
         <p>Worker agents periodically poll the Manager for their assigned tasks and generate a local Caddyfile targeting only their local containers. This means if hello-app.gbnt is deployed on gbnt-worker2 ( 192.168.252.10 ): The client&#x27;s browser queries DNS, which resolves to 192.168.252.10 . The browser connects directly to Caddy on gbnt-worker2 on port 80.</p>
@@ -242,7 +242,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/gde/building-a-hybrid-docker-orchestrator-in-go-the-journey-from-single-vm-to-multi-node-cluster-3i7m" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/gde/building-a-hybrid-docker-orchestrator-in-go-the-journey-from-single-vm-to-multi-node-cluster-3i7m" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

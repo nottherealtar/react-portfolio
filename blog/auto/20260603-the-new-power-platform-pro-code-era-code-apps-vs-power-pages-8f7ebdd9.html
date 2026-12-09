@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>The new Power Platform Pro-Code Era: Code Apps vs Power Pages SPA | TarsOnlineCafe</title>
-  <meta name="description" content="That era is not over — canvas apps and model-driven apps are still excellent tools — but something has shifted , and it is worth naming clearly. This is…">
+  <meta name="description" content="That era is not over: canvas apps and model-driven apps are still excellent tools: but something has shifted , and it is worth naming clearly. This is…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260603-the-new-power-platform-pro-code-era-code-apps-vs-power-pages-8f7ebdd9.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The new Power Platform Pro-Code Era: Code Apps vs Power Pages SPA">
-  <meta property="og:description" content="That era is not over — canvas apps and model-driven apps are still excellent tools — but something has shifted , and it is worth naming clearly. This is…">
+  <meta property="og:description" content="That era is not over: canvas apps and model-driven apps are still excellent tools: but something has shifted , and it is worth naming clearly. This is…">
   <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/auto/20260603-the-new-power-platform-pro-code-era-code-apps-vs-power-pages-8f7ebdd9.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="The new Power Platform Pro-Code Era: Code Apps vs Power Pages SPA">
-  <meta name="twitter:description" content="That era is not over — canvas apps and model-driven apps are still excellent tools — but something has shifted , and it is worth naming clearly. This is…">
+  <meta name="twitter:description" content="That era is not over: canvas apps and model-driven apps are still excellent tools: but something has shifted , and it is worth naming clearly. This is…">
   <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The new Power Platform Pro-Code Era: Code Apps vs Power Pages SPA", "description": "That era is not over — canvas apps and model-driven apps are still excellent tools — but something has shifted , and it is worth naming clearly. This is…", "datePublished": "2026-06-03T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Organization", "name": "TarsOnlineCafe"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20260603-the-new-power-platform-pro-code-era-code-apps-vs-power-pages-8f7ebdd9.html"}, "isBasedOn": "https://dev.to/_neronotte/the-new-power-platform-pro-code-era-code-apps-vs-power-pages-spa-4d37", "wordCount": 1929}
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The new Power Platform Pro-Code Era: Code Apps vs Power Pages SPA", "description": "That era is not over: canvas apps and model-driven apps are still excellent tools: but something has shifted , and it is worth naming clearly. This is…", "datePublished": "2026-06-03T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Organization", "name": "TarsOnlineCafe"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20260603-the-new-power-platform-pro-code-era-code-apps-vs-power-pages-8f7ebdd9.html"}, "isBasedOn": "https://dev.to/_neronotte/the-new-power-platform-pro-code-era-code-apps-vs-power-pages-spa-4d37", "wordCount": 1929}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -215,7 +215,7 @@
           <span>DEV Community</span>
         </div>
         <h1>The new Power Platform Pro-Code Era: Code Apps vs Power Pages SPA</h1>
-        <p class="lede">That era is not over — canvas apps and model-driven apps are still excellent tools — but something has shifted , and it is worth naming clearly. This is where the Power Platform has always been something more interesting than its &quot;low code&quot; label suggests.</p>
+        <p class="lede">That era is not over: canvas apps and model-driven apps are still excellent tools: but something has shifted , and it is worth naming clearly. This is where the Power Platform has always been something more interesting than its &quot;low code&quot; label suggests.</p>
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
@@ -223,10 +223,10 @@
         <p>Consider what building a serious business application actually requires: a way to connect to the hundreds of external systems your organisation already uses; authentication and authorisation that your IT department will actually approve; server-side logic that keeps secrets off the client; APIs that can be called from any frontend; lifecycle management across dev, test, and production environments. All of it is work that stands between you and the thing you are actually trying to build . Dataverse gives you an enterprise-grade…</p>
         <p>Over 1,500 connectors let your app talk to Salesforce, SharePoint, Azure DevOps, or a payment gateway with a single CLI command and a generated TypeScript service, rather than weeks of OAuth plumbing. Power Automate handles the orchestration layer. The platform enforces your organisation&#x27;s Data Loss Prevention policies automatically.</p>
         <p>Custom APIs, server-side logic endpoints, and Dataverse plugins give you escape hatches for anything the platform does not handle natively. In short: the Power Platform takes care of everything that is not your business logic, so that your code can be exclusively about your business logic . That reframing matters because it changes the profile of developer the platform is now genuinely useful for .</p>
-        <p>It is professional engineers who want the productivity of a managed platform without surrendering control of what their users actually see and experience. Canvas apps are powerful but visually constrained. With Code Apps and Power Pages SPAs, you bring your own React application — your own components, your own design system, your own interaction patterns — and the platform simply becomes the infrastructure layer beneath it.</p>
-        <p>And yet they serve fundamentally different purposes, come with different toolchains, and make different trade-offs. If you are evaluating which path to take — or you are a platform architect trying to set a standard for your organisation — this post is for you. 🟠 Power Apps Code Apps are a code-first way to build apps that run inside Power Apps.</p>
-        <p>You write React (or any framework), scaffold and publish with the npx power-apps CLI (the older pac code command group will be deprecated in a future release — start migrating to the npm-based toolset now), and the Power Apps runtime handles authentication, hosting, and connector proxying. The result feels like a regular web app to your users, but it runs under the Power Apps umbrella — which means it inherits DLP policies, Conditional Access, sharing controls, and the full catalogue of 1,500+ Power Platform connectors. Note on…</p>
-        <p>The platform does also accommodate plain JavaScript and other frameworks; @wyattdave&#x27;s guide to plain-JS Code Apps is a practical example of a lighter-weight setup without the TypeScript or Vite overhead. Note on framework choice : The official tooling, scaffolding templates, generated connector service classes, and AI skills all target React + Vite + TypeScript — that is the well-supported default. The platform does also accommodate plain JavaScript and other frameworks; @wyattdave&#x27;s guide to plain-JS Code Apps is a practical…</p>
+        <p>It is professional engineers who want the productivity of a managed platform without surrendering control of what their users actually see and experience. Canvas apps are powerful but visually constrained. With Code Apps and Power Pages SPAs, you bring your own React application: your own components, your own design system, your own interaction patterns: and the platform simply becomes the infrastructure layer beneath it.</p>
+        <p>And yet they serve fundamentally different purposes, come with different toolchains, and make different trade-offs. If you are evaluating which path to take: or you are a platform architect trying to set a standard for your organisation: this post is for you. 🟠 Power Apps Code Apps are a code-first way to build apps that run inside Power Apps.</p>
+        <p>You write React (or any framework), scaffold and publish with the npx power-apps CLI (the older pac code command group will be deprecated in a future release: start migrating to the npm-based toolset now), and the Power Apps runtime handles authentication, hosting, and connector proxying. The result feels like a regular web app to your users, but it runs under the Power Apps umbrella: which means it inherits DLP policies, Conditional Access, sharing controls, and the full catalogue of 1,500+ Power Platform connectors. Note on…</p>
+        <p>The platform does also accommodate plain JavaScript and other frameworks; @wyattdave&#x27;s guide to plain-JS Code Apps is a practical example of a lighter-weight setup without the TypeScript or Vite overhead. Note on framework choice : The official tooling, scaffolding templates, generated connector service classes, and AI skills all target React + Vite + TypeScript: that is the well-supported default. The platform does also accommodate plain JavaScript and other frameworks; @wyattdave&#x27;s guide to plain-JS Code Apps is a practical…</p>
 
 
 
@@ -242,7 +242,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/_neronotte/the-new-power-platform-pro-code-era-code-apps-vs-power-pages-spa-4d37" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/_neronotte/the-new-power-platform-pro-code-era-code-apps-vs-power-pages-spa-4d37" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

@@ -60,7 +60,17 @@ if (existsSync(assetsDir)) {
   steps.push({ action: 'cp', from: 'assets', to: 'assets', note: 'hashed vite bundles' })
 }
 
-for (const f of ['logo.png', 'favicon.svg', 'icons.svg']) {
+for (const f of [
+  'logo.png',
+  'favicon.svg',
+  'favicon.ico',
+  'favicon-16.png',
+  'favicon-32.png',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png',
+  'icons.svg',
+]) {
   if (existsSync(join(src, f))) steps.push({ action: 'copy', from: f, to: f })
 }
 

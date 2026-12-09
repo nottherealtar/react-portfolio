@@ -6,7 +6,7 @@
   <title>Taming a 40-Minute Lean CI: Three Rounds, Three Wrong Suspects | TarsOnlineCafe</title>
   <meta name="description" content="Our Lean 4 + mathlib project used to spend 41 minutes in CI on every single PR. This article records the improvement in three rounds, each written in the…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260802-taming-a-40-minute-lean-ci-three-rounds-three-wrong-suspects-365801af.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Taming a 40-Minute Lean CI: Three Rounds, Three Wrong Suspects">
   <meta property="og:description" content="Our Lean 4 + mathlib project used to spend 41 minutes in CI on every single PR. This article records the improvement in three rounds, each written in the…">
@@ -219,14 +219,14 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>Today, the worst case — rebuilding the heaviest files from scratch — takes 12 minutes, and an ordinary PR finishes in a few minutes on an incremental build. Spoiler up front: all three times, the first hypothesis — the culprit our intuition pointed at — turned out to be innocent. The hero of this story is not any individual trick.</p>
+        <p>Today, the worst case: rebuilding the heaviest files from scratch: takes 12 minutes, and an ordinary PR finishes in a few minutes on an incremental build. Spoiler up front: all three times, the first hypothesis: the culprit our intuition pointed at: turned out to be innocent. The hero of this story is not any individual trick.</p>
         <p>It is the profiling that kept calmly rejecting our hypotheses. Lean-specific concepts are explained as they appear, so you should be able to follow without knowing Lean. Nearly all of the measurement and implementation in these three rounds was done by AI agents (Rounds 1 and 2 in interactive sessions with a human present; Round 3 by an autonomous loop driven by a requirements document).</p>
-        <p>The human — me — did two things: approve the numeric targets and accept the results. The second half of the article covers that operation, in particular the machinery that keeps an AI from converging on cheap solutions. The subject is AlgebraicArchitectureTheoryV2 , the same monorepo my previous articles have covered — a formal verification of a theory of software architecture in Lean 4.</p>
-        <p>Here is the complete list of Lean machinery this article needs — five items: For scale: the audit covers 4,000+ declarations, and among them sits one heavyweight file — a construction of schemes from algebraic geometry — that took 38 minutes to build on its own. Alongside lake build , every PR runs a kernel axiom audit — a machine check that every theorem is genuinely proved, with no cheating in the proofs. That gate is non-negotiable; Round 1 explains what it actually does.</p>
+        <p>The human: me: did two things: approve the numeric targets and accept the results. The second half of the article covers that operation, in particular the machinery that keeps an AI from converging on cheap solutions. The subject is AlgebraicArchitectureTheoryV2 , the same monorepo my previous articles have covered: a formal verification of a theory of software architecture in Lean 4.</p>
+        <p>Here is the complete list of Lean machinery this article needs: five items: For scale: the audit covers 4,000+ declarations, and among them sits one heavyweight file: a construction of schemes from algebraic geometry: that took 38 minutes to build on its own. Alongside lake build , every PR runs a kernel axiom audit: a machine check that every theorem is genuinely proved, with no cheating in the proofs. That gate is non-negotiable; Round 1 explains what it actually does.</p>
         <p>Round 1: The axiom audit, 7m 11s → 11s In Lean, every theorem is derived from axioms, and the derivation is machine-checked by the kernel (a small, trusted checker). &quot;The proof went through&quot; means it passed this check. The important wrinkle is that Lean has an escape hatch called sorry .</p>
         <p>Writing sorry means &quot;I&#x27;ll prove this part later,&quot; and it does not fail on the spot (your editor does show a warning). Internally, it silently assumes an axiom called sorryAx . Users can also add arbitrary unproven propositions as axioms with the axiom keyword.</p>
-        <p>In other words, &quot;CI is green&quot; alone cannot distinguish &quot;everything is proved&quot; from &quot;someone plugged the gaps with axioms.&quot; So for each declaration, we walk its dependencies all the way down and compute the set of axioms it reaches , then check that this set stays within the three standard axioms accepted across Lean and mathlib — propext , Quot.sound , and Classical.choice (the axiom of choice is that last one). A hidden sorry or a smuggled-in axiom cannot survive it. If you call yourself a formal verification project, you don&#x27;t get…</p>
-        <p>Lean exposes this walk-and-collect operation as a function called collectAxioms (it is the same machinery that runs when you type #print axioms my_theorem ). Our CI ran it over every declaration — 1,207 at the time, over 4,300 today — and that step took 7 minutes 11 seconds on every run. The audit was heavier than the build itself.</p>
+        <p>In other words, &quot;CI is green&quot; alone cannot distinguish &quot;everything is proved&quot; from &quot;someone plugged the gaps with axioms.&quot; So for each declaration, we walk its dependencies all the way down and compute the set of axioms it reaches , then check that this set stays within the three standard axioms accepted across Lean and mathlib: propext , Quot.sound , and Classical.choice (the axiom of choice is that last one). A hidden sorry or a smuggled-in axiom cannot survive it. If you call yourself a formal verification project, you don&#x27;t get…</p>
+        <p>Lean exposes this walk-and-collect operation as a function called collectAxioms (it is the same machinery that runs when you type #print axioms my_theorem ). Our CI ran it over every declaration: 1,207 at the time, over 4,300 today: and that step took 7 minutes 11 seconds on every run. The audit was heavier than the build itself.</p>
 
 
 
@@ -236,13 +236,13 @@
         <h2>Operational takeaways</h2>
         <ul>
           <li>Nearly all of the measurement and implementation in these three rounds was done by AI agents (Rounds 1 and 2 in interactive sessions with a human present; Round 3 by an…</li>
-          <li>Alongside lake build , every PR runs a kernel axiom audit — a machine check that every theorem is genuinely proved, with no cheating in the proofs.</li>
+          <li>Alongside lake build , every PR runs a kernel axiom audit: a machine check that every theorem is genuinely proved, with no cheating in the proofs.</li>
           <li>The result flatly contradicted the intuition: Elaborating the 5,000-line listing: zero difference (changing the line count substantially didn&#x27;t move the audit time)…</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/iroha1203/taming-a-40-minute-lean-ci-three-rounds-three-wrong-suspects-7ke" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/iroha1203/taming-a-40-minute-lean-ci-three-rounds-three-wrong-suspects-7ke" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

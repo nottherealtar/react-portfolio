@@ -6,7 +6,7 @@
   <title>10 Practical Things You Can Build With n8n and MCP | TarsOnlineCafe</title>
   <meta name="description" content="MCP gives AI clients a structured way to discover and invoke capabilities. The practical version is narrower and more valuable: the AI can list approved…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260905-10-practical-things-you-can-build-with-n8n-and-mcp-5bdd592e.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="10 Practical Things You Can Build With n8n and MCP">
   <meta property="og:description" content="MCP gives AI clients a structured way to discover and invoke capabilities. The practical version is narrower and more valuable: the AI can list approved…">
@@ -221,7 +221,7 @@
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>The first time an AI assistant triggers a real workflow, the interesting question is not “Can it do that?” It is: “Should it be allowed to do that, and what happens when it gets it wrong?” That is the tension with n8n and MCP . n8n gives you deterministic automation: webhooks, schedules, API calls, transformations, error paths, notifications, and human-review steps. Put them together and you get something much more useful than a chatbot: an AI system that can operate approved business processes.</p>
         <p>The trick is to avoid the naive version, where the agent can “do automation” with no boundaries. Here are ten things worth building with n8n and MCP, starting with low-risk patterns and moving toward more ambitious production use cases. The best n8n + MCP projects usually fall into three categories: Visibility: Let an AI assistant explain what automations exist and what they do.</p>
-        <p>Controlled execution: Let the AI trigger approved workflows with validated input. Operational coordination: Let the AI request, track, and summarize workflow-based processes without owning the risky actions itself. Only later consider workflow creation, modification, or activation—and even then, gate it heavily.</p>
+        <p>Controlled execution: Let the AI trigger approved workflows with validated input. Operational coordination: Let the AI request, track, and summarize workflow-based processes without owning the risky actions itself. Only later consider workflow creation, modification, or activation, and even then, gate it heavily.</p>
         <p>A read-only “what automations do we have?” assistant An approved-action gateway for existing n8n workflows Support ticket triage with structured outcomes Document intake and extraction pipelines On-demand report generation and delivery Incident response coordination without giving the agent root The production checklist I would use The architecture that keeps this sane A practical n8n + MCP system usually looks like this: The MCP server is the front door. It exposes tools such as: n8n remains the automation runtime. It does the…</p>
         <p>The AI should not be the place where business-critical side effects are invented. It should be the interface that selects and invokes well-defined processes. Nobody remembers which ones are active, what they do, who owns them, or which webhook belongs to which process.</p>
         <p>Why it matters: Before an AI can safely trigger automation, it needs to understand the automation catalog. A surprising number of automation incidents start with someone calling the wrong workflow because the naming was ambiguous. The MCP server can expose resources or tools that describe: You can generate this catalog from n8n metadata, a Git repository, a Notion page, a database table, or a simple JSON file maintained alongside your workflows.</p>
@@ -242,7 +242,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/hosseinhezami/10-practical-things-you-can-build-with-n8n-and-mcp-koh" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/hosseinhezami/10-practical-things-you-can-build-with-n8n-and-mcp-koh" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

@@ -6,7 +6,7 @@
   <title>Crack AI Testing Interview in 7 Days | TarsOnlineCafe</title>
   <meta name="description" content="Interviews now probe whether you can reason about probabilistic systems, define quality when there is no single correct answer, and build evaluation…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260704-crack-ai-testing-interview-in-7-days-7b0b99e2.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Crack AI Testing Interview in 7 Days">
   <meta property="og:description" content="Interviews now probe whether you can reason about probabilistic systems, define quality when there is no single correct answer, and build evaluation…">
@@ -222,8 +222,8 @@
         <p>The Enterprise Interview Playbook for Experienced SDETs Transitioning into AI Testing (2026 Edition) Website: https://himanshuai.com Note: 👉 Take the 7-Day Challenge and grab the full 18-Books Bundle Why AI Testing Interviews Have Changed The Complete 7-Day Interview Preparation Plan Prompt Engineering Interview Questions Retrieval-Augmented Generation (RAG) Prompt Injection Testing and AI Security Evaluation Tooling: DeepEval, Promptfoo, LangSmith Production AI Failures: Ten Interview Scenarios Interview Rounds and Salary…</p>
         <p>AI systems are non-deterministic: the same input can produce different outputs across runs, temperatures, and model versions. Traditional pass/fail assertions break down because correctness becomes a distribution rather than a boolean. Hiring managers want to know if you understand why AI testing is fundamentally different, not just that it is.</p>
         <p>They are filtering out candidates who treat an LLM like a REST endpoint they can assert status == 200 against. The intent is to see if you can operate where ground truth is fuzzy, where a &quot;bug&quot; might be a hallucination, a jailbreak, a retrieval miss, or a silent quality drift after a model upgrade. A financial services company shipped an LLM-powered customer support assistant.</p>
-        <p>The deterministic test suite passed 100 percent for months. Then a vendor silently updated the underlying model version. Response accuracy on policy questions dropped, but no test failed because none of them measured semantic correctness — they only checked that a response was returned within latency limits.</p>
-        <p>The incident was discovered by a spike in escalations, not by QA. Q: Why can&#x27;t you use traditional assertion-based testing for LLM outputs? Because assertions assume determinism and a single expected value, while LLM outputs are a distribution — the same input yields different valid phrasings across runs, temperatures, and model versions.</p>
+        <p>The deterministic test suite passed 100 percent for months. Then a vendor silently updated the underlying model version. Response accuracy on policy questions dropped, but no test failed because none of them measured semantic correctness: they only checked that a response was returned within latency limits.</p>
+        <p>The incident was discovered by a spike in escalations, not by QA. Q: Why can&#x27;t you use traditional assertion-based testing for LLM outputs? Because assertions assume determinism and a single expected value, while LLM outputs are a distribution: the same input yields different valid phrasings across runs, temperatures, and model versions.</p>
         <p>Exact-match or keyword assertions are brittle and miss semantic regressions, so I test behavioral properties (faithfulness, relevance, safety, format) instead. Q: What does &quot;correctness&quot; mean for a generative system? It is not a single right string but a set of measurable properties: is the answer grounded in the source, relevant to the question, safe, correctly formatted, and consistent with references where they exist.</p>
         <p>I decompose correctness into those criteria and score each rather than checking one expected output. Q: How would you detect a silent quality regression after a model upgrade? I pin the model version behind a gateway, run the golden-dataset eval suite on every model or prompt change in CI, and track metric deltas over time with alerting on threshold breaches.</p>
         <p>In production I add online evals on sampled traffic so drift surfaces before escalations do. &quot;Traditional assertions assume determinism and a single expected value. LLM outputs are distributions, so I test at the behavioral level: I define evaluation criteria (faithfulness, relevance, safety, format compliance), build a golden dataset with expected properties rather than exact strings, and score outputs with a mix of deterministic checks, model-graded evals, and human review on a sampled subset.</p>
@@ -242,7 +242,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/himanshuai/crack-ai-testing-interview-in-7-days-27kb" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/himanshuai/crack-ai-testing-interview-in-7-days-27kb" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

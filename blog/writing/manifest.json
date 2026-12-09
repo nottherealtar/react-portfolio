@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Building this portfolio on paper",
+    "date": "2026-12-09",
+    "category": "portfolio, web",
+    "summary": "How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.",
+    "link": "building-this-portfolio.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "A client site that is already live",
+    "date": "2026-12-08",
+    "category": "work, web",
+    "summary": "What the homepage already says about WeSolveYourProblem, the Cape Town site at solvemyproblem.co.za. Nothing here is new beyond that public page.",
+    "link": "a-live-client-site.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "Public tools under nottherealtar",
+    "date": "2026-12-07",
+    "category": "tools, github",
+    "summary": "A short list of original public GitHub repositories under nottherealtar, using only each repository's own description. Draft until Josh confirms the list.",
+    "link": "public-tools.html",
+    "draft": true,
+    "automated": false
+  }
+]

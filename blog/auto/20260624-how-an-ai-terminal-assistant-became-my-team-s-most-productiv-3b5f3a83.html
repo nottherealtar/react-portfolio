@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>How an AI Terminal Assistant Became My Team&#x27;s Most Productive Engineer - Opencode + Claude + MCP | TarsOnlineCafe</title>
-  <meta name="description" content="The Setup Nobody Believes Is This Simple Focused Sessions — One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to…">
+  <meta name="description" content="The Setup Nobody Believes Is This Simple Focused Sessions: One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260624-how-an-ai-terminal-assistant-became-my-team-s-most-productiv-3b5f3a83.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How an AI Terminal Assistant Became My Team&#x27;s Most Productive Engineer - Opencode + Claude + MCP">
-  <meta property="og:description" content="The Setup Nobody Believes Is This Simple Focused Sessions — One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to…">
+  <meta property="og:description" content="The Setup Nobody Believes Is This Simple Focused Sessions: One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to…">
   <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/auto/20260624-how-an-ai-terminal-assistant-became-my-team-s-most-productiv-3b5f3a83.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="How an AI Terminal Assistant Became My Team&#x27;s Most Productive Engineer - Opencode + Claude + MCP">
-  <meta name="twitter:description" content="The Setup Nobody Believes Is This Simple Focused Sessions — One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to…">
+  <meta name="twitter:description" content="The Setup Nobody Believes Is This Simple Focused Sessions: One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to…">
   <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How an AI Terminal Assistant Became My Team's Most Productive Engineer - Opencode + Claude + MCP", "description": "The Setup Nobody Believes Is This Simple Focused Sessions — One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to…", "datePublished": "2026-06-24T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Organization", "name": "TarsOnlineCafe"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20260624-how-an-ai-terminal-assistant-became-my-team-s-most-productiv-3b5f3a83.html"}, "isBasedOn": "https://dev.to/velumal09/how-an-ai-terminal-assistant-became-my-teams-most-productive-engineer-opencode-claude-mcp-362i", "wordCount": 1654}
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How an AI Terminal Assistant Became My Team's Most Productive Engineer - Opencode + Claude + MCP", "description": "The Setup Nobody Believes Is This Simple Focused Sessions: One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to…", "datePublished": "2026-06-24T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Organization", "name": "TarsOnlineCafe"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20260624-how-an-ai-terminal-assistant-became-my-team-s-most-productiv-3b5f3a83.html"}, "isBasedOn": "https://dev.to/velumal09/how-an-ai-terminal-assistant-became-my-teams-most-productive-engineer-opencode-claude-mcp-362i", "wordCount": 1654}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -209,18 +209,18 @@
           <span>DEV Community</span>
         </div>
         <h1>How an AI Terminal Assistant Became My Team&#x27;s Most Productive Engineer - Opencode + Claude + MCP</h1>
-        <p class="lede">The Setup Nobody Believes Is This Simple Focused Sessions — One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to FRIDAY — The Agent That Investigates Incidents Autonomously From FRIDAY to JARVIS — Thinking About Write-Path Autonomy Deleting 130,000 Accounts Without Writing Code Learning the Entire Product in Conversations It was 11pm on a Tuesday.</p>
+        <p class="lede">The Setup Nobody Believes Is This Simple Focused Sessions: One Agent, One Mission How It Became a Force Multiplier for Incident Response From OpenCode to FRIDAY: The Agent That Investigates Incidents Autonomously From FRIDAY to JARVIS: Thinking About Write-Path Autonomy Deleting 130,000 Accounts Without Writing Code Learning the Entire Product in Conversations It was 11pm on a Tuesday.</p>
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>A cache migration in our production environment had just caused thousands of authentication failures for two of our largest enterprise customers. And our engineers were alt-tabbing between AWS console, Datadog, GitHub, Azure DevOps, and PagerDuty trying to piece together what happened. Three weeks later, when we needed to attempt the same change again, an engineer typed this into a terminal: &quot;Review the ADO change ticket, compare the MOP against the actual ElastiCache configuration in prod region, check the K8s config repo for how…</p>
-        <p>That system is OpenCode — an AI-powered CLI assistant connected to our entire operational stack through the MC(Model Context Protocol). And it has fundamentally changed how a 20-person platform engineering team manages infrastructure serving thousands of enterprise tenants and processing millions of authentication requests daily. A terminal application on an engineer&#x27;s laptop.</p>
-        <p>You type questions or tasks in plain English. It responds with answers pulled from live production systems . When you ask a question, the AI doesn&#x27;t guess — it makes real API calls against real systems and works with real data .</p>
-        <p>Ask &quot;what&#x27;s our AWS spend this month?&quot; — it queries Cost Explorer. Ask &quot;which tenant generates the most provisioning traffic?&quot; — it aggregates Datadog logs. Ask &quot;what did that PR change in the K8s config repo?&quot; — it reads the actual file diff from GitHub.</p>
-        <p>Ask all three in the same sentence and it does them in parallel. Each MCP server gets a block: here&#x27;s the server binary, here&#x27;s the credentials, connect. It calls tools by name — &quot;search logs in Datadog&quot; or &quot;describe EKS clusters&quot; and the MCP server handles authentication, pagination, error handling, and response formatting.</p>
-        <p>Adding a new system takes about ten minutes. Write a config block, provide credentials, restart. Focused Sessions — One Agent, One Mission Here&#x27;s something that changes how you think about AI assistants: you can create focused sessions with a single purpose .</p>
-        <p>Right now, as I write this article, I have an OpenCode session that&#x27;s been running for days as a documentation advisor . It&#x27;s reviewed my architecture docs, drafted technical articles, generated formal roadmap documents, and is tracking project milestones. When I start a new conversation about something unrelated, I can tell the session: &quot;This session is reserved for documentation work only&quot; — and it keeps me focused.</p>
-        <p>This pattern works for any focused workstream: Each session maintains context across the entire conversation. The AI remembers what you discussed 3 hours ago. Beyond focused sessions, you can create sub-agents — specialized configurations trained for specific domains: Generates formal documents — postmortems, RCA reports, roadmaps, technical specs.</p>
+        <p>That system is OpenCode: an AI-powered CLI assistant connected to our entire operational stack through the MC(Model Context Protocol). And it has fundamentally changed how a 20-person platform engineering team manages infrastructure serving thousands of enterprise tenants and processing millions of authentication requests daily. A terminal application on an engineer&#x27;s laptop.</p>
+        <p>You type questions or tasks in plain English. It responds with answers pulled from live production systems . When you ask a question, the AI doesn&#x27;t guess: it makes real API calls against real systems and works with real data .</p>
+        <p>Ask &quot;what&#x27;s our AWS spend this month?&quot;: it queries Cost Explorer. Ask &quot;which tenant generates the most provisioning traffic?&quot;: it aggregates Datadog logs. Ask &quot;what did that PR change in the K8s config repo?&quot;: it reads the actual file diff from GitHub.</p>
+        <p>Ask all three in the same sentence and it does them in parallel. Each MCP server gets a block: here&#x27;s the server binary, here&#x27;s the credentials, connect. It calls tools by name: &quot;search logs in Datadog&quot; or &quot;describe EKS clusters&quot; and the MCP server handles authentication, pagination, error handling, and response formatting.</p>
+        <p>Adding a new system takes about ten minutes. Write a config block, provide credentials, restart. Focused Sessions: One Agent, One Mission Here&#x27;s something that changes how you think about AI assistants: you can create focused sessions with a single purpose .</p>
+        <p>Right now, as I write this article, I have an OpenCode session that&#x27;s been running for days as a documentation advisor . It&#x27;s reviewed my architecture docs, drafted technical articles, generated formal roadmap documents, and is tracking project milestones. When I start a new conversation about something unrelated, I can tell the session: &quot;This session is reserved for documentation work only&quot;: and it keeps me focused.</p>
+        <p>This pattern works for any focused workstream: Each session maintains context across the entire conversation. The AI remembers what you discussed 3 hours ago. Beyond focused sessions, you can create sub-agents: specialized configurations trained for specific domains: Generates formal documents: postmortems, RCA reports, roadmaps, technical specs.</p>
 
 
 
@@ -231,12 +231,12 @@
         <ul>
           <li>And our engineers were alt-tabbing between AWS console, Datadog, GitHub, Azure DevOps, and PagerDuty trying to piece together what happened.</li>
           <li>It responds with answers pulled from live production systems .</li>
-          <li>Focused Sessions — One Agent, One Mission Here&#x27;s something that changes how you think about AI assistants: you can create focused sessions with a single purpose .</li>
+          <li>Focused Sessions: One Agent, One Mission Here&#x27;s something that changes how you think about AI assistants: you can create focused sessions with a single purpose .</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/velumal09/how-an-ai-terminal-assistant-became-my-teams-most-productive-engineer-opencode-claude-mcp-362i" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/velumal09/how-an-ai-terminal-assistant-became-my-teams-most-productive-engineer-opencode-claude-mcp-362i" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

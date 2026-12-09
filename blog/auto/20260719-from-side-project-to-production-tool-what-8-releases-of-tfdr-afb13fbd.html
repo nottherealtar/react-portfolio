@@ -6,7 +6,7 @@
   <title>From Side Project to Production Tool: What 8 Releases of tfdrift Taught Me About Building DevOps Tooling | TarsOnlineCafe</title>
   <meta name="description" content="Incremental scanning changed everything This was the most recent addition and probably the most impactful. For a repo with 20 workspaces, that meant 20…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260719-from-side-project-to-production-tool-what-8-releases-of-tfdr-afb13fbd.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="From Side Project to Production Tool: What 8 Releases of tfdrift Taught Me About Building DevOps Tooling">
   <meta property="og:description" content="Incremental scanning changed everything This was the most recent addition and probably the most impactful. For a repo with 20 workspaces, that meant 20…">
@@ -221,12 +221,12 @@
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>Three months ago, tfdrift was 60 lines of Python that shelled out to terraform plan and printed a colored table. Today it has incremental scanning, parallel workers, drift history tracking, cost impact estimation, native GitHub Actions annotations, and a severity classification engine with 60+ rules across three cloud providers. Here&#x27;s what changed, what I learned, and what I&#x27;d do differently.</p>
         <p>Others were nice-to-haves that nobody asked for. Here&#x27;s what landed, in order of how much they actually mattered to users. Before incremental scanning, every tfdrift scan and every tfdrift watch cycle re-scanned every workspace from scratch.</p>
-        <p>Now tfdrift maintains a local cache that tracks file checksums for each workspace. bash# First scan — checks everything tfdrift scan --path ./infrastructure tfdrift scan --path ./infrastructure For watch mode, this is transformative. Instead of hammering your cloud provider&#x27;s APIs every 30 minutes with 20 plan calls, it only re-checks workspaces where files actually changed.</p>
+        <p>Now tfdrift maintains a local cache that tracks file checksums for each workspace. bash# First scan: checks everything tfdrift scan --path ./infrastructure tfdrift scan --path ./infrastructure For watch mode, this is transformative. Instead of hammering your cloud provider&#x27;s APIs every 30 minutes with 20 plan calls, it only re-checks workspaces where files actually changed.</p>
         <p>The cache lives at ~/.tfdrift/cache.json and can be cleared with tfdrift scan --no-cache. Parallel scanning was the obvious optimization Sequential scanning was the first bottleneck anyone hit. Each terraform plan call takes 3-8 seconds depending on workspace size and API latency.</p>
         <p>Twenty workspaces sequentially means 60-160 seconds of waiting. bash# Parallel scanning with 8 workers tfdrift scan --path ./infrastructure --workers 8 Combined with incremental scanning, a typical re-scan of a large repo now takes under 10 seconds. That&#x27;s the difference between running drift checks as part of your CI pipeline and running them &quot;when someone remembers.&quot; Cost estimation got people&#x27;s attention This was the feature that generated the most conversation.</p>
         <p>When an instance type drifts, knowing it&#x27;s &quot;HIGH severity&quot; is useful. Knowing it&#x27;s &quot;+$89.28/month&quot; is what gets the finance team involved. Severity Resource Changed Cost Impact HIGH aws_instance.web[0] instance_type +$89.28/mo MEDIUM aws_rds_instance.prod instance_class +$215.00/mo Estimated total cost impact: +$304.28/mo The pricing module covers on-demand us-east-1 prices for EC2, RDS, Aurora, ElastiCache, and EKS node groups.</p>
-        <p>It&#x27;s clearly labeled as approximate — actual costs depend on reserved instances, savings plans, and region. Now it emits native annotations: ::error:: for Critical and High severity drift :⚠️: for Medium ::notice:: for Low These show up inline in the Actions log and as annotations on PR diffs. It also writes a Markdown summary table to $GITHUB_STEP_SUMMARY, so reviewers see a clean drift report on the job summary page without digging through logs.</p>
-        <p>The flag is auto-detected — if $GITHUB_ACTIONS is set, annotations are emitted automatically. Drift history answered the &quot;is it getting better?&quot; question Every scan now auto-saves results to a SQLite database at ~/.tfdrift/history.db. The tfdrift history command queries it: This answers questions that were previously impossible without external tooling: Is our drift count trending up or down?</p>
+        <p>It&#x27;s clearly labeled as approximate: actual costs depend on reserved instances, savings plans, and region. Now it emits native annotations: ::error:: for Critical and High severity drift :⚠️: for Medium ::notice:: for Low These show up inline in the Actions log and as annotations on PR diffs. It also writes a Markdown summary table to $GITHUB_STEP_SUMMARY, so reviewers see a clean drift report on the job summary page without digging through logs.</p>
+        <p>The flag is auto-detected: if $GITHUB_ACTIONS is set, annotations are emitted automatically. Drift history answered the &quot;is it getting better?&quot; question Every scan now auto-saves results to a SQLite database at ~/.tfdrift/history.db. The tfdrift history command queries it: This answers questions that were previously impossible without external tooling: Is our drift count trending up or down?</p>
 
 
 
@@ -242,7 +242,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/sudarshan_thakur_1e141b99/from-side-project-to-production-tool-what-8-releases-of-tfdrift-taught-me-about-building-devops-30m8" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/sudarshan_thakur_1e141b99/from-side-project-to-production-tool-what-8-releases-of-tfdrift-taught-me-about-building-devops-30m8" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

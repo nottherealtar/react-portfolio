@@ -6,7 +6,7 @@
   <title>Why TPUs Aren&#x27;t Popular (Even Though They&#x27;re Cheaper Per Token) | TarsOnlineCafe</title>
   <meta name="description" content="The one architectural fact that explains everything: static shapes NVIDIA GPUs are SIMT (Single Instruction, Multiple Threads) processors. A systolic array…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260605-why-tpus-aren-t-popular-even-though-they-re-cheaper-per-toke-0fc2d019.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Why TPUs Aren&#x27;t Popular (Even Though They&#x27;re Cheaper Per Token)">
   <meta property="og:description" content="The one architectural fact that explains everything: static shapes NVIDIA GPUs are SIMT (Single Instruction, Multiple Threads) processors. A systolic array…">
@@ -219,14 +219,14 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>If you only look at the spec sheet, the TPU story is overwhelming: lower cost-per-token, dramatically better watts-per-token, deterministic latency. And yet most of the industry — including the inference traffic behind ChatGPT and Claude&#x27;s web UI — still runs on NVIDIA. The gap between &quot;cheaper on paper&quot; and &quot;what people actually deploy&quot; is not a marketing failure.</p>
-        <p>This post is about where that tax comes from and why only a handful of companies can afford to pay it. They schedule threads dynamically at runtime and page memory on demand. TPUs and AWS Trainium are not GPUs — they are systolic arrays : a grid of multiply-accumulate units wired directly to their neighbors, fed by an ahead-of-time compiler (XLA for TPU, the Neuron compiler for Trainium).</p>
-        <p>Weights are loaded once and stay stationary in the processing elements; activations slide through like a bucket brigade. Change the sequence length or batch size by even one token and the data routes and memory addresses have to be recomputed — which means the compiler has to generate a new binary . Here&#x27;s what it forces on you at inference time: So before any token reaches the chip, you need an answer to: &quot;what shape is this, and which precompiled binary does it route to?&quot; On NVIDIA you never ask that question.</p>
-        <p>Java The cleanest mental model: NVIDIA is Python, TPU/Trainium is Java. Nothing runs until it&#x27;s compiled to a fixed binary ( NEFF for Neuron, an XLA executable for TPU). In exchange for boilerplate and rigid discipline, you get extreme execution efficiency — once everything fits the contract.</p>
-        <p>AMD&#x27;s Instinct line (CDNA, ROCm) sits firmly on the NVIDIA/Python side : SIMT, dynamic shapes, PagedAttention support, and a HIPIFY toolchain whose entire purpose is to run your existing CUDA code unchanged. The static/dynamic split is the real fault line — not the vendor logos. What &quot;handle dynamic input on static hardware&quot; actually costs you in code Suppose three users hit your endpoint at once: 3,000 / 4,000 / 1,000 tokens.</p>
+        <p>If you only look at the spec sheet, the TPU story is overwhelming: lower cost-per-token, dramatically better watts-per-token, deterministic latency. And yet most of the industry: including the inference traffic behind ChatGPT and Claude&#x27;s web UI: still runs on NVIDIA. The gap between &quot;cheaper on paper&quot; and &quot;what people actually deploy&quot; is not a marketing failure.</p>
+        <p>This post is about where that tax comes from and why only a handful of companies can afford to pay it. They schedule threads dynamically at runtime and page memory on demand. TPUs and AWS Trainium are not GPUs: they are systolic arrays : a grid of multiply-accumulate units wired directly to their neighbors, fed by an ahead-of-time compiler (XLA for TPU, the Neuron compiler for Trainium).</p>
+        <p>Weights are loaded once and stay stationary in the processing elements; activations slide through like a bucket brigade. Change the sequence length or batch size by even one token and the data routes and memory addresses have to be recomputed: which means the compiler has to generate a new binary . Here&#x27;s what it forces on you at inference time: So before any token reaches the chip, you need an answer to: &quot;what shape is this, and which precompiled binary does it route to?&quot; On NVIDIA you never ask that question.</p>
+        <p>Java The cleanest mental model: NVIDIA is Python, TPU/Trainium is Java. Nothing runs until it&#x27;s compiled to a fixed binary ( NEFF for Neuron, an XLA executable for TPU). In exchange for boilerplate and rigid discipline, you get extreme execution efficiency: once everything fits the contract.</p>
+        <p>AMD&#x27;s Instinct line (CDNA, ROCm) sits firmly on the NVIDIA/Python side : SIMT, dynamic shapes, PagedAttention support, and a HIPIFY toolchain whose entire purpose is to run your existing CUDA code unchanged. The static/dynamic split is the real fault line: not the vendor logos. What &quot;handle dynamic input on static hardware&quot; actually costs you in code Suppose three users hit your endpoint at once: 3,000 / 4,000 / 1,000 tokens.</p>
         <p>On NVIDIA you don&#x27;t pad and you don&#x27;t build a mask. You concatenate them into one flat 8,000-token buffer and hand FlashAttention a cu_seqlens index marking the boundaries: The kernel reads the boundary index and isolates each user&#x27;s context in hardware. The code is &quot;just the model logic.&quot; On a TPU you can&#x27;t reshape the systolic array, so you do the opposite: force everything into one fixed [batch, STATIC_SEQ_LEN] rectangle and use math to erase the parts you don&#x27;t want computed.</p>
         <p>Two things in that snippet are pure consequences of static silicon: xm.mark_step() is the real execution trigger. Unlike CUDA&#x27;s eager mode, calling model(x) on XLA only accumulates a graph . Nothing runs on the chip until mark_step() compiles the accumulated graph into one fixed binary and ships it.</p>
-        <p>masked_fill(..., -1e9) is a hack, not an optimization. NVIDIA&#x27;s varlen path skips the cross-user multiplications entirely. The systolic array can&#x27;t skip — it must multiply every cell of the rectangle, including the zeros, and then you mathematically null them out in softmax afterward.</p>
+        <p>masked_fill(..., -1e9) is a hack, not an optimization. NVIDIA&#x27;s varlen path skips the cross-user multiplications entirely. The systolic array can&#x27;t skip: it must multiply every cell of the rectangle, including the zeros, and then you mathematically null them out in softmax afterward.</p>
 
 
 
@@ -242,7 +242,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/toyama0919/why-tpus-arent-popular-even-though-theyre-cheaper-per-token-188g" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/toyama0919/why-tpus-arent-popular-even-though-theyre-cheaper-per-token-188g" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

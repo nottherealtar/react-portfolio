@@ -1,545 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Automation Blog | Joshua Coetzer — Integration &amp; AI Signals</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" href="/logo.png" type="image/png">
-    <link rel="apple-touch-icon" href="/logo.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/blog.html">
-    <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-    <meta name="description" content="Automation, integration, and AI implementation briefs from Joshua Coetzer (Johannesburg) — Azure, Freshworks, APIs, and ops workflows for recruiters evaluating technical depth and for teams shipping real business outcomes.">
-    <meta name="keywords" content="automation blog, integration engineer, AI workflows, API, Azure Logic Apps, Freshworks, operations, Joshua Coetzer, Josh Coetzer, TarsOnlineCafe, Johannesburg">
-    <meta name="author" content="Joshua Coetzer">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="theme-color" content="#050403">
-    <meta property="og:title" content="Automation Blog | Joshua Coetzer — TarsOnlineCafe">
-    <meta property="og:description" content="Automation, integration, and AI implementation briefs for real business outcomes.">
-    <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/blog.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="TarsOnlineCafe">
-    <meta property="og:locale" content="en_ZA">
-    <meta property="og:image" content="https://www.tarsonlinecafe.work/og-share.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="TarsOnlineCafe — Joshua Coetzer">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Automation Blog | Joshua Coetzer — TarsOnlineCafe">
-    <meta name="twitter:description" content="Automation, integration, and AI implementation briefs for real business outcomes.">
-    <meta name="twitter:image" content="https://www.tarsonlinecafe.work/og-share.png">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Blog",
-          "@id": "https://www.tarsonlinecafe.work/blog/blog.html#blog",
-          "name": "TarsOnlineCafe Automation Blog",
-          "url": "https://www.tarsonlinecafe.work/blog/blog.html",
-          "description": "Automation, integration, and AI implementation briefs curated for real business outcomes.",
-          "inLanguage": "en-ZA",
-          "publisher": {
-            "@type": "Organization",
-            "name": "TarsOnlineCafe",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://www.tarsonlinecafe.work/logo.png"
-            }
-          },
-          "author": {
-            "@type": "Person",
-            "@id": "https://www.tarsonlinecafe.work/#joshua",
-            "name": "Joshua Coetzer",
-            "url": "https://www.tarsonlinecafe.work/",
-            "jobTitle": "Business Automation & Integration Specialist",
-            "sameAs": [
-              "https://github.com/nottherealtar",
-              "https://www.linkedin.com/in/josh-coetzer-31a874239/"
-            ]
-          }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://www.tarsonlinecafe.work/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Blog",
-              "item": "https://www.tarsonlinecafe.work/blog/blog.html"
-            }
-          ]
-        },
-        {
-          "@type": "WebPage",
-          "@id": "https://www.tarsonlinecafe.work/blog/blog.html",
-          "url": "https://www.tarsonlinecafe.work/blog/blog.html",
-          "name": "Automation Blog | Joshua Coetzer",
-          "isPartOf": { "@id": "https://www.tarsonlinecafe.work/blog/blog.html#blog" },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://www.tarsonlinecafe.work/blog/blog.html?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-          }
-        }
-      ]
-    }
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="/styles/themes.css">
-    <link rel="stylesheet" href="/styles/site-atmosphere.css">
-    <link rel="stylesheet" href="/styles/nav.css">
-    <link rel="stylesheet" href="/styles/showcase.css">
-    <link rel="stylesheet" href="/styles/ember-blog.css">
-
-    <style>
-        /* Layout + feed chrome live in /styles/ember-blog.css */
-        .blog-page { min-height: 100vh; }
-        .blog-page .section-inner {
-          padding-left: 0 !important;
-          padding-right: 0 !important;
-          min-width: 0 !important;
-        }
-        .blog-page .blog-list,
-        .blog-page .blog-card,
-        .blog-page .blog-card.featured {
-          min-width: 0 !important;
-          max-width: 100% !important;
-          width: 100% !important;
-          box-sizing: border-box !important;
-        }
-        .empty-state {
-            padding: 2rem 1.25rem;
-            border: 1px dashed var(--line, rgba(245,238,229,.12));
-            border-radius: 18px;
-            color: var(--mist, #cbb9a6);
-            text-align: center;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Blog | Joshua Coetzer, TarsOnlineCafe</title>
+  <meta name="description" content="Notes from Joshua Coetzer on the TarsOnlineCafe portfolio, public client work, and tools he publishes." />
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/blog.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Joshua Coetzer" />
+  <meta name="theme-color" content="#fffef2" />
+  <meta property="og:title" content="Blog | Joshua Coetzer, TarsOnlineCafe" />
+  <meta property="og:description" content="Notes from Joshua Coetzer on the TarsOnlineCafe portfolio, public client work, and tools he publishes." />
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/blog.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TarsOnlineCafe" />
+  <meta property="og:locale" content="en_ZA" />
+  <meta property="og:image" content="https://www.tarsonlinecafe.work/media/og/og-default-1200x630.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog | Joshua Coetzer, TarsOnlineCafe" />
+  <meta name="twitter:description" content="Notes from Joshua Coetzer on the TarsOnlineCafe portfolio, public client work, and tools he publishes." />
+  <meta name="twitter:image" content="https://www.tarsonlinecafe.work/media/og/og-default-1200x630.jpg" />
+  <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog" href="https://www.tarsonlinecafe.work/blog/rss.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/paper-blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "@id": "https://www.tarsonlinecafe.work/blog/blog.html#blog", "name": "TarsOnlineCafe Blog", "url": "https://www.tarsonlinecafe.work/blog/blog.html", "description": "Notes from Joshua Coetzer on the TarsOnlineCafe portfolio, public client work, and tools he publishes.", "inLanguage": "en-ZA", "author": {"@type": "Person", "@id": "https://www.tarsonlinecafe.work/#joshua", "name": "Joshua Coetzer"}, "blogPost": [{"@type": "BlogPosting", "headline": "Building this portfolio on paper", "url": "https://www.tarsonlinecafe.work/blog/building-this-portfolio.html"}, {"@type": "BlogPosting", "headline": "A client site that is already live", "url": "https://www.tarsonlinecafe.work/blog/a-live-client-site.html"}]}</script>
 </head>
 <body>
-    <div class="site-atmosphere" aria-hidden="true">
-        <div class="site-atmosphere__glow site-atmosphere__glow--1"></div>
-        <div class="site-atmosphere__glow site-atmosphere__glow--2"></div>
-        <div class="site-atmosphere__glow site-atmosphere__glow--3"></div>
-        <div class="site-atmosphere__grain"></div>
-    </div>
-    <div id="canvas-container"></div>
-    <script>
-    (function () {
-      var root = document.documentElement;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        root.classList.add('reveal-complete');
-        return;
-      }
-      if (!('IntersectionObserver' in window)) {
-        root.classList.add('reveal-complete');
-        return;
-      }
-      root.classList.add('has-scroll-reveal');
-    })();
-    </script>
-    <nav class="site-nav scrolled" role="navigation" aria-label="Main navigation">
-        <a href="/" class="nav-logo" aria-label="TarsOnlineCafe home">
-            <img class="nav-logo-mark" src="/67793100.png" alt="" width="28" height="28" decoding="async" />
-            <span>TarsOnlineCafe</span>
-        </a>
-
-        <ul class="nav-links">
-            <li><a href="/">Portfolio</a></li>
-            <li><a href="/blog/blog.html" class="active">Blog</a></li>
-        </ul>
-
-        <a href="/#contact" class="nav-cta">Let's Talk →</a>
-
-        <button type="button" class="nav-hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
+    <nav aria-label="Blog">
+      <a href="/">Portfolio</a>
+      <a href="/blog/blog.html" aria-current="page">Blog</a>
+      <a href="/#contact">Contact</a>
     </nav>
-
-    <div class="nav-mobile-overlay" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-        <a href="/">Portfolio</a>
-        <a href="/blog/blog.html">Blog</a>
-        <a href="/#contact" class="nav-mobile-cta">Let's Talk →</a>
+    <a class="menu" href="/blog/blog.html">Index</a>
+  </header>
+  
+  <main id="content" class="sheet">
+    <p class="kicker">Blog</p>
+    <h1>Notes from the cafe</h1>
+    <p class="dek">Notes from Joshua Coetzer on the TarsOnlineCafe portfolio, public client work, and tools he publishes. Automated news digests are kept on disk and marked noindex. They are not listed here.</p>
+    <div class="list">
+      
+        <article class="card">
+          <picture class="cover"><source srcset="/media/blog/cover-b-design-system-1600x900.avif" type="image/avif" /><source srcset="/media/blog/cover-b-design-system-1600x900.webp" type="image/webp" /><img src="/media/blog/cover-b-design-system-1600x900.webp" alt="Flat lay of paper colour swatches, grid paper, ink bottle, pencil and steel ruler on oat paper." width="1600" height="900" decoding="async" /></picture>
+          <p class="meta">2026-12-09 · 1 min · portfolio, web</p>
+          <h2><a href="/blog/building-this-portfolio.html">Building this portfolio on paper</a> </h2>
+          <p>How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.</p>
+        </article>
+        
+        <article class="card">
+          <picture class="cover"><source srcset="/media/blog/cover-e-workbench-1600x900.avif" type="image/avif" /><source srcset="/media/blog/cover-e-workbench-1600x900.webp" type="image/webp" /><img src="/media/blog/cover-e-workbench-1600x900.webp" alt="Workbench of kraft paper with a ceramic cup, coffee ring, beans, pencil, screwdriver and index card." width="1600" height="900" decoding="async" /></picture>
+          <p class="meta">2026-12-08 · 1 min · work, web</p>
+          <h2><a href="/blog/a-live-client-site.html">A client site that is already live</a> </h2>
+          <p>What the homepage already says about WeSolveYourProblem, the Cape Town site at solvemyproblem.co.za. Nothing here is new beyond that public page.</p>
+        </article>
+        
+      
+        <article class="card">
+          <picture class="cover"><source srcset="/media/blog/cover-d-homelab-1600x900.avif" type="image/avif" /><source srcset="/media/blog/cover-d-homelab-1600x900.webp" type="image/webp" /><img src="/media/blog/cover-d-homelab-1600x900.webp" alt="Small charcoal mini PC with an amber status light, ceramic blocks, braided cable and a coffee mug on a paper shelf." width="1600" height="900" decoding="async" /></picture>
+          <p class="meta">2026-12-07 · 1 min · tools, github</p>
+          <h2><a href="/blog/public-tools.html">Public tools under nottherealtar</a> <span class="flag">Draft</span></h2>
+          <p>A short list of original public GitHub repositories under nottherealtar, using only each repository&#x27;s own description. Draft until Josh confirms the list.</p>
+        </article>
+        
     </div>
+    <h2 class="earlier">Earlier notes</h2>
+    <div class="list">
+        <article class="card">
+          <p class="meta">2024-12-01 · Mathematics</p>
+          <h2><a href="/blog/runge-kutta-4-method.html">Runge-Kutta 4 Method Explorer</a></h2>
+          <p>An earlier handwritten note and calculator for the RK4 method. Left as published history.</p>
+        </article>
+        <article class="card">
+          <p class="meta">2024-06-10 · Projects</p>
+          <h2><a href="/blog/job-search-agent.html">Job Search Agent</a></h2>
+          <p>An earlier handwritten note about an open-source job-search tool. Left as published history.</p>
+        </article>
+    </div>
+  </main>
 
-    <main class="blog-page">
-        <div class="section-inner">
-            <section class="blog-hero" data-reveal>
-                <div class="hero-grid">
-                    <div>
-                        <div class="hero-kicker">TarsOnlineCafe · Journal</div>
-                        <h1 class="hero-title">Signals that help you ship automation.</h1>
-                        <p class="hero-subtitle">
-                            Long-form guides beside short <strong>automation briefs</strong> from trusted sources —
-                            scored for relevance, always linked to the primary reporting.
-                        </p>
-                        <div class="hero-actions">
-                            <a class="hero-btn primary" href="#blog-list">Browse the feed</a>
-                            <a class="hero-btn" href="/#contact">Work together</a>
-                        </div>
-                    </div>
-                    <aside class="hero-aside" aria-label="How this feed works">
-                        <strong>Quality bar.</strong> Each brief pulls structured text from the feed (or the article when the excerpt is thin),
-                        filters boilerplate, enforces keyword and length gates, then merges here with your manual posts.
-                    </aside>
-                </div>
-            </section>
-
-            <div class="blog-toolbar" id="blog-toolbar">
-                <div class="search-wrap" id="blog-search-wrap">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <label for="blog-search" class="sr-only">Search posts by title, topics, source, or article text</label>
-                    <input id="blog-search" class="search-input" type="search" placeholder="Search posts…" autocomplete="off" spellcheck="false" />
-                </div>
-                <div class="filter-row" id="category-filters" aria-label="Filter by category"></div>
-            </div>
-
-            <section id="blog-list" class="blog-list" aria-live="polite"></section>
-
-            <footer class="site-footer">
-                © 2020–2026 TarsOnlineCafe. Built on GitHub + Vercel.
-            </footer>
-        </div>
-    </main>
-
-    <script defer src="/scripts/showcase-reveal.js"></script>
-    <script>
-        (() => {
-            const listNode = document.getElementById('blog-list');
-            const searchInput = document.getElementById('blog-search');
-            const searchWrap = document.getElementById('blog-search-wrap');
-            const filterHost = document.getElementById('category-filters');
-
-            let allPosts = [];
-            let activeCategory = 'all';
-            let searchQuery = '';
-            const searchHayCache = new WeakMap();
-
-            function readSearchFromUrl() {
-                try {
-                    const params = new URLSearchParams(window.location.search);
-                    return (params.get('q') || params.get('search') || '').trim();
-                } catch (_) {
-                    return '';
-                }
-            }
-
-            function syncSearchToUrl(value) {
-                try {
-                    const url = new URL(window.location.href);
-                    const next = (value || '').trim();
-                    if (next) url.searchParams.set('q', next);
-                    else url.searchParams.delete('q');
-                    url.searchParams.delete('search');
-                    window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-                } catch (_) { /* ignore */ }
-            }
-
-            const initialQ = readSearchFromUrl();
-            if (initialQ && searchInput) {
-                searchInput.value = initialQ;
-                searchQuery = initialQ;
-            }
-            const formatDate = (value) => {
-                const parsed = new Date(value);
-                if (Number.isNaN(parsed.getTime())) return value;
-                return parsed.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-            };
-
-            const buildSearchHay = (post) => {
-                if (searchHayCache.has(post)) return searchHayCache.get(post);
-                const parts = [
-                    post.title,
-                    post.summary,
-                    post.category,
-                    post.source_name,
-                    post.source_url,
-                    post.language,
-                    post.why_it_matters,
-                    post.search_plain,
-                    Array.isArray(post.takeaways) ? post.takeaways.join(' ') : post.takeaways,
-                    post.link,
-                ];
-                const hay = parts.filter(Boolean).join('\n').toLowerCase();
-                searchHayCache.set(post, hay);
-                return hay;
-            };
-
-            const matchesSearch = (post) => {
-                const raw = searchQuery.trim().toLowerCase();
-                if (!raw) return true;
-                const hay = buildSearchHay(post);
-                const words = raw.split(/\s+/).filter(Boolean);
-                return words.every((w) => hay.includes(w));
-            };
-
-            const updateSearchExpand = () => {
-                if (!searchWrap) return;
-                const has = searchInput.value.trim().length > 0;
-                const focused = document.activeElement === searchInput;
-                searchWrap.classList.toggle('is-expanded', has || focused);
-            };
-
-            const showSkeleton = () => {
-                listNode.innerHTML = '';
-                for (let i = 0; i < 4; i += 1) {
-                    const sk = document.createElement('div');
-                    sk.className = 'skeleton-card';
-                    listNode.appendChild(sk);
-                }
-            };
-
-            const buildCategoryFilters = (posts) => {
-                filterHost.innerHTML = '';
-                const label = document.createElement('span');
-                label.className = 'filter-label';
-                label.textContent = 'Topics';
-                filterHost.appendChild(label);
-
-                const categories = Array.from(
-                    new Set(posts.map((p) => p.category).filter(Boolean))
-                ).sort((a, b) => a.localeCompare(b));
-
-                const mkChip = (value, caption) => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'chip';
-                    btn.dataset.category = value;
-                    btn.textContent = caption;
-                    btn.addEventListener('click', () => {
-                        activeCategory = value;
-                        filterHost.querySelectorAll('.chip').forEach((c) => c.classList.toggle('is-active', c.dataset.category === value));
-                        render();
-                    });
-                    return btn;
-                };
-
-                const allBtn = mkChip('all', 'All');
-                allBtn.classList.add('is-active');
-                filterHost.appendChild(allBtn);
-                categories.forEach((cat) => filterHost.appendChild(mkChip(cat, cat)));
-            };
-
-            const matchesFilters = (post) => {
-                if (activeCategory !== 'all' && post.category !== activeCategory) return false;
-                return matchesSearch(post);
-            };
-
-            const appendHeroThumb = (container, post) => {
-                const url = post.hero_image;
-                if (!url || typeof url !== 'string' || !url.startsWith('https://')) return;
-                const wrap = document.createElement('div');
-                wrap.className = 'post-thumb';
-                const im = document.createElement('img');
-                im.src = url;
-                im.alt = (post.title || 'Post').slice(0, 120);
-                im.loading = 'lazy';
-                im.decoding = 'async';
-                im.setAttribute('referrerpolicy', 'no-referrer');
-                wrap.appendChild(im);
-                container.appendChild(wrap);
-            };
-
-            const appendMeta = (container, post) => {
-                const row = document.createElement('div');
-                row.className = 'post-meta';
-
-                const cat = document.createElement('span');
-                cat.className = 'post-pill';
-                cat.textContent = post.category || 'Insights';
-                row.appendChild(cat);
-
-                if (post.automated) {
-                    const autoPill = document.createElement('span');
-                    autoPill.className = 'post-pill muted';
-                    autoPill.textContent = 'Automation brief';
-                    row.appendChild(autoPill);
-                }
-
-                const date = document.createElement('span');
-                date.className = 'post-date';
-                date.textContent = formatDate(post.date || '');
-                row.appendChild(date);
-
-                const mins = post.reading_minutes;
-                if (mins != null) {
-                    const rm = document.createElement('span');
-                    rm.className = 'post-read';
-                    rm.textContent = `~${mins} min read`;
-                    row.appendChild(rm);
-                }
-
-                container.appendChild(row);
-            };
-
-            const appendLinks = (container, post) => {
-                const links = document.createElement('div');
-                links.className = 'post-links';
-
-                const read = document.createElement('a');
-                read.className = 'post-link';
-                read.href = post.link;
-                read.textContent = 'Read article →';
-                links.appendChild(read);
-
-                if (post.source_url) {
-                    const src = document.createElement('a');
-                    src.className = 'post-link';
-                    src.href = post.source_url;
-                    src.target = '_blank';
-                    src.rel = 'noopener noreferrer';
-                    src.textContent = 'Source ↗';
-                    links.appendChild(src);
-                }
-
-                if (post.source_name) {
-                    const note = document.createElement('span');
-                    note.className = 'source-note';
-                    note.textContent = post.source_name;
-                    links.appendChild(note);
-                }
-
-                container.appendChild(links);
-            };
-
-            const renderCard = (post, featured) => {
-                const article = document.createElement('article');
-                article.className = featured ? 'blog-card featured' : 'blog-card';
-                article.setAttribute('data-reveal', '');
-
-                if (featured) {
-                    const body = document.createElement('div');
-                    body.className = 'featured-body';
-                    appendHeroThumb(body, post);
-                    appendMeta(body, post);
-                    const h2 = document.createElement('h2');
-                    h2.className = 'post-title';
-                    const la = document.createElement('a');
-                    la.href = post.link;
-                    la.textContent = post.title || '';
-                    h2.appendChild(la);
-                    body.appendChild(h2);
-                    const p = document.createElement('p');
-                    p.className = 'post-summary';
-                    p.textContent = post.summary || '';
-                    body.appendChild(p);
-                    appendLinks(body, post);
-                    article.appendChild(body);
-
-                    const aside = document.createElement('div');
-                    aside.className = 'featured-aside';
-                    aside.textContent = post.automated
-                        ? 'This entry is an automation brief: distilled from the linked source with editorial framing, not a verbatim republish.'
-                        : 'Hand-written article from the archive — same layout, consistent reading experience.';
-                    article.appendChild(aside);
-                } else {
-                    appendHeroThumb(article, post);
-                    appendMeta(article, post);
-                    const h2 = document.createElement('h2');
-                    h2.className = 'post-title';
-                    const la = document.createElement('a');
-                    la.href = post.link;
-                    la.textContent = post.title || '';
-                    h2.appendChild(la);
-                    article.appendChild(h2);
-                    const p = document.createElement('p');
-                    p.className = 'post-summary';
-                    p.textContent = post.summary || '';
-                    article.appendChild(p);
-                    appendLinks(article, post);
-                }
-
-                return article;
-            };
-
-            const render = () => {
-                const sorted = [...allPosts].sort((a, b) => new Date(b.date) - new Date(a.date));
-                const filtered = sorted.filter(matchesFilters);
-
-                listNode.innerHTML = '';
-
-                if (!filtered.length) {
-                    const empty = document.createElement('p');
-                    empty.className = 'empty-state';
-                    const hasSearch = searchQuery.trim().length > 0;
-                    const hasCat = activeCategory !== 'all';
-                    if (hasSearch && hasCat) {
-                        empty.textContent = 'No posts match this topic and search. Try clearing the search or choosing All.';
-                    } else if (hasSearch) {
-                        empty.textContent = 'No posts match that search across titles, summaries, sources, and article text. Try different words.';
-                    } else {
-                        empty.textContent = 'No posts match that filter. Try another topic or clear the search.';
-                    }
-                    listNode.appendChild(empty);
-                    return;
-                }
-
-                filtered.forEach((post, index) => {
-                    listNode.appendChild(renderCard(post, index === 0));
-                });
-                if (typeof window.refreshScrollReveal === 'function') {
-                    window.refreshScrollReveal();
-                }
-            };
-
-            searchInput.addEventListener('input', () => {
-                searchQuery = searchInput.value;
-                syncSearchToUrl(searchQuery);
-                updateSearchExpand();
-                render();
-            });
-            searchInput.addEventListener('focus', updateSearchExpand);
-            searchInput.addEventListener('blur', () => {
-                window.setTimeout(updateSearchExpand, 0);
-            });
-
-            showSkeleton();
-
-            fetch('posts.json')
-                .then((response) => {
-                    if (!response.ok) throw new Error('Unable to load blog index');
-                    return response.json();
-                })
-                .then((posts) => {
-                    if (!Array.isArray(posts) || !posts.length) {
-                        listNode.innerHTML = '';
-                        const empty = document.createElement('p');
-                        empty.className = 'empty-state';
-                        empty.textContent = 'No posts available yet. Check back soon.';
-                        listNode.appendChild(empty);
-                        return;
-                    }
-                    allPosts = posts;
-                    buildCategoryFilters(posts);
-                    render();
-                })
-                .catch(() => {
-                    listNode.innerHTML = '';
-                    const empty = document.createElement('p');
-                    empty.className = 'empty-state';
-                    empty.textContent = 'Blog feed unavailable right now. Please refresh shortly.';
-                    listNode.appendChild(empty);
-                });
-        })();
-    </script>
-    <script defer src="/scripts/site-atmosphere.js"></script>
-    <script defer src="/scripts/nav.js"></script>
+  <footer class="foot">
+    <p>TarsOnlineCafe · Joshua Coetzer · Johannesburg</p>
+    <p><a href="/">Portfolio</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://github.com/nottherealtar">GitHub</a></p>
+  </footer>
 </body>
 </html>

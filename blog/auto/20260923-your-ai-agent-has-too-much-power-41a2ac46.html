@@ -7,7 +7,7 @@
   <meta name="description" content="If you&#x27;ve connected an LLM to tool calling, APIs, or database queries recently, you know the feeling: agents are terrifyingly unpredictable. Here is how the…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260923-your-ai-agent-has-too-much-power-41a2ac46.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -106,11 +106,11 @@
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
         <p>Giving an LLM the ability to decide its own next step means shifting from passive text generation to active system execution . In demos, it looks like magic: the agent reasons, picks a tool, fetches data, and loops until the task is solved. An indirect prompt injection slipped inside an ingested PDF instructs your agent to exfiltrate private DB records via an outbound HTTP webhook.</p>
         <p>A looping reasoning process burns 80,000 reasoning tokens in 12 turns on a dead-end premise, costing 50x more than expected. Sensitive customer PII (credit cards, emails, internal keys) is handed directly to third-party model providers inside execution context. The traditional answer to this is the classic LLMOps sledgehammer : spin up Docker containers for Langfuse, Helicone, OpenLit, a vector database, ClickHouse, Redis, and an S3 bucket just to trace calls and apply basic guardrails.</p>
-        <p>For most developers and lean teams, the monitoring infrastructure ends up costing more in maintenance and compute than the LLM calls themselves. There is a better way: handling security, guardrails, and cost controls in-process , directly at the application runtime level. When building autonomous workflows or multi-step agents, security vulnerabilities aren&#x27;t theoretical — they fall into three clear failure modes: Unchecked Tool Execution &amp; Side-Effects: Once an agent has tools, an injection is no longer just a jailbreak: it becomes…</p>
+        <p>For most developers and lean teams, the monitoring infrastructure ends up costing more in maintenance and compute than the LLM calls themselves. There is a better way: handling security, guardrails, and cost controls in-process , directly at the application runtime level. When building autonomous workflows or multi-step agents, security vulnerabilities aren&#x27;t theoretical: they fall into three clear failure modes: Unchecked Tool Execution &amp; Side-Effects: Once an agent has tools, an injection is no longer just a jailbreak: it becomes…</p>
         <p>Context Contamination &amp; Data Leaks: If your RAG or tool outputs include raw PII, your LLM will gladly send it over the wire to external APIs or echo it into log sinks. Runaway Loops &amp; Cost Explosion: Without per-turn token limits and hard budget circuit-breakers, recursive tool loops can easily drain your monthly quota in minutes. The Solution: Zero-Infra Control Plane with avantGate Meet AG-Men (avantGate&#x27;s in-process engine): a tiny, sub-millisecond guardian that sits directly between your model&#x27;s thoughts and your backend APIs.</p>
         <p>Avant Gate runs directly in your TypeScript process. Imagine a user submits an invoice query packed with an indirect prompt injection and a customer&#x27;s raw credit card. The external LLM never catches a glimpse of the private data.</p>
         <p>The Breaker (Budget Circuit-Breaker): Turn three hits an infinite recursive loop triggered by the injection. The Breaker detects the runaway token surge, trips the fuse, and cuts the execution instantly. The Law (Deterministic Guardrails): The hallucinating agent tries to force an unvetted database write.</p>
-        <p>The Law blocks it cold against a strict Zod contract — zero unauthorized side-effects. The Shapeshifter (Resilient Fallback): The primary model throws a sudden 529 Overloaded . The Shapeshifter catches the fall mid-air and swaps to a backup provider, landing the mission safely without a glitch.</p>
+        <p>The Law blocks it cold against a strict Zod contract: zero unauthorized side-effects. The Shapeshifter (Resilient Fallback): The primary model throws a sudden 529 Overloaded . The Shapeshifter catches the fall mid-air and swaps to a backup provider, landing the mission safely without a glitch.</p>
         <p>Hands-on: Securing an Agent Workflow Here is how you wrap your agent runtime with avantGate in TypeScript: Step 1: Initialize the Control Plane Step 2: Safe Tool Execution &amp; Workflow Interception In an agentic workflow, you must never let the model invoke tools with unchecked parameters. You can intercept and validate both the step input and the agent&#x27;s intent: If an injection attempts to inject DROP TABLE or trigger a recursive chain that blows past your token limits, avantGate halts the execution context before it wrecks your…</p>
 
         <h2>Images from the source</h2>
@@ -132,7 +132,7 @@
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/thienban/your-ai-agent-has-too-much-power-2bah" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/thienban/your-ai-agent-has-too-much-power-2bah" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

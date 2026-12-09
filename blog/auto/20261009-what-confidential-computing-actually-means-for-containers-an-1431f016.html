@@ -7,7 +7,7 @@
   <meta name="description" content="Confidential Computing: Inverting the Trust Boundary To understand where confidential containers fit, it helps to distinguish them from standard sandboxed…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261009-what-confidential-computing-actually-means-for-containers-an-1431f016.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -111,9 +111,9 @@
         <p>But rather than pitching hardware features, let us look at the structural security gap in standard containers, what hardware-level protection actually solves, and whether your organization genuinely needs it. The Security Blind Spot Nobody Liked to Mention Most enterprise teams assume their cloud workloads are fully encrypted. And they are, across two distinct states: Data at rest: Stored on encrypted disks or in object stores.</p>
         <p>Data in transit: Moving across networks via encrypted transport protocols. The vulnerability lives in the third state: data in use . To execute an application, a CPU must load unencrypted plaintext into system memory (RAM).</p>
         <p>In a conventional shared-host environment, any process with privileged host access (a hypervisor exploit, a misconfigured host agent, or a rogue administrator) can potentially read or alter that working memory. For a decade, enterprises accepted a contractual promise: the cloud vendor guarantees via legal terms and SOC 2 audits that their operators will not peek. For web applications or standard internal tools, that contract is usually fine.</p>
-        <p>For regulated data, proprietary AI models, and intellectual property, however, compliance auditors and risk officers are increasingly saying that contractual promises are no longer enough. Over the past several years, the cloud ecosystem invested heavily in microVM and user-space sandboxing technologies like Kata Containers, Firecracker, and gVisor. Platforms use these engines to protect the host infrastructure from untrusted application code —such as isolating multi-tenant workloads or running autonomous AI agent scripts.</p>
+        <p>For regulated data, proprietary AI models, and intellectual property, however, compliance auditors and risk officers are increasingly saying that contractual promises are no longer enough. Over the past several years, the cloud ecosystem invested heavily in microVM and user-space sandboxing technologies like Kata Containers, Firecracker, and gVisor. Platforms use these engines to protect the host infrastructure from untrusted application code , such as isolating multi-tenant workloads or running autonomous AI agent scripts.</p>
         <p>Confidential computing flips that trust boundary completely. The bank staff guards the perimeter, manages the facility, and keeps the power running. But only you hold the physical key to your box; the bank manager cannot inspect its contents.</p>
-        <p>Using hardware-level Trusted Execution Environments (TEEs) from AMD, Intel, and IBM, the processor encrypts the container&#x27;s memory space using keys managed directly by the silicon. Crucially, the industry is converging on open standards rather than proprietary SDKs. While proprietary enclaves often require rewriting applications against vendor-specific APIs, the open CNCF Confidential Containers (CoCo) standard —co-founded by IBM, Red Hat, and Intel, and adopted across ecosystems including Red Hat OpenShift and Microsoft…</p>
+        <p>Using hardware-level Trusted Execution Environments (TEEs) from AMD, Intel, and IBM, the processor encrypts the container&#x27;s memory space using keys managed directly by the silicon. Crucially, the industry is converging on open standards rather than proprietary SDKs. While proprietary enclaves often require rewriting applications against vendor-specific APIs, the open CNCF Confidential Containers (CoCo) standard , co-founded by IBM, Red Hat, and Intel, and adopted across ecosystems including Red Hat OpenShift and Microsoft…</p>
 
 
 
@@ -129,7 +129,7 @@
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/bascoibm/what-confidential-computing-actually-means-for-containers-and-who-needs-it-oh4" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/bascoibm/what-confidential-computing-actually-means-for-containers-and-who-needs-it-oh4" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

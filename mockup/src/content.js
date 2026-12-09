@@ -8,6 +8,8 @@ export const site = {
   social: {
     github: 'https://github.com/nottherealtar',
     linkedin: 'https://www.linkedin.com/in/josh-coetzer-31a874239/',
+    youtube: 'https://www.youtube.com/@nottherealtar',
+    instagram: 'https://www.instagram.com/tar2times/',
     blog: '/blog/blog.html',
     coffee: 'https://buymeacoffee.com/nottherealtar',
   },
@@ -46,10 +48,15 @@ export const proof = {
   eyebrow: 'Working together',
   title: 'What you can count on',
   lead: 'I ship integrations and automation the same way I\'d run them in production: clear ownership, observable behavior, and room to evolve when your process changes.',
+  stats: [
+    { to: 5, suffix: '+', label: 'Years building systems' },
+    { to: 24, suffix: 'hr', label: 'Reply on a new brief' },
+    { text: '2020', label: 'TarsOnlineCafe established' },
+  ],
   items: [
     {
       title: 'End-to-end ownership',
-      desc: 'From discovery to handover — design, build, document, and walk your team through it.',
+      desc: 'From discovery to handover: design, build, document, and walk your team through it.',
       icon: 'route',
     },
     {
@@ -83,24 +90,24 @@ export const about = {
     '- Azure Logic Apps',
     '- Freshworks Integrations',
     '- API Integration',
-    'Currently: Working at Wetility, building and improving business process and solutions.',
+    'Practice: TarsOnlineCafe. Client sites, automation, and tools I publish.',
   ],
   storyTitle: 'How I work with teams',
   story: [
-    'I\'ve spent years building systems businesses didn\'t know they needed, and couldn\'t operate without once they had them. From replacing Excel-and-email workflows with real infrastructure to designing commercial ecosystems on Azure from scratch, the through-line is always the same: fewer manual handoffs, clearer data, and workflows your ops team can trust.',
+    'I\'ve spent years building systems businesses didn\'t know they needed, and couldn\'t operate without once they had them. The through-line is the same on client sites and on the tools I publish: fewer manual handoffs, clearer data, and workflows a team can trust.',
     'Away from the keyboard: time with my wife, the garden, and keeping up with where automation and AI are headed, so recommendations stay grounded in what\'s actually shippable.',
   ],
   pills: ['Documented handovers', 'Measurable outcomes', 'Honest scoping'],
   stack: ['Next.js', 'Python', 'Azure', 'Google Cloud', 'API'],
   recruiter: {
     title: 'For recruiters & hiring managers',
-    hint: 'Integrations, APIs, Azure Logic Apps & Python — shipped with a production-first mindset.',
+    hint: 'Integrations, APIs, Azure Logic Apps, and Python, shipped with a production-first mindset.',
     summary:
-      'Johannesburg-based automation and integration specialist with 5+ years connecting CRM, service desk, ops tools, and cloud. Currently at Wetility; also ships client work via TarsOnlineCafe.',
+      'Johannesburg-based automation and integration specialist with 5+ years connecting CRM, service desk, ops tools, and cloud. Client work and public tools ship under TarsOnlineCafe.',
     facts: [
       { label: 'Location', value: 'Johannesburg, South Africa' },
       { label: 'Experience', value: '5+ years' },
-      { label: 'Current role', value: 'Wetility — business process & solutions' },
+      { label: 'Practice', value: 'TarsOnlineCafe: client sites and public tools' },
       { label: 'Availability', value: 'Open to recruiting conversations & client projects' },
     ],
     searchTitles: [
@@ -127,7 +134,7 @@ export const services = {
   eyebrow: 'Capabilities',
   title: 'What I deliver',
   subtitle:
-    'I take ownership from the first conversation through to something your team can run in production — integrations, automation, and web systems built around how you actually work.',
+    'I take ownership from the first conversation through to something your team can run in production: integrations, automation, and web systems built around how you actually work.',
   intro:
     'Most of my work sits where business process meets software: connecting CRMs and service desks, replacing manual syncs with reliable workflows, and shipping client-facing platforms that hold up under real use.',
   items: [
@@ -153,20 +160,21 @@ export const work = {
   eyebrow: 'Featured delivery',
   title: 'Work in production',
   subtitle:
-    'One recent build you can visit right now — a full client platform, live and handling real enquiries.',
+    'One recent build you can visit right now: a full client platform, live and handling real enquiries.',
   project: {
     badge: 'Live client site',
     meta: 'Cape Town · Digital agency',
     name: 'WeSolveYourProblem',
     url: 'https://solvemyproblem.co.za/',
     urlLabel: 'solvemyproblem.co.za',
+    casePath: '/work/wesolveyourproblem/',
     tagline:
       'End-to-end marketing website for a Cape Town agency specialising in email marketing, lead generation, CRM integration, and business automation, built to convert visitors into qualified enquiries.',
     highlights: [
       'Multi-page site with services, process, FAQ, and quote request flows',
       'Lead capture and enquiry paths tuned for a quote-based, POPIA-compliant business',
       'Clear service positioning across email marketing, automation, and CRM integration',
-      'Production deployment — not a concept mockup or side project sitting in a repo',
+      'Production deployment, not a concept mockup or side project sitting in a repo',
     ],
     hotspots: [
       { label: 'Lead capture', detail: 'Quote flows tuned for conversion' },
@@ -192,11 +200,11 @@ export const work = {
 
 export const process = {
   title: 'How it works',
-  subtitle: 'A simple, transparent process — from first conversation to delivered solution.',
+  subtitle: 'A simple, transparent process, from first conversation to delivered solution.',
   steps: [
     {
       title: 'Discovery',
-      desc: 'We have a conversation about your problem — what it costs you today, what the ideal state looks like, and whether I\'m the right fit. No commitment required.',
+      desc: 'We have a conversation about your problem: what it costs you today, what the ideal state looks like, and whether I am the right fit. No commitment required.',
     },
     {
       title: 'Build',
@@ -219,15 +227,6 @@ export const testimonials = {
       initials: 'JT',
       linkedin: 'https://www.linkedin.com/in/jacques-trevor-brown/',
       verified: 'Client · solvemyproblem.co.za',
-    },
-    {
-      quote:
-        'Josh\'s contributions to CRM configuration, deployments, and internal support have made a noticeable impact. He\'s proactive, works well across teams, and brings composure to challenging work.',
-      name: 'Beryl Govender',
-      role: 'Head of Customer Experience & Product · Wetility',
-      initials: 'BG',
-      linkedin: 'https://www.linkedin.com/in/beryl-govender-470450b7/',
-      verified: 'Workplace feedback',
     },
     {
       quote:

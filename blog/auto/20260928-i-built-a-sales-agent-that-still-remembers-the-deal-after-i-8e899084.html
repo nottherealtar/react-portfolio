@@ -7,7 +7,7 @@
   <meta name="description" content="Over time it can recall customer and stakeholder details, objections, competitors, pricing discussions, deal status, and previous interaction context.…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260928-i-built-a-sales-agent-that-still-remembers-the-deal-after-i-8e899084.html">
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="noindex, follow">
   <meta name="author" content="Joshua Coetzer">
   <meta name="theme-color" content="#050403">
   <meta property="og:type" content="article">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="/styles/nav.css">
   <link rel="stylesheet" href="/styles/ember-blog.css">
   <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
+    /* Article body rhythm: visual chrome is ember-blog.css */
     .section-intro {
       font-size: 0.92rem;
       color: rgba(245, 238, 229, 0.72);
@@ -104,12 +104,12 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>I built a sales agent that still remembers the deal after I close the tab A Streamlit sales assistant that uses Hindsight for persistent deal memory and Groq for answers. It is weeks of meetings, emails, objections, pricing talks, and changing stakeholders. The details that matter most—who the CFO is, why price is a blocker, which competitor just entered the shortlist—are easy to lose between sessions.</p>
+        <p>I built a sales agent that still remembers the deal after I close the tab A Streamlit sales assistant that uses Hindsight for persistent deal memory and Groq for answers. It is weeks of meetings, emails, objections, pricing talks, and changing stakeholders. The details that matter most, who the CFO is, why price is a blocker, which competitor just entered the shortlist, are easy to lose between sessions.</p>
         <p>I built a conversational deal agent for that problem. It uses Hindsight as persistent memory and Groq to generate answers, so it can recall deal context across interactions instead of starting from zero every time. The problem Sales representatives often reopen CRM notes, meeting transcripts, Slack threads, and personal notebooks just to reconstruct an active deal.</p>
         <p>Simple questions such as “What did we already say about pricing?” require hunting rather than asking. A chatbot that only remembers the current session is not enough. The useful agent is the one that still knows the deal after the app is restarted.</p>
         <p>This project gives the agent that capability. The design goal is simple: the agent should get more useful the longer it is used. What I built The Deal Intelligence Agent is a Streamlit chat application.</p>
         <p>A sales rep talks to it in natural language. Before each reply, the app asks Hindsight for memories related to the latest message. Those memories are added to the model context.</p>
-        <p>That loop—recall, generate, retain—is the product. It is a memory-first conversation layer on top of deal knowledge: fast to query, persistent across sessions, and designed around how reps actually talk about deals. Architecture The flow is linear: A sales rep sends a message in the Streamlit chat UI.</p>
+        <p>That loop, recall, generate, retain, is the product. It is a memory-first conversation layer on top of deal knowledge: fast to query, persistent across sessions, and designed around how reps actually talk about deals. Architecture The flow is linear: A sales rep sends a message in the Streamlit chat UI.</p>
         <p>Recalled context is combined with the user message and sent to a Groq LLM (openai/gpt-oss-20b via an OpenAI-compatible API). Memory sits in the critical path of every turn, not off to the side. How memory works Hindsight is used in two places.</p>
         <p>Before generation, the application requests memories related to the latest user message: memories = recall(prompt) Those memories are injected into the system context so the model answers with deal history, not just the current sentence. After the response is produced, the user’s deal information is stored: remember(prompt) Later questions can retrieve that information even if the Streamlit process was restarted. That is the difference between session chat history and durable deal memory.</p>
 
@@ -133,7 +133,7 @@
 
         <div class="source-row">
           <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/satya_narasimhakumar_4a7/i-built-a-sales-agent-that-still-remembers-the-deal-after-i-close-the-tab-32pa" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/satya_narasimhakumar_4a7/i-built-a-sales-agent-that-still-remembers-the-deal-after-i-close-the-tab-32pa" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

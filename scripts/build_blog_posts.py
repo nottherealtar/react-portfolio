@@ -319,8 +319,45 @@ def _add_sitemap_url(
     ET.SubElement(url, f"{namespace}priority").text = priority
 
 
+THIN_MANUAL_LINKS = {
+    "python-automation.html",
+    "flutter-getting-started.html",
+    "ai-breakthroughs-2024.html",
+}
+STATIC_PAGES = [
+    (f"{SITE_URL}/work/wesolveyourproblem/", "monthly", "0.8"),
+]
+
+
+def _writing_posts() -> List[Dict[str, Any]]:
+    manifest = BLOG_DIR / "writing" / "manifest.json"
+    rows = load_json(manifest, [])
+    if not isinstance(rows, list):
+        return []
+    return [row for row in rows if isinstance(row, dict)]
+
+
+def _indexable(posts: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Real posts only. Automated digests and drafts stay on disk, out of sitemap and RSS."""
+    kept: List[Dict[str, Any]] = []
+    seen = set()
+    for post in list(posts) + _writing_posts():
+        if post.get("automated") is True or post.get("draft") is True:
+            continue
+        link = str(post.get("link") or "").lstrip("/")
+        if not link or link in THIN_MANUAL_LINKS or link in seen:
+            continue
+        if link.startswith("auto/"):
+            continue
+        seen.add(link)
+        kept.append(post)
+    kept.sort(key=lambda post: normalize_date(str(post.get("date") or "")), reverse=True)
+    return kept
+
+
 def update_sitemap(posts: List[Dict[str, Any]]) -> None:
-    """Rewrite sitemap with indexable core pages + all blog posts (no hash URLs / 404)."""
+    """Rewrite sitemap with indexable core pages and real posts only."""
+    posts = _indexable(posts)
     ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
     namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     root = ET.Element(f"{namespace}urlset")
@@ -337,14 +374,8 @@ def update_sitemap(posts: List[Dict[str, Any]]) -> None:
         "daily",
         "0.9",
     )
-    _add_sitemap_url(
-        root,
-        namespace,
-        f"{SITE_URL}/blog/rss.xml",
-        home_lastmod,
-        "daily",
-        "0.5",
-    )
+    for loc, changefreq, priority in STATIC_PAGES:
+        _add_sitemap_url(root, namespace, loc, home_lastmod, changefreq, priority)
 
     for post in posts:
         link = post.get("link", "")
@@ -377,7 +408,8 @@ def _rfc822(date_str: str) -> str:
 
 
 def write_rss(posts: List[Dict[str, Any]], limit: int = 50) -> None:
-    """Atom-friendly RSS 2.0 feed for blog discovery and syndication."""
+    """RSS 2.0 containing real posts only. Automated digests are excluded."""
+    posts = _indexable(posts)
     now = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
     items: List[str] = []
     for post in posts[:limit]:
@@ -410,9 +442,9 @@ def write_rss(posts: List[Dict[str, Any]], limit: int = 50) -> None:
             '<?xml version="1.0" encoding="UTF-8"?>',
             '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
             "  <channel>",
-            "    <title>TarsOnlineCafe Blog — Automation Signals</title>",
+            "    <title>TarsOnlineCafe Blog</title>",
             f"    <link>{SITE_URL}/blog/blog.html</link>",
-            "    <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>",
+            "    <description>Notes from Joshua Coetzer on TarsOnlineCafe: the portfolio, public client work, and tools he publishes.</description>",
             "    <language>en-za</language>",
             f"    <lastBuildDate>{now}</lastBuildDate>",
             f'    <atom:link href="{SITE_URL}/blog/rss.xml" rel="self" type="application/rss+xml" />',

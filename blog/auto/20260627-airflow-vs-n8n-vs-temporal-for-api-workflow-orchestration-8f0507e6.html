@@ -6,7 +6,7 @@
   <title>Airflow vs n8n vs Temporal for API workflow orchestration | TarsOnlineCafe</title>
   <meta name="description" content="It&#x27;s what you use when you need industrial-strength workflow orchestration and you&#x27;re comfortable writing Python code to define your pipelines. Let me show…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260627-airflow-vs-n8n-vs-temporal-for-api-workflow-orchestration-8f0507e6.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Airflow vs n8n vs Temporal for API workflow orchestration">
   <meta property="og:description" content="It&#x27;s what you use when you need industrial-strength workflow orchestration and you&#x27;re comfortable writing Python code to define your pipelines. Let me show…">
@@ -213,7 +213,7 @@
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>Hetzner VPS or Contabo VPS for hosting Docker (for self-hosting Airflow or Temporal) Python 3.9+ (for Airflow development) I&#x27;ve spent the last three years building production workflows across multiple platforms, and I can tell you this: choosing the wrong orchestration tool will haunt you. API workflows aren&#x27;t just about connecting Point A to Point B—they&#x27;re about handling retries when the payment processor goes down at 3 AM, scheduling jobs that respect rate limits, managing dependencies between microservices, and doing all of it…</p>
+        <p>Hetzner VPS or Contabo VPS for hosting Docker (for self-hosting Airflow or Temporal) Python 3.9+ (for Airflow development) I&#x27;ve spent the last three years building production workflows across multiple platforms, and I can tell you this: choosing the wrong orchestration tool will haunt you. API workflows aren&#x27;t just about connecting Point A to Point B, they&#x27;re about handling retries when the payment processor goes down at 3 AM, scheduling jobs that respect rate limits, managing dependencies between microservices, and doing all of it…</p>
         <p>Each solves the orchestration problem differently. Temporal thinks like a distributed systems architect. Understanding these philosophies is crucial before you pick one.</p>
         <p>Airflow is the workhorse of data engineering. Here&#x27;s what makes Airflow special: workflows are defined as Directed Acyclic Graphs (DAGs) . Airflow&#x27;s scheduler intelligently determines which tasks can run in parallel and which must wait.</p>
         <p>This example orchestrates a multi-step data sync: This DAG does something important: it checks API health first, then fetches users sequentially, processes them in memory, and uploads to a PostgreSQL warehouse. The xcom_push and xcom_pull methods pass data between tasks. Infinite scalability via Kubernetes Executor Battle-tested in enterprises (Spotify, Netflix, Airbnb use it) Massive community with thousands of pre-built operators Fine-grained control over task timing and dependencies Excellent monitoring and alerting built-in…</p>
@@ -234,7 +234,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/chasebot/airflow-vs-n8n-vs-temporal-for-api-workflow-orchestration-19j" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/chasebot/airflow-vs-n8n-vs-temporal-for-api-workflow-orchestration-19j" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

@@ -6,7 +6,7 @@
   <title>New in Air: Claude Subscriptions, Multiproject View, and Improved Markdown | TarsOnlineCafe</title>
   <meta name="description" content="When you click Connect Claude.ai Account , Air doesn’t run its own OAuth flow. Claude owns the credential, Claude refreshes it, and Air only ever learns one…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260819-new-in-air-claude-subscriptions-multiproject-view-and-improv-14343906.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
   <meta property="og:title" content="New in Air: Claude Subscriptions, Multiproject View, and Improved Markdown">
   <meta property="og:description" content="When you click Connect Claude.ai Account , Air doesn’t run its own OAuth flow. Claude owns the credential, Claude refreshes it, and Air only ever learns one…">
@@ -215,18 +215,18 @@
           <span>JetBrains Blog</span>
         </div>
         <h1>New in Air: Claude Subscriptions, Multiproject View, and Improved Markdown</h1>
-        <p class="lede">When you click Connect Claude.ai Account , Air doesn’t run its own OAuth flow. Claude owns the credential, Claude refreshes it, and Air only ever learns one thing – that you’re logged in. If you have Claude set up to work in Air via ACP, we suggest switching to the bundled Claude Agent for better functionality and an enhanced experience.</p>
+        <p class="lede">When you click Connect Claude.ai Account , Air doesn’t run its own OAuth flow. Claude owns the credential, Claude refreshes it, and Air only ever learns one thing, that you’re logged in. If you have Claude set up to work in Air via ACP, we suggest switching to the bundled Claude Agent for better functionality and an enhanced experience.</p>
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>You can now use Air with your existing Claude Pro, Max, or Team subscription. Usage counts against your subscription quota – there’s no need to purchase API credits and no per-token Console billing. Login goes through Anthropic’s own authentication flow.</p>
+        <p>You can now use Air with your existing Claude Pro, Max, or Team subscription. Usage counts against your subscription quota, there’s no need to purchase API credits and no per-token Console billing. Login goes through Anthropic’s own authentication flow.</p>
         <p>This was our most-requested feature and it took longer to implement than anyone wanted, including us. But our delay wasn’t without good reason: We weren’t prepared to ship an OAuth workaround that could put your Anthropic account at risk, so we waited until we could build on Anthropic’s documented authentication method. Your browser opens, you authorize the connection, and your token stays where Anthropic designed it to stay: with Claude.</p>
-        <p>Air’s implementation follows Anthropic’s documented flow for exactly this use case. Your credentials are handled by Claude itself, end to end. However, this bundled Claude Agent in Air is a first-party integration with: Current models, selectable in Air, with reasoning effort control For clarity, we’ve called it Claude Agent – the first-party agent, powered by your Claude subscription.</p>
+        <p>Air’s implementation follows Anthropic’s documented flow for exactly this use case. Your credentials are handled by Claude itself, end to end. However, this bundled Claude Agent in Air is a first-party integration with: Current models, selectable in Air, with reasoning effort control For clarity, we’ve called it Claude Agent, the first-party agent, powered by your Claude subscription.</p>
         <p>Docker environments still require API billing or JetBrains AI credits You can’t currently run Claude Agent in Docker environments without API billing. Because your subscription token lives with Claude on your machine and Air never holds a copy, there’s no credential Air could hand into an isolated container. Containerized runs have to go through API billing or JetBrains AI credits.</p>
         <p>Until now, opening another repository in Air meant opening another Air window. The new multiproject view puts multiple projects and their tasks in one place. The sidebar groups tasks by project, search covers the full task list, and each task keeps its project and branch visible as you move between them.</p>
-        <p>This changes the unit of navigation in Air from windows to tasks. Start an agent in your backend repo, switch to the frontend while it runs, and then jump to a completed task in a third project – all without losing track of which agent is working where. Running and completed tasks stay visible together, so you can coordinate multirepo work as one workflow instead of several disconnected Air sessions.</p>
-        <p>Markdown files now read like documents Air now renders any .md file with clear heading hierarchy, formatted lists, distinct code blocks, and syntax highlighting for commands, paths, and inline code. The syntax recedes while you read and appears when you edit, making READMEs, plans, notes, and documentation easier to scan without parsing the formatting first. Remove the ACP entry and log in through the bundled Claude Agent – you’ll get correct model reporting, slash commands, and all the other first-party features.</p>
-        <p>My company has Claude Team seats and no API budget. You can use your Claude Team seat with a subscription. It follows Anthropic’s documented authentication flow – credentials are handled by Claude itself, never by Air.</p>
+        <p>This changes the unit of navigation in Air from windows to tasks. Start an agent in your backend repo, switch to the frontend while it runs, and then jump to a completed task in a third project, all without losing track of which agent is working where. Running and completed tasks stay visible together, so you can coordinate multirepo work as one workflow instead of several disconnected Air sessions.</p>
+        <p>Markdown files now read like documents Air now renders any .md file with clear heading hierarchy, formatted lists, distinct code blocks, and syntax highlighting for commands, paths, and inline code. The syntax recedes while you read and appears when you edit, making READMEs, plans, notes, and documentation easier to scan without parsing the formatting first. Remove the ACP entry and log in through the bundled Claude Agent, you’ll get correct model reporting, slash commands, and all the other first-party features.</p>
+        <p>My company has Claude Team seats and no API budget. You can use your Claude Team seat with a subscription. It follows Anthropic’s documented authentication flow, credentials are handled by Claude itself, never by Air.</p>
 
 
 
@@ -242,7 +242,7 @@
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://blog.jetbrains.com/air/2026/08/new-in-air-claude-subscriptions-multiproject-view-and-improved-markdown/" target="_blank" rel="noopener noreferrer">JetBrains Blog — original article</a>
+          <a href="https://blog.jetbrains.com/air/2026/08/new-in-air-claude-subscriptions-multiproject-view-and-improved-markdown/" target="_blank" rel="noopener noreferrer">JetBrains Blog: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

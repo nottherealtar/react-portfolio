@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Series Week 27/52 — Zero Trust for Databases: Rethinking Access in OCI | TarsOnlineCafe</title>
-  <meta name="description" content="{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who — and what — actually gets…">
+  <title>Series Week 27/52: Zero Trust for Databases: Rethinking Access in OCI | TarsOnlineCafe</title>
+  <meta name="description" content="{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who: and what: actually gets…">
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260728-series-week-27-52-zero-trust-for-databases-rethinking-access-05092325.html">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Series Week 27/52 — Zero Trust for Databases: Rethinking Access in OCI">
-  <meta property="og:description" content="{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who — and what — actually gets…">
+  <meta property="og:title" content="Series Week 27/52: Zero Trust for Databases: Rethinking Access in OCI">
+  <meta property="og:description" content="{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who: and what: actually gets…">
   <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/auto/20260728-series-week-27-52-zero-trust-for-databases-rethinking-access-05092325.html">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Series Week 27/52 — Zero Trust for Databases: Rethinking Access in OCI">
-  <meta name="twitter:description" content="{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who — and what — actually gets…">
+  <meta name="twitter:title" content="Series Week 27/52: Zero Trust for Databases: Rethinking Access in OCI">
+  <meta name="twitter:description" content="{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who: and what: actually gets…">
   <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Series Week 27/52 — Zero Trust for Databases: Rethinking Access in OCI", "description": "{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who — and what — actually gets…", "datePublished": "2026-07-28T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Organization", "name": "TarsOnlineCafe"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20260728-series-week-27-52-zero-trust-for-databases-rethinking-access-05092325.html"}, "isBasedOn": "https://dev.to/nabhaas/series-week-2752-zero-trust-for-databases-rethinking-access-in-oci-34hg", "wordCount": 1464}
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Series Week 27/52: Zero Trust for Databases: Rethinking Access in OCI", "description": "{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who: and what: actually gets…", "datePublished": "2026-07-28T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Organization", "name": "TarsOnlineCafe"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20260728-series-week-27-52-zero-trust-for-databases-rethinking-access-05092325.html"}, "isBasedOn": "https://dev.to/nabhaas/series-week-2752-zero-trust-for-databases-rethinking-access-in-oci-34hg", "wordCount": 1464}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,19 +214,19 @@
           <span>2026-07-28</span>
           <span>DEV Community</span>
         </div>
-        <h1>Series Week 27/52 — Zero Trust for Databases: Rethinking Access in OCI</h1>
-        <p class="lede">{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who — and what — actually gets to touch your database.</p>
+        <h1>Series Week 27/52: Zero Trust for Databases: Rethinking Access in OCI</h1>
+        <p class="lede">{ Abhilash Kumar Bhattaram : Follow on LinkedIn } This article focuses on access control in OCI, and how I help you rethink who: and what: actually gets to touch your database.</p>
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
-        <p>Access control does not change because your database moved to the cloud. What changes is who&#x27;s watching, and how many new doors got added along the way. Least privilege isn&#x27;t a policy statement — it&#x27;s the difference between an incident and a headline.</p>
-        <p>Least privilege isn&#x27;t a policy statement — it&#x27;s the difference between an incident and a headline. Last week&#x27;s post drew the line between Encryption, Masking, Redaction, and Database Vault. This week, I want to zoom out one layer — to who is even allowed to reach the database in the first place, before any of those four controls come into play.</p>
-        <p>In OCI, that question has more moving parts than most CTOs expect: IAM policies, compartments, network security groups, dynamic groups, and the database&#x27;s own privilege model all sit in the same access chain. Ground Zero: Where Challenges Start Let&#x27;s start with a plain canvas and understand our ground zero — most access problems in OCI start as convenience decisions that were never revisited. Weekend-access-panic causes &amp; corresponding solutions: &quot;It&#x27;s in the cloud, so IAM handles security&quot; → Solution: IAM controls who reaches the…</p>
-        <p>This is where most access-related incidents begin — not with an attack, but with a door nobody remembered was open. This is where most access-related incidents begin — not with an attack, but with a door nobody remembered was open. As you can see, we haven&#x27;t even touched Zero Trust architecture yet — there&#x27;s a lot of basic hygiene to close first.</p>
-        <p>Cloud access is not one control — it&#x27;s a chain. And a chain is only as strong as the link nobody&#x27;s checked in months. Underneath Ground Zero: Finding the Real Problem Once you&#x27;ve understood your Ground Zero problems, you need to move to why access sprawls so quickly in OCI specifically — it&#x27;s rarely negligence, it&#x27;s usually speed.</p>
+        <p>Access control does not change because your database moved to the cloud. What changes is who&#x27;s watching, and how many new doors got added along the way. Least privilege isn&#x27;t a policy statement: it&#x27;s the difference between an incident and a headline.</p>
+        <p>Least privilege isn&#x27;t a policy statement: it&#x27;s the difference between an incident and a headline. Last week&#x27;s post drew the line between Encryption, Masking, Redaction, and Database Vault. This week, I want to zoom out one layer: to who is even allowed to reach the database in the first place, before any of those four controls come into play.</p>
+        <p>In OCI, that question has more moving parts than most CTOs expect: IAM policies, compartments, network security groups, dynamic groups, and the database&#x27;s own privilege model all sit in the same access chain. Ground Zero: Where Challenges Start Let&#x27;s start with a plain canvas and understand our ground zero: most access problems in OCI start as convenience decisions that were never revisited. Weekend-access-panic causes &amp; corresponding solutions: &quot;It&#x27;s in the cloud, so IAM handles security&quot; → Solution: IAM controls who reaches the…</p>
+        <p>This is where most access-related incidents begin: not with an attack, but with a door nobody remembered was open. This is where most access-related incidents begin: not with an attack, but with a door nobody remembered was open. As you can see, we haven&#x27;t even touched Zero Trust architecture yet: there&#x27;s a lot of basic hygiene to close first.</p>
+        <p>Cloud access is not one control: it&#x27;s a chain. And a chain is only as strong as the link nobody&#x27;s checked in months. Underneath Ground Zero: Finding the Real Problem Once you&#x27;ve understood your Ground Zero problems, you need to move to why access sprawls so quickly in OCI specifically: it&#x27;s rarely negligence, it&#x27;s usually speed.</p>
         <p>Why &quot;we locked it down&quot; often doesn&#x27;t hold up under review: IAM policies were written once, at go-live, under deadline pressure → Solution: Treat IAM policy as a living artifact, reviewed every quarter Compartment structure was inherited from a POC, never redesigned → Solution: Re-architect compartments around production access boundaries Network security groups get one broad rule instead of several narrow ones → Solution: Write NSG rules per service, not per convenience Database roles mirror OS roles instead of business function →…</p>
-        <p>As you can see, this is less about any single misconfiguration and more about access decisions made in isolation, by different teams, at different times — with no single owner tracking the whole chain. Working Upwards: From Understanding to Solution Zero Trust for databases isn&#x27;t a product — it&#x27;s a discipline of never assuming trust just because a request came from inside the tenancy. Here&#x27;s what that looks like in OCI, in plain language.</p>
-        <p>What least-privilege access actually looks like in OCI: IAM Policies — Scoped to a specific compartment and group, granting only the verbs a role needs (e.g. Compartments — Structured as access boundaries first, cost boundaries second — Prod, Non-Prod, and DR isolated from each other by design. Network Security Groups — Attached to the database&#x27;s VNIC directly, allowing traffic only from named application NSGs, not open CIDR ranges.</p>
+        <p>As you can see, this is less about any single misconfiguration and more about access decisions made in isolation, by different teams, at different times: with no single owner tracking the whole chain. Working Upwards: From Understanding to Solution Zero Trust for databases isn&#x27;t a product: it&#x27;s a discipline of never assuming trust just because a request came from inside the tenancy. Here&#x27;s what that looks like in OCI, in plain language.</p>
+        <p>What least-privilege access actually looks like in OCI: IAM Policies: Scoped to a specific compartment and group, granting only the verbs a role needs (e.g. Compartments: Structured as access boundaries first, cost boundaries second: Prod, Non-Prod, and DR isolated from each other by design. Network Security Groups: Attached to the database&#x27;s VNIC directly, allowing traffic only from named application NSGs, not open CIDR ranges.</p>
 
 
 
@@ -235,14 +235,14 @@
 
         <h2>Operational takeaways</h2>
         <ul>
-          <li>Cloud access is not one control — it&#x27;s a chain.</li>
-          <li>Working Upwards: From Understanding to Solution Zero Trust for databases isn&#x27;t a product — it&#x27;s a discipline of never assuming trust just because a request came from inside the…</li>
-          <li>OCI Vault (Secrets) — Database credentials stored and rotated centrally, never hardcoded in scripts or shared in chat.</li>
+          <li>Cloud access is not one control: it&#x27;s a chain.</li>
+          <li>Working Upwards: From Understanding to Solution Zero Trust for databases isn&#x27;t a product: it&#x27;s a discipline of never assuming trust just because a request came from inside the…</li>
+          <li>OCI Vault (Secrets): Database credentials stored and rotated centrally, never hardcoded in scripts or shared in chat.</li>
         </ul>
 
         <div class="source-row">
           <strong style="color: var(--crema, #c9a96e); font-weight: 600;">Primary source</strong><br />
-          <a href="https://dev.to/nabhaas/series-week-2752-zero-trust-for-databases-rethinking-access-in-oci-34hg" target="_blank" rel="noopener noreferrer">DEV Community — original article</a>
+          <a href="https://dev.to/nabhaas/series-week-2752-zero-trust-for-databases-rethinking-access-in-oci-34hg" target="_blank" rel="noopener noreferrer">DEV Community: original article</a>
         </div>
 
         <a class="back" href="/blog/blog.html">← Back to journal</a>

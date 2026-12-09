@@ -1,20 +1,20 @@
 {
   "status": "ok",
-  "timestamp": "2026-12-09T02:33:11.104681+00:00",
+  "timestamp": "2026-12-09T18:54:51.190705+00:00",
   "extractive_engine": {
     "enabled": true,
     "embedding_model_configured": true
   },
   "fetched_candidates": 619,
-  "unseen_candidates": 593,
+  "unseen_candidates": 595,
   "blocked_domain_candidates": 11,
   "selected_candidates": 1,
   "generated_posts": [
     {
-      "title": "Following Crusader King 3's AI controversy, devs of several other Paradox games like Stellaris, Victoria 3 and Afterworld detail how and why they're using it",
-      "link": "auto/20261208-following-crusader-king-3-s-ai-controversy-devs-of-several-o-6fdd4f64.html",
-      "score": 133.8967,
-      "source": "Rock Paper Shotgun",
+      "title": "Here's everything announced in December's big Day of the Devs showcase",
+      "link": "auto/20261209-here-s-everything-announced-in-december-s-big-day-of-the-dev-9255b9d6.html",
+      "score": 136.9531,
+      "source": "Eurogamer",
       "text_engine": "embedding-mmr"
     }
   ],

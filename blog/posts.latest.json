@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Here's everything announced in December's big Day of the Devs showcase",
+      "link": "auto/20261209-here-s-everything-announced-in-december-s-big-day-of-the-dev-9255b9d6.html",
+      "date": "2026-12-09",
+      "summary": "This time we've got a whole lot of birds (some friendly, some less so), Twin Peaks is getting the retro video game treatment, and there's a new adventure from Monument Valley studio Ustwo. For the full rundown of Decembe",
+      "category": "Gaming News",
+      "reading_minutes": 3
+    },
+    {
       "title": "Following Crusader King 3's AI controversy, devs of several other Paradox games like Stellaris, Victoria 3 and Afterworld detail how and why they're using it",
       "link": "auto/20261208-following-crusader-king-3-s-ai-controversy-devs-of-several-o-6fdd4f64.html",
       "date": "2026-12-08",
@@ -87,14 +95,6 @@
       "summary": "We are closing the knowledge loop—empowering developers and agents to capture context in-flow and verify it through Model Context Protocol (MCP). With this release, we're making it effortless to author and push text know",
       "category": "Coding & Careers",
       "reading_minutes": 3
-    },
-    {
-      "title": "Integration Digest for November 2026",
-      "link": "auto/20261201-integration-digest-for-november-2026-a43f228c.html",
-      "date": "2026-12-01",
-      "summary": "🔍 Building an agentic stack in Envoy: routing models, tokens, and MCP Google Cloud outlines Envoy's agentic stack. Each migrated endpoint is now a Zod contract used by zodValidate middleware for requests and a wrapped re",
-      "category": "Coding & Community",
-      "reading_minutes": 4
     }
   ]
 }

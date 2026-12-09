@@ -95,22 +95,23 @@ button:focus-visible {
 }
 
 .top nav {
-  display: none;
-  gap: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem 0.9rem;
 }
 
-.top nav a,
-.menu {
+.top nav a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   text-decoration: none;
   font-weight: 500;
+  font-size: 0.9rem;
 }
 
 .menu {
-  border: 1px solid var(--ink);
-  padding: 0 0.8rem;
+  display: none;
 }
 
 .sheet {
@@ -290,6 +291,13 @@ code {
   align-items: center;
 }
 
+.foot p a {
+  min-height: 44px;
+  padding: 0.35rem 0.15rem;
+  display: inline-flex;
+  align-items: center;
+}
+
 .foot {
   border-top: 1px solid var(--ink);
   background: var(--charcoal);
@@ -364,13 +372,10 @@ code {
   }
 }
 
-@media (min-width: 800px) {
+@media (max-width: 380px) {
   .top nav {
-    display: flex;
-  }
-
-  .menu {
-    display: none;
+    font-size: 0.85rem;
+    gap: 0.45rem 0.65rem;
   }
 }
 

@@ -139,6 +139,18 @@ img {
   left: max(0.75rem, env(safe-area-inset-left));
 }
 
+#hero,
+#proof,
+#about,
+#services,
+#work,
+#process,
+#testimonials,
+#contact,
+#hiring {
+  scroll-margin-top: calc(5.75rem + env(safe-area-inset-top));
+}
+
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -1831,8 +1843,26 @@ img {
   gap: 0.65rem;
 }
 
+.contact-hcaptcha {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 .contact-hcaptcha .h-captcha {
   min-height: 78px;
+  max-width: 100%;
+}
+
+.contact-hcaptcha iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 360px) {
+  .contact-hcaptcha .h-captcha {
+    transform: scale(0.92);
+    transform-origin: left top;
+    width: calc(100% / 0.92);
+  }
 }
 
 .contact-success h3 {

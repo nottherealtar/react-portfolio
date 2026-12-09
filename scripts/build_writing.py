@@ -130,7 +130,29 @@ def truthy(value: str | None) -> bool:
     return str(value or "").strip().lower() in {"1", "true", "yes", "draft"}
 
 
-def chrome(title: str, description: str, canonical: str, robots: str, og_image: str, json_ld: str, body: str) -> str:
+def nav_markup(current: str | None) -> str:
+    def item(href: str, label: str, key: str) -> str:
+        current_attr = ' aria-current="page"' if current == key else ""
+        return f'<a href="{href}"{current_attr}>{label}</a>'
+
+    return f"""<nav aria-label="Site">
+      {item("/", "Portfolio", "portfolio")}
+      {item("/blog/blog.html", "Blog", "blog")}
+      {item("/#contact", "Contact", "contact")}
+    </nav>"""
+
+
+def chrome(
+    title: str,
+    description: str,
+    canonical: str,
+    robots: str,
+    og_image: str,
+    json_ld: str,
+    body: str,
+    *,
+    nav_current: str | None = None,
+) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -169,12 +191,7 @@ def chrome(title: str, description: str, canonical: str, robots: str, og_image: 
   <a class="skip" href="#content">Skip to content</a>
   <header class="top">
     <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
-    <nav aria-label="Blog">
-      <a href="/">Portfolio</a>
-      <a href="/blog/blog.html" aria-current="page">Blog</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <a class="menu" href="/blog/blog.html">Index</a>
+    {nav_markup(nav_current)}
   </header>
   {body}
   <footer class="foot">
@@ -269,8 +286,8 @@ def render_post(post: dict, posts: list[dict]) -> None:
     robots = "noindex, follow" if post["draft"] else "index, follow, max-image-preview:large"
     banner = ""
     if post["draft"]:
-        note = post["review"] or "Draft for Josh to review. Facts are limited to what is already public."
-        banner = f'<p class="draft">Draft · [NEEDS JOSH REVIEW] · {html.escape(note)}</p>'
+        note = post["review"] or "Draft — not indexed until the facts are confirmed."
+        banner = f'<p class="draft">Draft · {html.escape(note)}</p>'
     tags = "".join(f"<li>{html.escape(tag)}</li>" for tag in post["tags"])
     rel_items = []
     for item in related(post, posts):
@@ -302,6 +319,7 @@ def render_post(post: dict, posts: list[dict]) -> None:
         og_path,
         article_ld(post, canonical, og_path),
         main,
+        nav_current=None,
     )
     (ROOT / "blog" / f"{post['slug']}.html").write_text(page, encoding="utf-8")
 
@@ -324,12 +342,12 @@ def render_index(posts: list[dict]) -> None:
         <article class="card">
           <p class="meta">2024-12-01 · Mathematics</p>
           <h2><a href="/blog/runge-kutta-4-method.html">Runge-Kutta 4 Method Explorer</a></h2>
-          <p>An earlier handwritten note and calculator for the RK4 method. Left as published history.</p>
+          <p>An older note with an RK4 calculator. Kept for the archive.</p>
         </article>
         <article class="card">
           <p class="meta">2024-06-10 · Projects</p>
           <h2><a href="/blog/job-search-agent.html">Job Search Agent</a></h2>
-          <p>An earlier handwritten note about an open-source job-search tool. Left as published history.</p>
+          <p>An older note about an open-source job-search tool. Kept for the archive.</p>
         </article>
     """
     description = "Notes from Joshua Coetzer on the TarsOnlineCafe portfolio, public client work, and tools he publishes."
@@ -351,7 +369,7 @@ def render_index(posts: list[dict]) -> None:
   <main id="content" class="sheet">
     <p class="kicker">Blog</p>
     <h1>Notes from the cafe</h1>
-    <p class="dek">{html.escape(description)} Automated news digests are kept on disk and marked noindex. They are not listed here.</p>
+    <p class="dek">{html.escape(description)} Older automated news digests are not listed here.</p>
     <div class="list">
       {''.join(card(post) for post in published)}
       {''.join(card(post) for post in drafts)}
@@ -368,6 +386,7 @@ def render_index(posts: list[dict]) -> None:
         "/media/og/og-default-1200x630.jpg",
         json.dumps(graph, ensure_ascii=False),
         main,
+        nav_current="blog",
     )
     # Index uses website type; the chrome helper sets og:type article. Patch it.
     page = page.replace('property="og:type" content="article"', 'property="og:type" content="website"', 1)

@@ -30,18 +30,17 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/inter.css" />
   <link rel="stylesheet" href="/styles/paper-blog.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Building this portfolio on paper", "description": "How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en-ZA", "wordCount": 293, "timeRequired": "PT1M", "keywords": ["portfolio", "web"], "image": "https://www.tarsonlinecafe.work/media/blog/building-this-portfolio-og.jpg", "author": {"@type": "Person", "@id": "https://www.tarsonlinecafe.work/#joshua", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "url": "https://www.tarsonlinecafe.work", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/favicon-512.png"}}, "mainEntityOfPage": "https://www.tarsonlinecafe.work/blog/building-this-portfolio.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Building this portfolio on paper", "description": "How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en-ZA", "wordCount": 279, "timeRequired": "PT1M", "keywords": ["portfolio", "web"], "image": "https://www.tarsonlinecafe.work/media/blog/building-this-portfolio-og.jpg", "author": {"@type": "Person", "@id": "https://www.tarsonlinecafe.work/#joshua", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "url": "https://www.tarsonlinecafe.work", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/favicon-512.png"}}, "mainEntityOfPage": "https://www.tarsonlinecafe.work/blog/building-this-portfolio.html"}</script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="top">
     <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
-    <nav aria-label="Blog">
+    <nav aria-label="Site">
       <a href="/">Portfolio</a>
-      <a href="/blog/blog.html" aria-current="page">Blog</a>
+      <a href="/blog/blog.html">Blog</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="menu" href="/blog/blog.html">Index</a>
   </header>
   
   <main id="content" class="sheet">
@@ -53,7 +52,7 @@
     <ul class="tags"><li>portfolio</li><li>web</li></ul>
     <article>
       <p>This site is the thing I can point at without asking anyone else for permission. The homepage you are on is generated from the Ember variant in <code>mockup/</code>, prerendered to static HTML, and copied to the repository root. Vercel serves that tree. There is no separate hidden source.</p>
-<p>The visual system is written down in <code>DESIGN.md</code>. The page sits on Apothecary Cream (<code>#fffef2</code>), with oat bands for proof, services, process, and contact. Graphite ink (<code>#21201c</code>) does the type and the hairlines. Amber glass (<code>#945c26</code>) is the only hue, used on small labels. Corners stay square. Inter is the only typeface.</p>
+<p>The visual system is written down in <code>DESIGN.md</code>: cream paper, oat bands for proof, services, process, and contact, graphite type and hairlines, and a single amber accent on small labels. Corners stay square. Inter is the only typeface.</p>
 <p>The hero can show a Three.js field, <code>EmberField</code>. On a phone, on a device that reports 4 GB of memory or less, when data saver is on, or when reduced motion is requested, the page keeps the static packaging panel and the brand mark instead of downloading that scene up front. On a larger screen the scene waits until after first paint.</p>
 <p>The sections are the ones already on the page: hero, proof, about, services, work, process, quotes, and contact. The numbers in proof are the ones already stated there: 5+ years, a 24-hour reply on a new brief, and 2020 as the year TarsOnlineCafe was established. I am not adding a client count beside them.</p>
 <p>The blog you are reading is Markdown in <code>blog/writing/</code>. A script turns those files into HTML with a canonical URL, Article structured data, a reading time, tags, and a share image. Older auto-generated news digests are still in <code>blog/auto/</code> so the URLs do not disappear, and they are marked noindex.</p>

@@ -12,7 +12,7 @@ imageAlt: Flat lay of paper colour swatches, grid paper, ink bottle, pencil and 
 
 This site is the thing I can point at without asking anyone else for permission. The homepage you are on is generated from the Ember variant in `mockup/`, prerendered to static HTML, and copied to the repository root. Vercel serves that tree. There is no separate hidden source.
 
-The visual system is written down in `DESIGN.md`. The page sits on Apothecary Cream (`#fffef2`), with oat bands for proof, services, process, and contact. Graphite ink (`#21201c`) does the type and the hairlines. Amber glass (`#945c26`) is the only hue, used on small labels. Corners stay square. Inter is the only typeface.
+The visual system is written down in `DESIGN.md`: cream paper, oat bands for proof, services, process, and contact, graphite type and hairlines, and a single amber accent on small labels. Corners stay square. Inter is the only typeface.
 
 The hero can show a Three.js field, `EmberField`. On a phone, on a device that reports 4 GB of memory or less, when data saver is on, or when reduced motion is requested, the page keeps the static packaging panel and the brand mark instead of downloading that scene up front. On a larger screen the scene waits until after first paint.
 

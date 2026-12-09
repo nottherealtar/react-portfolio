@@ -323,6 +323,7 @@ function Nav() {
   const [hidden, setHidden] = useState(false)
   const lastY = useRef(0)
   const toggleRef = useRef(null)
+  const panelRef = useRef(null)
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY
@@ -345,7 +346,9 @@ function Nav() {
 
   const close = () => {
     setOpen(false)
-    toggleRef.current?.focus()
+    requestAnimationFrame(() => {
+      toggleRef.current?.focus()
+    })
   }
 
   useEffect(() => {
@@ -355,6 +358,39 @@ function Nav() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return undefined
+    const shell = document.querySelector('.app-shell')
+    shell?.setAttribute('inert', '')
+    const panel = panelRef.current
+    if (!panel) {
+      return () => {
+        shell?.removeAttribute('inert')
+      }
+    }
+    const focusable = panel.querySelectorAll('a[href], button:not([disabled])')
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    first?.focus()
+    const onTab = (event) => {
+      if (event.key !== 'Tab' || focusable.length === 0) return
+      if (event.shiftKey) {
+        if (document.activeElement === first) {
+          event.preventDefault()
+          last?.focus()
+        }
+      } else if (document.activeElement === last) {
+        event.preventDefault()
+        first?.focus()
+      }
+    }
+    panel.addEventListener('keydown', onTab)
+    return () => {
+      panel.removeEventListener('keydown', onTab)
+      shell?.removeAttribute('inert')
+    }
   }, [open])
 
   const onSheetDragEnd = (_event, info) => {
@@ -384,6 +420,7 @@ function Nav() {
             transition={{ duration: 0.2 }}
           />
           <motion.div
+            ref={panelRef}
             id="ember-mobile-nav"
             className="nav-sheet__panel"
             initial={{ y: '100%' }}
@@ -1310,7 +1347,7 @@ export default function App() {
       <div className="app-shell">
         <Nav />
         <SectionIndex />
-        <main id="main">
+        <main id="main" tabIndex={-1}>
           <Hero scrollProgress={scrollYProgress} />
           <Marquee />
           <Proof />

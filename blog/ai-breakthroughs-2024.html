@@ -1,273 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Latest AI Breakthroughs in 2024 | Joshua Coetzer Blog</title>
-    <meta name="robots" content="noindex, follow">
-    <link rel="icon" href="https://cdn.discordapp.com/attachments/1170989523895865424/1170989562433126510/est_2020.png" type="image/png">
-    <meta name="description" content="A roundup of the most exciting AI advancements and projects in 2024.">
-    
-    <!-- Structured Data for Article -->
-    <script type="application/ld+json">
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": "Latest AI Breakthroughs in 2024",
-        "description": "A roundup of the most exciting AI advancements and projects in 2024.",
-        "url": "https://www.tarsonlinecafe.work/blog/ai-breakthroughs-2024.html",
-        "datePublished": "2024-06-01T00:00:00Z",
-        "dateModified": "2024-06-01T00:00:00Z",
-        "author": {
-          "@type": "Person",
-          "name": "Joshua Coetzer",
-          "url": "https://www.tarsonlinecafe.work/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "TarsOnlineCafe",
-          "url": "https://www.tarsonlinecafe.work/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://cdn.discordapp.com/attachments/1170989523895865424/1170989562433126510/est_2020.png"
-          }
-        },
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://www.tarsonlinecafe.work/blog/ai-breakthroughs-2024.html"
-        },
-        "articleSection": "AI News & Projects",
-        "keywords": ["AI", "Artificial Intelligence", "2024", "Technology", "Machine Learning"],
-        "inLanguage": "en-US"
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.tarsonlinecafe.work/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "https://www.tarsonlinecafe.work/blog/blog.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Latest AI Breakthroughs in 2024",
-            "item": "https://www.tarsonlinecafe.work/blog/ai-breakthroughs-2024.html"
-          }
-        ]
-      }
-    ]
-    </script>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/styles/lazy-loading.css">
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Inter', sans-serif;
-            background: rgba(15, 23, 42, 0.95);
-            color: white;
-        }
-        #canvas-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-        .glass-card {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-        .blog-title {
-            color: #a5b4fc;
-        }
-        .blog-category {
-            font-size: 0.85rem;
-            color: #818cf8;
-            background: rgba(49,46,129,0.2);
-            border-radius: 0.5rem;
-            padding: 0.2rem 0.7rem;
-            margin-right: 0.5rem;
-        }
-        .blog-date {
-            color: #a1a1aa;
-            font-size: 0.9rem;
-        }
-        a:hover {
-            color: #818cf8;
-        }
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
-
-  <link rel="stylesheet" href="/styles/themes.css">
-  <link rel="stylesheet" href="/styles/site-atmosphere.css">
-  <link rel="stylesheet" href="/styles/nav.css">
-  <link rel="stylesheet" href="/styles/ember-blog.css">
-
-<style id="ember-manual-override">
-body { background: var(--void,#050403) !important; color: var(--foam,#f5eee5) !important; font-family: Figtree,system-ui,sans-serif !important; }
-.container, .content, main { max-width: 42rem; margin-inline: auto; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Latest AI Breakthroughs in 2024 | Joshua Coetzer</title>
+  <meta name="description" content="A short 2024 list I kept: language models, robotics, safety research, and open source projects." />
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/ai-breakthroughs-2024.html" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="author" content="Joshua Coetzer" />
+  <meta name="theme-color" content="#fffef2" />
+  <meta property="og:title" content="Latest AI Breakthroughs in 2024" />
+  <meta property="og:description" content="A short 2024 list I kept: language models, robotics, safety research, and open source projects." />
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/ai-breakthroughs-2024.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TarsOnlineCafe" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/inter.css" />
+  <link rel="stylesheet" href="/styles/paper-blog.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Latest AI Breakthroughs in 2024","description":"A short 2024 list I kept: language models, robotics, safety research, and open source projects.","url":"https://www.tarsonlinecafe.work/blog/ai-breakthroughs-2024.html","datePublished":"2024-06-01","author":{"@type":"Person","name":"Joshua Coetzer","url":"https://www.tarsonlinecafe.work/"},"mainEntityOfPage":"https://www.tarsonlinecafe.work/blog/ai-breakthroughs-2024.html","keywords":"AI, Machine Learning","inLanguage":"en-ZA"}</script>
 </head>
 <body>
-  <div class="site-atmosphere" aria-hidden="true">
-    <div class="site-atmosphere__glow site-atmosphere__glow--1"></div>
-    <div class="site-atmosphere__glow site-atmosphere__glow--2"></div>
-    <div class="site-atmosphere__glow site-atmosphere__glow--3"></div>
-    <div class="site-atmosphere__grain"></div>
-  </div>
-  <nav class="site-nav scrolled" role="navigation" aria-label="Main navigation">
-    <a href="/" class="nav-logo" aria-label="TarsOnlineCafe home">
-      <img class="nav-logo-mark" src="/67793100.png" alt="" width="28" height="28" decoding="async" />
-      <span>TarsOnlineCafe</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="/">Portfolio</a></li>
-      <li><a href="/blog/blog.html" class="active">Blog</a></li>
-    </ul>
-    <a href="/#contact" class="nav-cta">Let's Talk →</a>
-    <button type="button" class="nav-hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
-  <div class="nav-mobile-overlay" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-    <a href="/">Portfolio</a>
-    <a href="/blog/blog.html">Blog</a>
-    <a href="/#contact" class="nav-mobile-cta">Let's Talk →</a>
-  </div>
-
-    <div id="canvas-container"></div>
-    <div class="min-h-screen flex flex-col items-center justify-start pt-16 px-4">
-        <div class="max-w-3xl w-full">
-            <div class="glass-card p-8 rounded-xl shadow-lg">
-                <div class="flex items-center mb-2">
-                    <span class="blog-category">AI News & Projects</span>
-                    <span class="blog-date">2024-06-01</span>
-                </div>
-                <h1 class="text-3xl font-bold mb-4 blog-title">Latest AI Breakthroughs in 2024</h1>
-                <div class="mb-6 text-gray-300">
-                    <p>
-                        2024 has been a landmark year for artificial intelligence. From generative models to robotics, here are some of the most exciting developments:
-                    </p>
-                    <ul class="list-disc pl-6 mt-4">
-                        <li>OpenAI's GPT-5 sets new benchmarks in language understanding.</li>
-                        <li>AI-powered robotics achieve human-level dexterity.</li>
-                        <li>Breakthroughs in AI safety and interpretability.</li>
-                        <li>Major open-source AI projects gain traction in the developer community.</li>
-                    </ul>
-                    <p class="mt-4">
-                        Stay tuned for more updates and deep dives into these projects!
-                    </p>
-                </div>
-                <a href="blog.html" class="text-indigo-300 hover:text-indigo-100 text-sm">&larr; Back to Blog</a>
-            </div>
-        </div>
-    </div>
-    <script>
-        // Three.js Scene Setup
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        document.getElementById('canvas-container').appendChild(renderer.domElement);
-
-        // Add lights
-        const ambientLight = new THREE.AmbientLight(0x404040);
-        scene.add(ambientLight);
-
-        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.5);
-        directionalLight.position.set(1, 1, 1);
-        scene.add(directionalLight);
-
-        // Add floating 3D objects
-        const geometry = new THREE.IcosahedronGeometry(1, 0);
-        const material = new THREE.MeshPhongMaterial({ 
-            color: 0x4f46e5,
-            emissive: 0x4f46e5,
-            emissiveIntensity: 0.2,
-            shininess: 50,
-            transparent: true,
-            opacity: 0.8
-        });
-
-        const objects = [];
-        const objectCount = 10;
-
-        for (let i = 0; i < objectCount; i++) {
-            const mesh = new THREE.Mesh(geometry, material.clone());
-            mesh.position.x = (Math.random() - 0.5) * 20;
-            mesh.position.y = (Math.random() - 0.5) * 20;
-            mesh.position.z = (Math.random() - 0.5) * 20;
-            mesh.rotation.x = Math.random() * Math.PI;
-            mesh.rotation.y = Math.random() * Math.PI;
-            const scale = 0.5 + Math.random() * 1.5;
-            mesh.scale.set(scale, scale, scale);
-            objects.push({
-                mesh,
-                speed: {
-                    x: (Math.random() - 0.5) * 0.01,
-                    y: (Math.random() - 0.5) * 0.01,
-                    z: (Math.random() - 0.5) * 0.01
-                },
-                rotation: {
-                    x: (Math.random() - 0.5) * 0.02,
-                    y: (Math.random() - 0.5) * 0.02
-                }
-            });
-            scene.add(mesh);
-        }
-
-        camera.position.z = 15;
-
-        const controls = new THREE.OrbitControls(camera, renderer.domElement);
-        controls.enableZoom = false;
-        controls.enablePan = false;
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = 0.5;
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        function animate() {
-            requestAnimationFrame(animate);
-            objects.forEach(obj => {
-                obj.mesh.position.x += obj.speed.x;
-                obj.mesh.position.y += obj.speed.y;
-                obj.mesh.position.z += obj.speed.z;
-                obj.mesh.rotation.x += obj.rotation.x;
-                obj.mesh.rotation.y += obj.rotation.y;
-                if (Math.abs(obj.mesh.position.x) > 15) obj.speed.x *= -1;
-                if (Math.abs(obj.mesh.position.y) > 15) obj.speed.y *= -1;
-                if (Math.abs(obj.mesh.position.z) > 15) obj.speed.z *= -1;
-            });
-            controls.update();
-            renderer.render(scene, camera);
-        }
-        animate();
-    </script>
-    <script src="/scripts/lazy-loading.js"></script>
-
-  <script defer src="/scripts/site-atmosphere.js"></script>
-  <script defer src="/scripts/nav.js"></script>
-
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
+    <nav aria-label="Site">
+      <a href="/">Portfolio</a>
+      <a href="/blog/blog.html" aria-current="page">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="content" class="sheet">
+    <p class="kicker"><a href="/blog/blog.html">Blog</a> · 2024-06-01 · AI</p>
+    <h1>Latest AI Breakthroughs in 2024</h1>
+    <article>
+<p>2024 was a busy year for the tools I watch. This is the short list I kept, not a survey.</p>
+<ul>
+<li>OpenAI's GPT-5 set new language benchmarks.</li>
+<li>Robotics work got closer to human level dexterity.</li>
+<li>Safety and interpretability research moved into more public view.</li>
+<li>Open source projects picked up more of the developer conversation.</li>
+</ul>
+<p>I only expand a line here when I have used the thing myself.</p>
+    </article>
+    <p class="actions"><a href="/blog/blog.html">Back to blog</a></p>
+  </main>
+  <footer class="foot">
+    <p>TarsOnlineCafe · Joshua Coetzer · Johannesburg</p>
+    <p><a href="/">Portfolio</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://github.com/nottherealtar">GitHub</a></p>
+  </footer>
 </body>
 </html>

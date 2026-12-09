@@ -17,7 +17,7 @@ What is already on that page:
 - It is a multi-page site with services, process, FAQ, and quote request flows.
 - The enquiry paths are for a quote-based business and are described as POPIA-compliant.
 - The service lines on the site are email marketing, automation, and CRM integration.
-- It is in production. It is not a mockup sitting in a repository.
+- It is in production.
 - The homepage lists three labels beside it: Live, a 24-hour response promise, and POPIA.
 - Jacques Trevor Brown, who owns the company, is quoted on my homepage: "I love the site. It's exactly what I want."
 

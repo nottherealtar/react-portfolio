@@ -303,11 +303,10 @@
           document.documentElement.classList.add('ledger-static')
           return
         }
+        document.documentElement.classList.add('ledger-io')
         if (window.CSS && CSS.supports('animation-timeline', 'view()')) {
           document.documentElement.classList.add('ledger-view')
-          return
         }
-        document.documentElement.classList.add('ledger-io')
       })()
     </script>
     <link rel="dns-prefetch" href="https://web3forms.com" />

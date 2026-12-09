@@ -68,7 +68,7 @@ function MarkImage({ width, height, className, priority = 'nav' }) {
   return (
     <picture>
       <source media="(min-width: 761px)" srcSet={creamMarkWebp} type="image/webp" />
-      <img className={className} alt="" width={width} height={height} decoding="async" />
+      <img className={className} src={creamMarkWebp} alt="" width={width} height={height} decoding="async" />
     </picture>
   )
 }
@@ -343,9 +343,23 @@ function Nav() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return undefined
+    const y = window.scrollY
+    const html = document.documentElement
+    html.style.overflow = 'hidden'
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${y}px`
+    document.body.style.left = '0'
+    document.body.style.right = '0'
+    document.body.style.width = '100%'
     return () => {
-      document.body.style.overflow = ''
+      html.style.overflow = ''
+      document.body.style.position = ''
+      document.body.style.top = ''
+      document.body.style.left = ''
+      document.body.style.right = ''
+      document.body.style.width = ''
+      window.scrollTo(0, y)
     }
   }, [open])
 
@@ -456,7 +470,7 @@ function Nav() {
               </motion.a>
             ))}
             <a className="btn btn-primary nav-sheet__cta" href="#contact" data-track="cta_menu" onClick={close}>
-              Start a Project
+              Start a project
             </a>
           </motion.div>
         </motion.div>
@@ -482,7 +496,7 @@ function Nav() {
           ))}
         </ul>
         <Magnetic className="btn btn-primary nav-cta" href="#contact" data-track="cta_nav">
-          Let&apos;s Talk
+          Let&apos;s talk
         </Magnetic>
         <button
           ref={toggleRef}
@@ -659,10 +673,19 @@ function Hero({ scrollProgress }) {
 }
 
 function Marquee() {
+  const [paused, setPaused] = useState(false)
   const items = [...marquee, ...marquee]
   return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee__track">
+    <div className={`marquee ${paused ? 'is-paused' : ''}`}>
+      <button
+        type="button"
+        className="marquee__pause"
+        aria-pressed={paused}
+        onClick={() => setPaused((value) => !value)}
+      >
+        {paused ? 'Play motion' : 'Pause motion'}
+      </button>
+      <div className="marquee__track" aria-hidden="true">
         {items.map((item, i) => (
           <span key={`${item}-${i}`}>{item}</span>
         ))}
@@ -717,14 +740,15 @@ function About() {
           <p className="section-lead">{about.lead}</p>
         </Reveal>
         <div className="about-grid">
-          <Reveal className="terminal">
-            <div className="terminal__dots" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-            <pre className="terminal__cmd">$ cat about_josh.txt</pre>
-            <pre>{about.terminal.join('\n')}</pre>
+          <Reveal className="about-facts">
+            <dl>
+              {about.facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
           <Reveal delay={0.08} className="about-story">
             <h3>{about.storyTitle}</h3>
@@ -773,12 +797,6 @@ function About() {
               <ul className="recruiter-titles">
                 {about.recruiter.searchTitles.map((title) => (
                   <li key={title}>{title}</li>
-                ))}
-              </ul>
-              <p className="recruiter-card__label">Core stack</p>
-              <ul className="recruiter-skills">
-                {about.recruiter.skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
                 ))}
               </ul>
               <p className="recruiter-card__cta">{about.recruiter.cta}</p>
@@ -941,7 +959,54 @@ function Work() {
   )
 }
 
+function useSnapIndex(ref) {
+  const [index, setIndex] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    const onScroll = () => {
+      const cards = [...el.children]
+      if (!cards.length) return
+      const edge = el.getBoundingClientRect().left
+      let best = 0
+      let bestDist = Infinity
+      cards.forEach((card, i) => {
+        const dist = Math.abs(card.getBoundingClientRect().left - edge)
+        if (dist < bestDist) {
+          bestDist = dist
+          best = i
+        }
+      })
+      setIndex(best)
+    }
+    onScroll()
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => el.removeEventListener('scroll', onScroll)
+  }, [ref])
+  return index
+}
+
+function RailStatus({ index, count, label }) {
+  return (
+    <p className="rail-status">
+      <span>
+        {index + 1} / {count}
+      </span>
+      <span className="rail-dots" aria-hidden="true">
+        {Array.from({ length: count }, (_, i) => (
+          <i key={label + i} className={i === index ? 'is-on' : ''} />
+        ))}
+      </span>
+      <span className="sr-only">
+        {label}, card {index + 1} of {count}
+      </span>
+    </p>
+  )
+}
+
 function Process() {
+  const railRef = useRef(null)
+  const index = useSnapIndex(railRef)
   return (
     <section id="process" className="process">
       <div className="section-shell">
@@ -949,7 +1014,8 @@ function Process() {
           <h2 className="section-title">{process.title}</h2>
           <p className="section-lead">{process.subtitle}</p>
         </Reveal>
-        <div className="process-rail" tabIndex={0} role="region" aria-label="How it works">
+        <RailStatus index={index} count={process.steps.length} label="How it works" />
+        <div className="process-rail" ref={railRef} tabIndex={0} role="region" aria-label="How it works">
           {process.steps.map((step, i) => (
             <Reveal key={step.title} delay={i * 0.08} className="process-card" shift={false}>
               <div className="process-card__num">{String(i + 1).padStart(2, '0')}</div>
@@ -964,13 +1030,16 @@ function Process() {
 }
 
 function Testimonials() {
+  const railRef = useRef(null)
+  const index = useSnapIndex(railRef)
   return (
     <section id="testimonials" className="testimonials">
       <div className="section-shell">
         <Reveal>
           <h2 className="section-title">{testimonials.title}</h2>
         </Reveal>
-        <div className="testimonial-rail" tabIndex={0} role="region" aria-label="Recommendations">
+        <RailStatus index={index} count={testimonials.items.length} label="Recommendations" />
+        <div className="testimonial-rail" ref={railRef} tabIndex={0} role="region" aria-label="Recommendations">
           {testimonials.items.map((item, i) => (
             <Reveal key={item.name} delay={i * 0.07} className="testimonial-card" shift={false}>
               <p>“{item.quote}”</p>
@@ -1000,6 +1069,11 @@ function Contact() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const formRef = useRef(null)
+
+  useEffect(() => {
+    const node = formRef.current?.querySelector('.h-captcha')
+    if (node && window.matchMedia('(max-width: 380px)').matches) node.dataset.size = 'compact'
+  }, [])
 
   useEffect(() => {
     const section = document.getElementById('contact')
@@ -1034,6 +1108,7 @@ function Contact() {
     if (!render || !nodes?.length) return
     nodes.forEach((node) => {
       if (node.dataset.hcaptchaWidgetId) return
+      if (window.matchMedia('(max-width: 380px)').matches) node.dataset.size = 'compact'
       try {
         const id = render(node)
         if (id != null) node.dataset.hcaptchaWidgetId = String(id)
@@ -1320,7 +1395,8 @@ export default function App() {
 
   useEffect(() => {
     if (!document.documentElement.classList.contains('ledger-io')) return undefined
-    const nodes = [...document.querySelectorAll('.ledger-reveal, .rule-draw')]
+    const scrubRules = document.documentElement.classList.contains('ledger-view')
+    const nodes = [...document.querySelectorAll(scrubRules ? '.ledger-reveal' : '.ledger-reveal, .rule-draw')]
     nodes.forEach((node) => {
       if (node.getBoundingClientRect().top > window.innerHeight * 0.92) {
         node.classList.add('ledger-wait')
@@ -1334,7 +1410,7 @@ export default function App() {
           const siblings = parent ? [...parent.children] : []
           const index = siblings.indexOf(entry.target)
           const stagger = index < 0 ? 0 : Math.min(index, 4) * 60
-          entry.target.style.transitionDelay = `${stagger}ms`
+          entry.target.style.animationDelay = `${stagger}ms`
           entry.target.classList.remove('ledger-wait')
           entry.target.classList.add('is-in')
           io.unobserve(entry.target)

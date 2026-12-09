@@ -47,19 +47,19 @@ These metrics are **repository-local**: they describe the merged blog index, aut
 
 ## Structure
 
-- `/index.html` — Main portfolio page
-- `/blog/blog.html` — Blog homepage
-- `/blog/*.html` — Individual blog posts
-- `/404.html` — Custom 404 page
-- `/sitemap.xml` — Sitemap for search engines
-- `/robots.txt` — Robots file for SEO
-- `/blog/posts.json` — Blog post metadata for dynamic blog list
-- `/blog/posts.manual.json` — Manual (handwritten) blog post registry
-- `/blog/automation/sources.json` — Source allowlist and keyword scoring config
-- `/blog/automation/auto-posts.json` — Generated automated posts registry
-- `/scripts/auto_blog_pipeline.py` — Automated source curation + post generation
-- `/scripts/build_blog_posts.py` — Merges manual + auto posts and updates sitemap
-- `/.github/workflows/auto-blog.yml` — Scheduled automation pipeline
+- `/index.html`: Main portfolio page
+- `/blog/blog.html`: Blog homepage
+- `/blog/*.html`: Individual blog posts
+- `/404.html`: Custom 404 page
+- `/sitemap.xml`: Sitemap for search engines
+- `/robots.txt`: Robots file for SEO
+- `/blog/posts.json`: Blog post metadata for dynamic blog list
+- `/blog/posts.manual.json`: Manual (handwritten) blog post registry
+- `/blog/automation/sources.json`: Source allowlist and keyword scoring config
+- `/blog/automation/auto-posts.json`: Generated automated posts registry
+- `/scripts/auto_blog_pipeline.py`: Automated source curation + post generation
+- `/scripts/build_blog_posts.py`: Merges manual + auto posts and updates sitemap
+- `/.github/workflows/auto-blog.yml`: Scheduled automation pipeline
 
 ## Technologies Used
 

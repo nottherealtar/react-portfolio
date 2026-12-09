@@ -3,7 +3,7 @@
     "title": "Building this portfolio on paper",
     "date": "2026-12-09",
     "category": "portfolio, web",
-    "summary": "How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.",
+    "summary": "How I built the TarsOnlineCafe homepage: a static page, cream paper, and a hero that stays still on a phone.",
     "link": "building-this-portfolio.html",
     "draft": false,
     "automated": false

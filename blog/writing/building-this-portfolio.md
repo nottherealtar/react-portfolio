@@ -1,6 +1,6 @@
 ---
 title: Building this portfolio on paper
-description: How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.
+description: How I built the TarsOnlineCafe homepage: a static page, cream paper, and a hero that stays still on a phone.
 date: 2026-12-09
 tags: portfolio, web
 draft: false
@@ -10,14 +10,12 @@ kicker: Notes
 imageAlt: Flat lay of paper colour swatches, grid paper, ink bottle, pencil and steel ruler on oat paper.
 ---
 
-This site is the thing I can point at without asking anyone else for permission. The homepage you are on is generated from the Ember variant in `mockup/`, prerendered to static HTML, and copied to the repository root. Vercel serves that tree. There is no separate hidden source.
+This site is the thing I can point at without asking anyone else for permission. The homepage is a static page I publish at the root of this domain.
 
-The visual system is written down in `DESIGN.md`: cream paper, oat bands for proof, services, process, and contact, graphite type and hairlines, and a single amber accent on small labels. Corners stay square. Inter is the only typeface.
+The page is cream paper. Proof, services, process, and contact sit on a slightly deeper oat band. Type and rules are graphite. Amber is only a small label. Corners stay square. Inter is the typeface.
 
-The hero can show a Three.js field, `EmberField`. On a phone, on a device that reports 4 GB of memory or less, when data saver is on, or when reduced motion is requested, the page keeps the static packaging panel and the brand mark instead of downloading that scene up front. On a larger screen the scene waits until after first paint.
+On a phone, or when reduced motion is on, the hero stays a still image. On a larger screen a quiet field can load after the page has painted.
 
-The sections are the ones already on the page: hero, proof, about, services, work, process, quotes, and contact. The numbers in proof are the ones already stated there: 5+ years, a 24-hour reply on a new brief, and 2020 as the year TarsOnlineCafe was established. I am not adding a client count beside them.
+The sections are the ones on the page: hero, proof, about, services, work, process, quotes, and contact. The proof line is 5+ years, a 24 hour reply on a new brief, and 2020 as the year I established TarsOnlineCafe.
 
-The blog you are reading is Markdown in `blog/writing/`. A script turns those files into HTML with a canonical URL, Article structured data, a reading time, tags, and a share image. Older auto-generated news digests are still in `blog/auto/` so the URLs do not disappear, and they are marked noindex.
-
-If you want the longer note on how to add a post, it is in `blog/BLOG.md` in the repository.
+These notes are the ones I write myself. Older automated digests stay at their old addresses, and I ask search engines not to list them.

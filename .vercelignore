@@ -1,0 +1,18 @@
+# Dev and generator paths. The live site is the promoted root, blog HTML, and work pages.
+mockup
+redesign
+ember-qa
+docs
+.github
+.kiro
+.vscode
+test-*.html
+scripts/*.py
+scripts/og
+DESIGN.md
+MOTION.md
+blog/BLOG.md
+blog/posts.json
+blog/posts.manual.json
+blog/writing
+blog/automation

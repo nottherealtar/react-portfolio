@@ -286,8 +286,8 @@ def render_post(post: dict, posts: list[dict]) -> None:
     robots = "noindex, follow" if post["draft"] else "index, follow, max-image-preview:large"
     banner = ""
     if post["draft"]:
-        note = post["review"] or "Draft — not indexed until the facts are confirmed."
-        banner = f'<p class="draft">Draft · {html.escape(note)}</p>'
+        note = post["review"] or "Not indexed until the facts are confirmed."
+        banner = f'<p class="draft">{html.escape(note)}</p>'
     tags = "".join(f"<li>{html.escape(tag)}</li>" for tag in post["tags"])
     rel_items = []
     for item in related(post, posts):
@@ -326,7 +326,7 @@ def render_post(post: dict, posts: list[dict]) -> None:
 
 def render_index(posts: list[dict]) -> None:
     def card(post: dict) -> str:
-        flag = '<span class="flag">Draft</span>' if post["draft"] else ""
+        flag = ""
         return f"""
         <article class="card">
           {cover_picture(post)}
@@ -350,7 +350,7 @@ def render_index(posts: list[dict]) -> None:
           <p>An older note about an open-source job-search tool. Kept for the archive.</p>
         </article>
     """
-    description = "Notes from Joshua Coetzer on the TarsOnlineCafe portfolio, public client work, and tools he publishes."
+    description = "Notes I write about this portfolio, client work, and tools I publish."
     graph = {
         "@context": "https://schema.org",
         "@type": "Blog",
@@ -369,7 +369,7 @@ def render_index(posts: list[dict]) -> None:
   <main id="content" class="sheet">
     <p class="kicker">Blog</p>
     <h1>Notes from the cafe</h1>
-    <p class="dek">{html.escape(description)} Older automated news digests are not listed here.</p>
+    <p class="dek">{html.escape(description)}</p>
     <div class="list">
       {''.join(card(post) for post in published)}
       {''.join(card(post) for post in drafts)}

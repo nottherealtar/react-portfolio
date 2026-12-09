@@ -21,4 +21,4 @@ These are original public repositories on [github.com/nottherealtar](https://git
 
 A Minecraft server with Geyser or Bedrock crossplay is not described in this repository or in that public repository list, so it is not written up here.
 
-This page stays a draft, with `noindex`, until I have checked the list.
+I have not published this list yet. I will check each line before I ask search engines to index it.

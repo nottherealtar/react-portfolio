@@ -387,7 +387,7 @@ body.nav-open .nav-mobile-overlay {
 .page-bg {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
+  min-height: 100svh;
   padding-top: calc(var(--nav-h) + var(--safe-top) + 1.25rem) !important;
   padding-bottom: calc(3.5rem + var(--safe-bottom)) !important;
   padding-inline: max(var(--pad), var(--safe-left)) max(var(--pad), var(--safe-right)) !important;

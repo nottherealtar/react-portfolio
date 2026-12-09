@@ -19,7 +19,7 @@ export const hero = {
   headline: 'I automate what slows your business down.',
   body: 'Bespoke automation and integration solutions for businesses ready to stop doing things manually.',
   primaryCta: { label: 'See featured work', href: '#work' },
-  secondaryCta: { label: 'Start a Project', href: '#contact' },
+  secondaryCta: { label: 'Start a project', href: '#contact' },
 }
 
 export const nav = [
@@ -86,16 +86,23 @@ export const about = {
     'Location: Johannesburg, South Africa',
     'Experience: 5+ years',
     'Focus:',
-    '- Process & Workflow Automation',
+    '- Process and workflow automation',
     '- Azure Logic Apps',
-    '- Freshworks Integrations',
-    '- API Integration',
+    '- Freshworks integrations',
+    '- API integration',
     'Practice: TarsOnlineCafe. Client sites, automation, and tools I publish.',
+  ],
+  facts: [
+    { label: 'Name', value: 'Joshua Coetzer' },
+    { label: 'Location', value: 'Johannesburg, South Africa' },
+    { label: 'Experience', value: '5+ years' },
+    { label: 'Focus', value: 'Process and workflow automation, Azure Logic Apps, Freshworks integrations, API integration' },
+    { label: 'Practice', value: 'TarsOnlineCafe. Client sites, automation, and tools I publish.' },
   ],
   storyTitle: 'How I work with teams',
   story: [
     'I\'ve spent years building systems businesses didn\'t know they needed, and couldn\'t operate without once they had them. The through-line is the same on client sites and on the tools I publish: fewer manual handoffs, clearer data, and workflows a team can trust.',
-    'Away from the keyboard: time with my wife, the garden, and keeping up with where automation and AI are headed, so recommendations stay grounded in what\'s actually shippable.',
+    'Away from the keyboard: time with my fiancée, the garden, and keeping up with where automation and AI are headed, so recommendations stay grounded in what\'s actually shippable.',
   ],
   pills: ['Documented handovers', 'Measurable outcomes', 'Honest scoping'],
   stack: ['Next.js', 'Python', 'Azure', 'Google Cloud', 'API'],

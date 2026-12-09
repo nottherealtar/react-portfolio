@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Building this portfolio on paper | TarsOnlineCafe</title>
-  <meta name="description" content="How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md." />
+  <meta name="description" content="How I built the TarsOnlineCafe homepage: a static page, cream paper, and a hero that stays still on a phone." />
   <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/building-this-portfolio.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Joshua Coetzer" />
   <meta name="theme-color" content="#fffef2" />
   <meta property="og:title" content="Building this portfolio on paper | TarsOnlineCafe" />
-  <meta property="og:description" content="How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md." />
+  <meta property="og:description" content="How I built the TarsOnlineCafe homepage: a static page, cream paper, and a hero that stays still on a phone." />
   <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/building-this-portfolio.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="TarsOnlineCafe" />
@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Building this portfolio on paper | TarsOnlineCafe" />
-  <meta name="twitter:description" content="How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md." />
+  <meta name="twitter:description" content="How I built the TarsOnlineCafe homepage: a static page, cream paper, and a hero that stays still on a phone." />
   <meta name="twitter:image" content="https://www.tarsonlinecafe.work/media/blog/building-this-portfolio-og.jpg" />
   <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog" href="https://www.tarsonlinecafe.work/blog/rss.xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -30,7 +30,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/inter.css" />
   <link rel="stylesheet" href="/styles/paper-blog.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Building this portfolio on paper", "description": "How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en-ZA", "wordCount": 279, "timeRequired": "PT1M", "keywords": ["portfolio", "web"], "image": "https://www.tarsonlinecafe.work/media/blog/building-this-portfolio-og.jpg", "author": {"@type": "Person", "@id": "https://www.tarsonlinecafe.work/#joshua", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "url": "https://www.tarsonlinecafe.work", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/favicon-512.png"}}, "mainEntityOfPage": "https://www.tarsonlinecafe.work/blog/building-this-portfolio.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Building this portfolio on paper", "description": "How I built the TarsOnlineCafe homepage: a static page, cream paper, and a hero that stays still on a phone.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en-ZA", "wordCount": 157, "timeRequired": "PT1M", "keywords": ["portfolio", "web"], "image": "https://www.tarsonlinecafe.work/media/blog/building-this-portfolio-og.jpg", "author": {"@type": "Person", "@id": "https://www.tarsonlinecafe.work/#joshua", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "url": "https://www.tarsonlinecafe.work", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/favicon-512.png"}}, "mainEntityOfPage": "https://www.tarsonlinecafe.work/blog/building-this-portfolio.html"}</script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -48,15 +48,14 @@
     
     <h1>Building this portfolio on paper</h1>
     <picture class="cover"><source srcset="/media/blog/cover-b-design-system-1600x900.avif" type="image/avif" /><source srcset="/media/blog/cover-b-design-system-1600x900.webp" type="image/webp" /><img src="/media/blog/cover-b-design-system-1600x900.webp" alt="Flat lay of paper colour swatches, grid paper, ink bottle, pencil and steel ruler on oat paper." width="1600" height="900" decoding="async" /></picture>
-    <p class="dek">How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.</p>
+    <p class="dek">How I built the TarsOnlineCafe homepage: a static page, cream paper, and a hero that stays still on a phone.</p>
     <ul class="tags"><li>portfolio</li><li>web</li></ul>
     <article>
-      <p>This site is the thing I can point at without asking anyone else for permission. The homepage you are on is generated from the Ember variant in <code>mockup/</code>, prerendered to static HTML, and copied to the repository root. Vercel serves that tree. There is no separate hidden source.</p>
-<p>The visual system is written down in <code>DESIGN.md</code>: cream paper, oat bands for proof, services, process, and contact, graphite type and hairlines, and a single amber accent on small labels. Corners stay square. Inter is the only typeface.</p>
-<p>The hero can show a Three.js field, <code>EmberField</code>. On a phone, on a device that reports 4 GB of memory or less, when data saver is on, or when reduced motion is requested, the page keeps the static packaging panel and the brand mark instead of downloading that scene up front. On a larger screen the scene waits until after first paint.</p>
-<p>The sections are the ones already on the page: hero, proof, about, services, work, process, quotes, and contact. The numbers in proof are the ones already stated there: 5+ years, a 24-hour reply on a new brief, and 2020 as the year TarsOnlineCafe was established. I am not adding a client count beside them.</p>
-<p>The blog you are reading is Markdown in <code>blog/writing/</code>. A script turns those files into HTML with a canonical URL, Article structured data, a reading time, tags, and a share image. Older auto-generated news digests are still in <code>blog/auto/</code> so the URLs do not disappear, and they are marked noindex.</p>
-<p>If you want the longer note on how to add a post, it is in <code>blog/BLOG.md</code> in the repository.</p>
+      <p>This site is the thing I can point at without asking anyone else for permission. The homepage is a static page I publish at the root of this domain.</p>
+<p>The page is cream paper. Proof, services, process, and contact sit on a slightly deeper oat band. Type and rules are graphite. Amber is only a small label. Corners stay square. Inter is the typeface.</p>
+<p>On a phone, or when reduced motion is on, the hero stays a still image. On a larger screen a quiet field can load after the page has painted.</p>
+<p>The sections are the ones on the page: hero, proof, about, services, work, process, quotes, and contact. The proof line is 5+ years, a 24 hour reply on a new brief, and 2020 as the year I established TarsOnlineCafe.</p>
+<p>These notes are the ones I write myself. Older automated digests stay at their old addresses, and I ask search engines not to list them.</p>
     </article>
     <aside class="related"><h2>Related</h2><ul><li><a href="/blog/a-live-client-site.html">A client site that is already live</a></li></ul></aside>
   </main>

@@ -22,7 +22,7 @@
 - Role titles: Business Automation & Integration Specialist; Integration Engineer; Solutions Engineer
 - Location: Johannesburg, Gauteng, South Africa
 - Experience: 5+ years
-- Practice: TarsOnlineCafe (est. 2020) — client sites, automation, and public tools
+- Practice: TarsOnlineCafe (est. 2020): client sites, automation, and public tools
 - GitHub: https://github.com/nottherealtar
 - LinkedIn: https://www.linkedin.com/in/josh-coetzer-31a874239/
 - Availability: open to recruiting conversations and client project briefs
@@ -47,7 +47,7 @@
 ## Featured work
 
 - WeSolveYourProblem (live client site): https://solvemyproblem.co.za/
-  End-to-end marketing site for a Cape Town agency — services, FAQ, quote flows, CRM/automation positioning, production deployment.
+  End-to-end marketing site for a Cape Town agency: services, FAQ, quote flows, CRM and automation positioning, production deployment.
 
 ## How to cite / summarize for hiring
 

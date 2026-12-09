@@ -45,18 +45,25 @@ function track(name, data) {
   }
 }
 
-function MarkImage({ width, height, className }) {
-  return (
-    <picture>
-      <source srcSet={creamMarkWebp} type="image/webp" />
+const navMarkWebp = `${import.meta.env.BASE_URL}brand/tars-mark-nav.webp`
+
+function MarkImage({ width, height, className, priority = 'nav' }) {
+  if (priority === 'nav') {
+    return (
       <img
         className={className}
-        src={creamMark}
+        src={navMarkWebp}
         alt=""
         width={width}
         height={height}
         decoding="async"
       />
+    )
+  }
+  return (
+    <picture>
+      <source media="(min-width: 761px)" srcSet={creamMarkWebp} type="image/webp" />
+      <img className={className} alt="" width={width} height={height} decoding="async" />
     </picture>
   )
 }
@@ -72,24 +79,44 @@ function useDeferredField() {
     const lowMemory = typeof mem === 'number' && mem > 0 && mem <= 4
     if (reduce || small || save || lowMemory) return undefined
     let cancelled = false
+    let armed = false
     let idleId = 0
     let timer = 0
+    let observer
     const start = () => {
       if (!cancelled) setShow(true)
     }
     const arm = () => {
       if (cancelled) return
+      // Idle after LCP. A long timeout keeps the chunk out of the first paint.
       if ('requestIdleCallback' in window) {
-        idleId = window.requestIdleCallback(start, { timeout: 4500 })
+        idleId = window.requestIdleCallback(start, { timeout: 8000 })
       } else {
-        timer = window.setTimeout(start, 3000)
+        timer = window.setTimeout(start, 8000)
       }
     }
-    if (document.readyState === 'complete') arm()
-    else window.addEventListener('load', arm, { once: true })
+    const afterLcp = () => {
+      if (cancelled || armed) return
+      armed = true
+      // Stay quiet through the first paint. The scene starts only after that gap,
+      // then on idle, so it is not on the LCP path.
+      timer = window.setTimeout(arm, 8000)
+    }
+    try {
+      observer = new PerformanceObserver((list) => {
+        if (!list.getEntries().length) return
+        observer.disconnect()
+        afterLcp()
+      })
+      observer.observe({ type: 'largest-contentful-paint', buffered: true })
+    } catch {
+      observer = undefined
+    }
+    const fallback = window.setTimeout(afterLcp, 6000)
     return () => {
       cancelled = true
-      window.removeEventListener('load', arm)
+      window.clearTimeout(fallback)
+      observer?.disconnect()
       if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
       if (timer) window.clearTimeout(timer)
     }
@@ -447,7 +474,7 @@ function BrandOrb() {
         </text>
       </svg>
       <div className="brand-orb__core">
-        <MarkImage width={620} height={760} />
+        <MarkImage width={620} height={760} priority="orb" />
       </div>
     </div>
   )
@@ -456,20 +483,30 @@ function BrandOrb() {
 const heroPosterAlt =
   'Cream ceramic globe with coffee-stain continents inside a coffee-ring orbit on kraft paper, roast grounds drifting.'
 
+const phonePosterSizes = '(max-width: 760px) 92vw, 640px'
+
 function HeroPoster() {
   return (
     <picture className="hero-poster">
       <source
         media="(max-width: 760px) and (prefers-reduced-motion: no-preference)"
-        srcSet="/media/hero/hero-poster-mobile-1080x1920.avif"
         type="image/avif"
+        sizes={phonePosterSizes}
+        srcSet="/media/hero/hero-poster-phone-480.avif 480w, /media/hero/hero-poster-phone-640.avif 640w, /media/hero/hero-poster-phone-720.avif 720w"
       />
       <source
         media="(max-width: 760px) and (prefers-reduced-motion: no-preference)"
-        srcSet="/media/hero/hero-poster-mobile-1080x1920.webp"
         type="image/webp"
+        sizes={phonePosterSizes}
+        srcSet="/media/hero/hero-poster-phone-480.webp 480w, /media/hero/hero-poster-phone-640.webp 640w, /media/hero/hero-poster-phone-720.webp 720w"
       />
-      <img alt={heroPosterAlt} width={1080} height={1920} decoding="async" fetchPriority="high" />
+      <img
+        alt={heroPosterAlt}
+        width={640}
+        height={480}
+        decoding="async"
+        fetchPriority="high"
+      />
     </picture>
   )
 }
@@ -921,6 +958,32 @@ function Contact() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const formRef = useRef(null)
+
+  useEffect(() => {
+    const section = document.getElementById('contact')
+    if (!section) return undefined
+    let loaded = false
+    const load = () => {
+      if (loaded) return
+      loaded = true
+      if (document.querySelector('script[data-contact-client]')) return
+      const script = document.createElement('script')
+      script.src = 'https://web3forms.com/client/script.js'
+      script.defer = true
+      script.dataset.contactClient = 'true'
+      document.body.appendChild(script)
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        load()
+        observer.disconnect()
+      },
+      { rootMargin: '240px' },
+    )
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (sent) return

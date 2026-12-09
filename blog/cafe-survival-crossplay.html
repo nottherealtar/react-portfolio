@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>What I learned running cafe survival for Java and Bedrock | TarsOnlineCafe</title>
+  <meta name="description" content="Lessons from the TarsOnlineCafe survival server: Paper, a custom items plugin, Geyser and Floodgate crossplay, and the Bedrock 26.60 join break in December 2026." />
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/cafe-survival-crossplay.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Joshua Coetzer" />
+  <meta name="theme-color" content="#fffef2" />
+  <meta property="og:title" content="What I learned running cafe survival for Java and Bedrock | TarsOnlineCafe" />
+  <meta property="og:description" content="Lessons from the TarsOnlineCafe survival server: Paper, a custom items plugin, Geyser and Floodgate crossplay, and the Bedrock 26.60 join break in December 2026." />
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/cafe-survival-crossplay.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TarsOnlineCafe" />
+  <meta property="og:locale" content="en_ZA" />
+  <meta property="og:image" content="https://www.tarsonlinecafe.work/media/blog/cafe-survival-crossplay-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What I learned running cafe survival for Java and Bedrock | TarsOnlineCafe" />
+  <meta name="twitter:description" content="Lessons from the TarsOnlineCafe survival server: Paper, a custom items plugin, Geyser and Floodgate crossplay, and the Bedrock 26.60 join break in December 2026." />
+  <meta name="twitter:image" content="https://www.tarsonlinecafe.work/media/blog/cafe-survival-crossplay-og.jpg" />
+  <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog" href="https://www.tarsonlinecafe.work/blog/rss.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/inter.css" />
+  <link rel="stylesheet" href="/styles/paper-blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What I learned running cafe survival for Java and Bedrock", "description": "Lessons from the TarsOnlineCafe survival server: Paper, a custom items plugin, Geyser and Floodgate crossplay, and the Bedrock 26.60 join break in December 2026.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "en-ZA", "wordCount": 348, "timeRequired": "PT2M", "keywords": ["minecraft", "servers"], "image": "https://www.tarsonlinecafe.work/media/blog/cafe-survival-crossplay-og.jpg", "author": {"@type": "Person", "@id": "https://www.tarsonlinecafe.work/#joshua", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "url": "https://www.tarsonlinecafe.work", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/favicon-512.png"}}, "mainEntityOfPage": "https://www.tarsonlinecafe.work/blog/cafe-survival-crossplay.html"}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
+    <nav aria-label="Blog">
+      <a href="/">Portfolio</a>
+      <a href="/blog/blog.html" aria-current="page">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="menu" href="/blog/blog.html">Index</a>
+  </header>
+  
+  <main id="content" class="sheet">
+    <p class="kicker"><a href="/blog/blog.html">Blog</a> · 2026-12-03 · 2 min read</p>
+    
+    <h1>What I learned running cafe survival for Java and Bedrock</h1>
+    <picture class="cover"><source srcset="/media/blog/cover-a-server-1600x900.avif" type="image/avif" /><source srcset="/media/blog/cover-a-server-1600x900.webp" type="image/webp" /><img src="/media/blog/cover-a-server-1600x900.webp" alt="Cafe-table diorama of cream, kraft, charcoal and caramel blocks with a game controller and keypad." width="1600" height="900" decoding="async" /></picture>
+    <p class="dek">Lessons from the TarsOnlineCafe survival server: Paper, a custom items plugin, Geyser and Floodgate crossplay, and the Bedrock 26.60 join break in December 2026.</p>
+    <ul class="tags"><li>minecraft</li><li>servers</li></ul>
+    <article>
+      <p>TarsOnlineCafe is my own survival server. The theme is a small cafe, not a public network. It runs Paper on a managed Pterodactyl host. I wrote a Paper plugin for it, LatteAdventureItems, so the custom items live in one place instead of being scattered through datapacks I would forget to update.</p>
+<p>Java and Bedrock share the world through GeyserMC and Floodgate. Floodgate gives each Bedrock player a name that starts with a dot. I left <code>enforce-secure-profile</code> on. That means Bedrock chat does not come through. I kept it that way on purpose. Chat from Bedrock was not worth turning the secure profile check off.</p>
+<p>In December 2026, Bedrock 26.60 and newer dropped RakNet, and Bedrock joins stopped working. The fix was a Geyser build that speaks the NetherNet transport, plus ViaVersion so older clients still had a path in. iOS still failed when the signaling was plain HTTP. Moving that signaling to HTTPS is what let those joins succeed.</p>
+<p>Whitelisting a Bedrock player can fail before Geyser has ever seen that account. The XUID cache is empty, so the whitelist does not know who to match. My workaround is short: turn the whitelist off, let that player join once, add the dotted name, and turn the whitelist straight back on. I do not leave it off.</p>
+<p>The day to day checks are dull, which is the point. Health checks run on their own. I get an alert when someone who is not whitelisted tries to join. Backups rotate on their own so I am not keeping one copy forever.</p>
+<p>The build rules are there so the server stays light. No mob farms, and no redstone that sits there ticking. Kits stop at iron. Custom tools from LatteAdventureItems do not add an ore of their own. If a tool needs a material, it uses one the game already has.</p>
+<p>None of this needs a public address. The useful part is the tradeoff: crossplay is real, Bedrock chat is not, and a protocol change in the Bedrock client can take the door off until Geyser catches up.</p>
+    </article>
+    <aside class="related"><h2>Related</h2><ul><li><a href="/blog/building-this-portfolio.html">Building this portfolio on paper</a></li><li><a href="/blog/a-live-client-site.html">A client site that is already live</a></li></ul></aside>
+  </main>
+
+  <footer class="foot">
+    <p>TarsOnlineCafe · Joshua Coetzer · Johannesburg</p>
+    <p><a href="/">Portfolio</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://github.com/nottherealtar">GitHub</a></p>
+  </footer>
+</body>
+</html>

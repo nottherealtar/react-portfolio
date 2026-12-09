@@ -25,5 +25,41 @@
     "link": "public-tools.html",
     "draft": true,
     "automated": false
+  },
+  {
+    "title": "Tars Mega Tool, a Python console utility",
+    "date": "2026-12-06",
+    "category": "tools, python",
+    "summary": "What the public Tars-Mega-Tool repository actually says it is. A Python console utility, with the feature list taken from that README.",
+    "link": "tars-mega-tool.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "A small Discord rich presence window",
+    "date": "2026-12-05",
+    "category": "tools, discord",
+    "summary": "TarsActivity is a public Python window for setting a custom Discord rich presence, using pypresence and tkinter. The features below are the ones named in its README.",
+    "link": "discord-rich-presence.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "Cogs for a Red Discord bot",
+    "date": "2026-12-04",
+    "category": "discord, tools",
+    "summary": "TarsOnlineCogs is a public set of Red DiscordBot cogs. This note only repeats the install lines and cog names published in that repository.",
+    "link": "tarsonline-cogs.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "What I learned running cafe survival for Java and Bedrock",
+    "date": "2026-12-03",
+    "category": "minecraft, servers",
+    "summary": "Lessons from the TarsOnlineCafe survival server: Paper, a custom items plugin, Geyser and Floodgate crossplay, and the Bedrock 26.60 join break in December 2026.",
+    "link": "cafe-survival-crossplay.html",
+    "draft": false,
+    "automated": false
   }
 ]

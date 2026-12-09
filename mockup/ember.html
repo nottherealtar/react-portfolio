@@ -313,29 +313,26 @@
     <link rel="dns-prefetch" href="https://web3forms.com" />
     <link rel="dns-prefetch" href="https://hcaptcha.com" />
     <link rel="dns-prefetch" href="https://newassets.hcaptcha.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      as="font"
+      type="font/woff2"
+      href="/fonts/inter-latin-500.woff2"
+      crossorigin
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="/media/hero/hero-poster-phone-640.avif"
+      imagesrcset="/media/hero/hero-poster-phone-480.avif 480w, /media/hero/hero-poster-phone-640.avif 640w, /media/hero/hero-poster-phone-720.avif 720w"
+      imagesizes="(max-width: 760px) 92vw, 640px"
+      media="(max-width: 760px) and (prefers-reduced-motion: no-preference)"
+      fetchpriority="high"
     />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="https://web3forms.com/client/script.js"></script>
     <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>

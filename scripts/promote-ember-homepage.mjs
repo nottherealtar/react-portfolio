@@ -34,6 +34,10 @@ if (/name=["']robots["']/i.test(html)) {
   html = html.replace(/<\/title>/i, `</title>\n    ${productionRobots}`)
 }
 html = html.replace(/\s*<!--\s*QA \/ preview only[\s\S]*?-->/i, '')
+html = html.replace(
+  /<script type="module"/g,
+  '<script type="module" fetchpriority="low"',
+)
 
 if (!html.includes('data-prerendered="true"')) {
   console.error('Refuse to promote: HTML is not prerendered. Check prerender plugin.')

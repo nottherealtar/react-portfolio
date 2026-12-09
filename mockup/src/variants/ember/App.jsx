@@ -25,6 +25,109 @@ const EmberField = lazy(() => import('./EmberField'))
 
 const easeOut = [0.22, 1, 0.36, 1]
 const creamMark = `${import.meta.env.BASE_URL}brand/tars-mark-cream.png`
+const creamMarkWebp = `${import.meta.env.BASE_URL}brand/tars-mark-cream.webp`
+
+const sections = [
+  { id: 'hero', label: 'Top' },
+  { id: 'proof', label: 'Proof' },
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'work', label: 'Work' },
+  { id: 'process', label: 'Process' },
+  { id: 'testimonials', label: 'Quotes' },
+  { id: 'contact', label: 'Contact' },
+]
+
+function track(name, data) {
+  const payload = data ? { name, data } : { name }
+  if (typeof window.va === 'function') {
+    window.va('event', payload)
+  }
+}
+
+const navMarkWebp = `${import.meta.env.BASE_URL}brand/tars-mark-nav.webp`
+
+function MarkImage({ width, height, className, priority = 'nav' }) {
+  if (priority === 'nav') {
+    const h = height
+    const w = Math.round(h * (620 / 760))
+    return (
+      <svg
+        className="toc-mark toc-mark--reveal"
+        width={w}
+        height={h}
+        viewBox="0 0 620 760"
+        aria-hidden="true"
+      >
+        <g className="toc-mark__art">
+          <image href={navMarkWebp} x="0" y="0" width="620" height="760" preserveAspectRatio="xMidYMid meet" />
+        </g>
+      </svg>
+    )
+  }
+  return (
+    <picture>
+      <source media="(min-width: 761px)" srcSet={creamMarkWebp} type="image/webp" />
+      <img className={className} src={navMarkWebp} alt="" width={width} height={height} decoding="async" />
+    </picture>
+  )
+}
+
+function useDeferredField() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const small = window.matchMedia('(max-width: 760px)').matches
+    const conn = navigator.connection
+    const save = Boolean(conn && conn.saveData)
+    const mem = navigator.deviceMemory
+    const lowMemory = typeof mem === 'number' && mem > 0 && mem <= 4
+    if (reduce || small || save || lowMemory) return undefined
+    let cancelled = false
+    let armed = false
+    let idleId = 0
+    let timer = 0
+    let observer
+    const start = () => {
+      if (!cancelled) setShow(true)
+    }
+    const arm = () => {
+      if (cancelled) return
+      // Idle after LCP. A long timeout keeps the chunk out of the first paint.
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(start, { timeout: 8000 })
+      } else {
+        timer = window.setTimeout(start, 8000)
+      }
+    }
+    const afterLcp = () => {
+      if (cancelled || armed) return
+      armed = true
+      // Stay quiet through the first paint. The scene starts only after that gap,
+      // then on idle, so it is not on the LCP path.
+      timer = window.setTimeout(arm, 8000)
+    }
+    try {
+      observer = new PerformanceObserver((list) => {
+        if (!list.getEntries().length) return
+        observer.disconnect()
+        afterLcp()
+      })
+      observer.observe({ type: 'largest-contentful-paint', buffered: true })
+    } catch {
+      observer = undefined
+    }
+    const fallback = window.setTimeout(afterLcp, 6000)
+    return () => {
+      cancelled = true
+      window.clearTimeout(fallback)
+      observer?.disconnect()
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
+      if (timer) window.clearTimeout(timer)
+    }
+  }, [])
+  return show
+}
 
 function BrandWord({ className = 'brand-word' }) {
   return (
@@ -81,19 +184,52 @@ function Icon({ name }) {
   )
 }
 
-function Reveal({ children, delay = 0, className, role, shift = true }) {
-  // Keep identical markup for SSR + reduced-motion clients (MotionConfig handles reduce).
+function Reveal({ children, className, role }) {
   return (
-    <motion.div
-      className={className}
-      role={role}
-      initial={shift ? { opacity: 0, y: 28, filter: 'blur(6px)' } : { opacity: 0 }}
-      whileInView={shift ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.75, ease: easeOut, delay }}
-    >
+    <div className={['ledger-reveal', className].filter(Boolean).join(' ')} role={role}>
       {children}
-    </motion.div>
+    </div>
+  )
+}
+
+function CountUp({ to, suffix = '' }) {
+  const ref = useRef(null)
+  const [value, setValue] = useState(to)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    let frame = 0
+    let started = false
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || started) return
+        started = true
+        const begin = performance.now()
+        const duration = 900
+        const tick = (now) => {
+          const progress = Math.min(1, (now - begin) / duration)
+          const eased = 1 - (1 - progress) ** 3
+          setValue(Math.round(to * eased))
+          if (progress < 1) frame = requestAnimationFrame(tick)
+        }
+        setValue(0)
+        frame = requestAnimationFrame(tick)
+        io.disconnect()
+      },
+      { threshold: 0.6 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [to])
+  return (
+    <span ref={ref}>
+      {value}
+      {suffix}
+    </span>
   )
 }
 
@@ -111,7 +247,7 @@ function KineticText({ text, className, as: Tag = 'p', delay = 0 }) {
   const words = text.split(/(\s+|(?<=[a-z])(?=[A-Z]))/).filter((w) => w !== '')
   let charIndex = 0
   return (
-    <Tag className={`${className} kinetic`} aria-label={text}>
+    <Tag className={`${className} kinetic`}>
       {words.map((word, wi) => {
         if (/^\s+$/.test(word)) {
           charIndex += word.length
@@ -192,11 +328,13 @@ function Nav() {
   const [hidden, setHidden] = useState(false)
   const lastY = useRef(0)
   const toggleRef = useRef(null)
+  const panelRef = useRef(null)
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY
       setScrolled(y > 18)
-      setHidden(y > 140 && y > lastY.current)
+      const coarse = window.matchMedia('(pointer: coarse)').matches
+      setHidden(!coarse && y > 140 && y > lastY.current)
       lastY.current = y
     }
     onScroll()
@@ -205,15 +343,31 @@ function Nav() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return undefined
+    const y = window.scrollY
+    const html = document.documentElement
+    html.style.overflow = 'hidden'
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${y}px`
+    document.body.style.left = '0'
+    document.body.style.right = '0'
+    document.body.style.width = '100%'
     return () => {
-      document.body.style.overflow = ''
+      html.style.overflow = ''
+      document.body.style.position = ''
+      document.body.style.top = ''
+      document.body.style.left = ''
+      document.body.style.right = ''
+      document.body.style.width = ''
+      window.scrollTo(0, y)
     }
   }, [open])
 
   const close = () => {
     setOpen(false)
-    toggleRef.current?.focus()
+    requestAnimationFrame(() => {
+      toggleRef.current?.focus()
+    })
   }
 
   useEffect(() => {
@@ -223,6 +377,39 @@ function Nav() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return undefined
+    const shell = document.querySelector('.app-shell')
+    shell?.setAttribute('inert', '')
+    const panel = panelRef.current
+    if (!panel) {
+      return () => {
+        shell?.removeAttribute('inert')
+      }
+    }
+    const focusable = panel.querySelectorAll('a[href], button:not([disabled])')
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    first?.focus()
+    const onTab = (event) => {
+      if (event.key !== 'Tab' || focusable.length === 0) return
+      if (event.shiftKey) {
+        if (document.activeElement === first) {
+          event.preventDefault()
+          last?.focus()
+        }
+      } else if (document.activeElement === last) {
+        event.preventDefault()
+        first?.focus()
+      }
+    }
+    panel.addEventListener('keydown', onTab)
+    return () => {
+      panel.removeEventListener('keydown', onTab)
+      shell?.removeAttribute('inert')
+    }
   }, [open])
 
   const onSheetDragEnd = (_event, info) => {
@@ -252,6 +439,7 @@ function Nav() {
             transition={{ duration: 0.2 }}
           />
           <motion.div
+            ref={panelRef}
             id="ember-mobile-nav"
             className="nav-sheet__panel"
             initial={{ y: '100%' }}
@@ -281,8 +469,8 @@ function Nav() {
                 {item.label}
               </motion.a>
             ))}
-            <a className="btn btn-primary nav-sheet__cta" href="#contact" onClick={close}>
-              Start a Project
+            <a className="btn btn-primary nav-sheet__cta" href="#contact" data-track="cta_menu" onClick={close}>
+              Start a project
             </a>
           </motion.div>
         </motion.div>
@@ -297,7 +485,7 @@ function Nav() {
         aria-label="Main navigation"
       >
         <a className="nav-brand" href="#hero" onClick={close}>
-          <img src={creamMark} alt="" width={31} height={38} />
+          <MarkImage width={31} height={38} />
           <BrandWord />
         </a>
         <ul className="nav-links">
@@ -307,8 +495,8 @@ function Nav() {
             </li>
           ))}
         </ul>
-        <Magnetic className="btn btn-primary nav-cta" href="#contact">
-          Let&apos;s Talk
+        <Magnetic className="btn btn-primary nav-cta" href="#contact" data-track="cta_nav">
+          Let&apos;s talk
         </Magnetic>
         <button
           ref={toggleRef}
@@ -342,28 +530,24 @@ function BrandOrb() {
         </text>
       </svg>
       <div className="brand-orb__core">
-        <img src={creamMark} alt="" width={620} height={760} />
+        <MarkImage width={620} height={760} priority="orb" />
       </div>
     </div>
   )
 }
 
 function Hero({ scrollProgress }) {
-  const [fieldReady, setFieldReady] = useState(false)
-  useEffect(() => {
-    setFieldReady(true)
-  }, [])
+  const fieldReady = useDeferredField()
 
   return (
     <section id="hero" className="hero">
       <div className="hero__stage">
+        <div className="ember-field ember-field--static" aria-hidden="true" />
         {fieldReady ? (
-          <Suspense fallback={<div className="ember-field ember-field--static" aria-hidden="true" />}>
+          <Suspense fallback={null}>
             <EmberField scrollProgress={scrollProgress} />
           </Suspense>
-        ) : (
-          <div className="ember-field ember-field--static" aria-hidden="true" />
-        )}
+        ) : null}
         <div className="hero__aurora" aria-hidden="true" />
         <div className="hero__veil" />
         <BrandOrb />
@@ -379,10 +563,10 @@ function Hero({ scrollProgress }) {
         <h1 className="hero__headline hero-rise hero-rise--d2">{hero.headline}</h1>
         <p className="hero__body hero-rise hero-rise--d3">{hero.body}</p>
         <div className="hero__ctas hero-rise hero-rise--d4">
-          <Magnetic className="btn btn-primary" href={hero.primaryCta.href}>
+          <Magnetic className="btn btn-primary" href={hero.primaryCta.href} data-track="cta_work">
             {hero.primaryCta.label}
           </Magnetic>
-          <Magnetic className="btn btn-ghost" href={hero.secondaryCta.href}>
+          <Magnetic className="btn btn-ghost" href={hero.secondaryCta.href} data-track="cta_contact">
             {hero.secondaryCta.label}
           </Magnetic>
         </div>
@@ -399,10 +583,19 @@ function Hero({ scrollProgress }) {
 }
 
 function Marquee() {
+  const [paused, setPaused] = useState(false)
   const items = [...marquee, ...marquee]
   return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee__track">
+    <div className={`marquee ${paused ? 'is-paused' : ''}`}>
+      <button
+        type="button"
+        className="marquee__pause"
+        aria-pressed={paused}
+        onClick={() => setPaused((value) => !value)}
+      >
+        {paused ? 'Play motion' : 'Pause motion'}
+      </button>
+      <div className="marquee__track" aria-hidden="true">
         {items.map((item, i) => (
           <span key={`${item}-${i}`}>{item}</span>
         ))}
@@ -420,6 +613,17 @@ function Proof() {
           <h2 className="section-title">{proof.title}</h2>
           <p className="section-lead">{proof.lead}</p>
         </Reveal>
+        <div className="proof-stats">
+          {proof.stats.map((stat) => (
+            <div key={stat.label} className="proof-stat ledger-reveal">
+              <strong>
+                {typeof stat.to === 'number' ? <CountUp to={stat.to} suffix={stat.suffix} /> : stat.text}
+              </strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+        <div className="rule-draw" aria-hidden="true" />
         <div className="proof-grid">
           {proof.items.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.06} className="proof-card">
@@ -446,14 +650,15 @@ function About() {
           <p className="section-lead">{about.lead}</p>
         </Reveal>
         <div className="about-grid">
-          <Reveal className="terminal">
-            <div className="terminal__dots" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-            <pre className="terminal__cmd">$ cat about_josh.txt</pre>
-            <pre>{about.terminal.join('\n')}</pre>
+          <Reveal className="about-facts">
+            <dl>
+              {about.facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
           <Reveal delay={0.08} className="about-story">
             <h3>{about.storyTitle}</h3>
@@ -473,6 +678,12 @@ function About() {
             <div className="about-social">
               <a href={site.social.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 GitHub
+              </a>
+              <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                YouTube
+              </a>
+              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                Instagram
               </a>
               <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 LinkedIn
@@ -496,12 +707,6 @@ function About() {
               <ul className="recruiter-titles">
                 {about.recruiter.searchTitles.map((title) => (
                   <li key={title}>{title}</li>
-                ))}
-              </ul>
-              <p className="recruiter-card__label">Core stack</p>
-              <ul className="recruiter-skills">
-                {about.recruiter.skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
                 ))}
               </ul>
               <p className="recruiter-card__cta">{about.recruiter.cta}</p>
@@ -535,7 +740,9 @@ function Services() {
         <div className="services-layout">
           <Reveal className="services-intro">
             <p>{services.intro}</p>
-            <a href="#contact">Discuss your project →</a>
+            <a href="#contact" data-track="cta_services">
+              Discuss your project →
+            </a>
           </Reveal>
           <div className="service-list" role="list">
             {services.items.map((item, i) => (
@@ -599,10 +806,19 @@ function Work() {
               ))}
             </div>
             <div className="work-actions">
-              <Magnetic className="btn btn-primary" href={project.url} target="_blank" rel="noopener noreferrer">
+              <Magnetic
+                className="btn btn-primary"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="cta_live_site"
+              >
                 Visit live site
               </Magnetic>
-              <Magnetic className="btn btn-ghost" href="#contact">
+              <Magnetic className="btn btn-ghost" href={project.casePath} data-track="cta_case_study">
+                Read the case study
+              </Magnetic>
+              <Magnetic className="btn btn-ghost" href="#contact" data-track="cta_similar">
                 Build something similar
               </Magnetic>
             </div>
@@ -653,7 +869,54 @@ function Work() {
   )
 }
 
+function useSnapIndex(ref) {
+  const [index, setIndex] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    const onScroll = () => {
+      const cards = [...el.children]
+      if (!cards.length) return
+      const edge = el.getBoundingClientRect().left
+      let best = 0
+      let bestDist = Infinity
+      cards.forEach((card, i) => {
+        const dist = Math.abs(card.getBoundingClientRect().left - edge)
+        if (dist < bestDist) {
+          bestDist = dist
+          best = i
+        }
+      })
+      setIndex(best)
+    }
+    onScroll()
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => el.removeEventListener('scroll', onScroll)
+  }, [ref])
+  return index
+}
+
+function RailStatus({ index, count, label }) {
+  return (
+    <p className="rail-status">
+      <span>
+        {index + 1} / {count}
+      </span>
+      <span className="rail-dots" aria-hidden="true">
+        {Array.from({ length: count }, (_, i) => (
+          <i key={label + i} className={i === index ? 'is-on' : ''} />
+        ))}
+      </span>
+      <span className="sr-only">
+        {label}, card {index + 1} of {count}
+      </span>
+    </p>
+  )
+}
+
 function Process() {
+  const railRef = useRef(null)
+  const index = useSnapIndex(railRef)
   return (
     <section id="process" className="process">
       <div className="section-shell">
@@ -661,7 +924,8 @@ function Process() {
           <h2 className="section-title">{process.title}</h2>
           <p className="section-lead">{process.subtitle}</p>
         </Reveal>
-        <div className="process-rail">
+        <RailStatus index={index} count={process.steps.length} label="How it works" />
+        <div className="process-rail" ref={railRef} tabIndex={0} role="region" aria-label="How it works">
           {process.steps.map((step, i) => (
             <Reveal key={step.title} delay={i * 0.08} className="process-card" shift={false}>
               <div className="process-card__num">{String(i + 1).padStart(2, '0')}</div>
@@ -676,13 +940,16 @@ function Process() {
 }
 
 function Testimonials() {
+  const railRef = useRef(null)
+  const index = useSnapIndex(railRef)
   return (
     <section id="testimonials" className="testimonials">
       <div className="section-shell">
         <Reveal>
           <h2 className="section-title">{testimonials.title}</h2>
         </Reveal>
-        <div className="testimonial-rail">
+        <RailStatus index={index} count={testimonials.items.length} label="Recommendations" />
+        <div className="testimonial-rail" ref={railRef} tabIndex={0} role="region" aria-label="Recommendations">
           {testimonials.items.map((item, i) => (
             <Reveal key={item.name} delay={i * 0.07} className="testimonial-card" shift={false}>
               <p>“{item.quote}”</p>
@@ -694,7 +961,7 @@ function Testimonials() {
                   <cite>{item.name}</cite>
                   <span>{item.role}</span>
                 </div>
-                <a href={item.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${item.name} on LinkedIn`}>
+                <a href={item.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`in: ${item.name} on LinkedIn`}>
                   in
                 </a>
               </footer>
@@ -714,12 +981,44 @@ function Contact() {
   const formRef = useRef(null)
 
   useEffect(() => {
+    const node = formRef.current?.querySelector('.h-captcha')
+    if (node && window.matchMedia('(max-width: 380px)').matches) node.dataset.size = 'compact'
+  }, [])
+
+  useEffect(() => {
+    const section = document.getElementById('contact')
+    if (!section) return undefined
+    let loaded = false
+    const load = () => {
+      if (loaded) return
+      loaded = true
+      if (document.querySelector('script[data-contact-client]')) return
+      const script = document.createElement('script')
+      script.src = 'https://web3forms.com/client/script.js'
+      script.defer = true
+      script.dataset.contactClient = 'true'
+      document.body.appendChild(script)
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        load()
+        observer.disconnect()
+      },
+      { rootMargin: '240px' },
+    )
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     if (sent) return
     const render = window.hcaptcha?.render
     const nodes = formRef.current?.querySelectorAll('.h-captcha')
     if (!render || !nodes?.length) return
     nodes.forEach((node) => {
       if (node.dataset.hcaptchaWidgetId) return
+      if (window.matchMedia('(max-width: 380px)').matches) node.dataset.size = 'compact'
       try {
         const id = render(node)
         if (id != null) node.dataset.hcaptchaWidgetId = String(id)
@@ -776,6 +1075,7 @@ function Contact() {
       const json = await res.json().catch(() => ({}))
       if (res.ok && json.success) {
         setSent(true)
+        track('contact_submit', { result: 'ok' })
         form.reset()
         try {
           window.hcaptcha?.reset?.()
@@ -902,7 +1202,7 @@ function Contact() {
                   {error}
                 </p>
               ) : null}
-              <button className="btn btn-primary" type="submit" disabled={submitting}>
+              <button className="btn btn-primary" type="submit" disabled={submitting} data-track="contact_attempt">
                 {submitting ? 'Sending…' : 'Send message'}
               </button>
             </form>
@@ -910,7 +1210,13 @@ function Contact() {
         </Reveal>
         <div className="coffee-support">
           <p>{contact.coffeeText}</p>
-          <a className="btn btn-ghost" href={site.social.coffee} target="_blank" rel="noopener noreferrer">
+          <a
+            className="btn btn-ghost"
+            href={site.social.coffee}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="cta_coffee"
+          >
             Buy me a coffee
           </a>
         </div>
@@ -930,20 +1236,101 @@ function Footer() {
           <a href={site.social.github} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
+          <a href={site.social.youtube} target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
           <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
           <a href={site.social.blog}>Blog</a>
         </div>
-        <p className="footer-copy">© 2020–2026 {site.brand}. All rights reserved.</p>
+        <p className="footer-copy">© 2020 to 2026 {site.brand}. All rights reserved.</p>
       </div>
     </footer>
   )
 }
 
 
+function SectionIndex() {
+  const [active, setActive] = useState(sections[0].id)
+  useEffect(() => {
+    const nodes = sections
+      .map((section) => document.getElementById(section.id))
+      .filter(Boolean)
+    if (!nodes.length) return undefined
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible?.target?.id) setActive(visible.target.id)
+      },
+      { rootMargin: '-40% 0px -45% 0px', threshold: [0.1, 0.25, 0.5] },
+    )
+    nodes.forEach((node) => io.observe(node))
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <nav className="section-index" aria-label="Section index">
+      <ol>
+        {sections.map((section) => (
+          <li key={section.id}>
+            <a href={`#${section.id}`} aria-current={active === section.id ? 'true' : undefined}>
+              <span className="section-index__dot" aria-hidden="true" />
+              <span className="section-index__label">{section.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
 export default function App() {
   const { scrollYProgress } = useScroll()
+
+  useEffect(() => {
+    const onClick = (event) => {
+      const el = event.target.closest('[data-track]')
+      if (!el) return
+      track(el.dataset.track, { href: el.getAttribute('href') || el.tagName.toLowerCase() })
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+
+  useEffect(() => {
+    if (!document.documentElement.classList.contains('ledger-io')) return undefined
+    const scrubRules = document.documentElement.classList.contains('ledger-view')
+    const nodes = [...document.querySelectorAll(scrubRules ? '.ledger-reveal' : '.ledger-reveal, .rule-draw')]
+    nodes.forEach((node) => {
+      if (node.getBoundingClientRect().top > window.innerHeight * 0.92) {
+        node.classList.add('ledger-wait')
+      }
+    })
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          const parent = entry.target.parentElement
+          const siblings = parent ? [...parent.children] : []
+          const index = siblings.indexOf(entry.target)
+          const stagger = index < 0 ? 0 : Math.min(index, 4) * 60
+          entry.target.style.animationDelay = `${stagger}ms`
+          entry.target.classList.remove('ledger-wait')
+          entry.target.classList.add('is-in')
+          io.unobserve(entry.target)
+        })
+      },
+      { threshold: 0.15 },
+    )
+    document.querySelectorAll('.ledger-wait').forEach((node) => io.observe(node))
+    return () => io.disconnect()
+  }, [])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -955,7 +1342,8 @@ export default function App() {
       <div className="noise-layer" aria-hidden="true" />
       <div className="app-shell">
         <Nav />
-        <main id="main">
+        <SectionIndex />
+        <main id="main" tabIndex={-1}>
           <Hero scrollProgress={scrollYProgress} />
           <Marquee />
           <Proof />

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cafe survival, Java and Bedrock | TarsOnlineCafe</title>
+  <meta name="description" content="My own survival server. Crossplay works. Bedrock chat stays off on purpose, and Bedrock 26.60 took the door off in December 2026." />
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/cafe-survival-crossplay.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Joshua Coetzer" />
+  <meta name="theme-color" content="#fffef2" />
+  <meta property="og:title" content="Cafe survival, Java and Bedrock | TarsOnlineCafe" />
+  <meta property="og:description" content="My own survival server. Crossplay works. Bedrock chat stays off on purpose, and Bedrock 26.60 took the door off in December 2026." />
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/cafe-survival-crossplay.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TarsOnlineCafe" />
+  <meta property="og:locale" content="en_ZA" />
+  <meta property="og:image" content="https://www.tarsonlinecafe.work/media/blog/cafe-survival-crossplay-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cafe survival, Java and Bedrock | TarsOnlineCafe" />
+  <meta name="twitter:description" content="My own survival server. Crossplay works. Bedrock chat stays off on purpose, and Bedrock 26.60 took the door off in December 2026." />
+  <meta name="twitter:image" content="https://www.tarsonlinecafe.work/media/blog/cafe-survival-crossplay-og.jpg" />
+  <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog" href="https://www.tarsonlinecafe.work/blog/rss.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/inter.css" />
+  <link rel="stylesheet" href="/styles/paper-blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cafe survival, Java and Bedrock", "description": "My own survival server. Crossplay works. Bedrock chat stays off on purpose, and Bedrock 26.60 took the door off in December 2026.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "en-ZA", "wordCount": 337, "timeRequired": "PT2M", "keywords": ["minecraft", "servers"], "image": "https://www.tarsonlinecafe.work/media/blog/cafe-survival-crossplay-og.jpg", "author": {"@type": "Person", "@id": "https://www.tarsonlinecafe.work/#joshua", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "url": "https://www.tarsonlinecafe.work", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/favicon-512.png"}}, "mainEntityOfPage": "https://www.tarsonlinecafe.work/blog/cafe-survival-crossplay.html"}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
+    <nav aria-label="Site">
+      <a href="/">Portfolio</a>
+      <a href="/blog/blog.html">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  
+  <main id="content" class="sheet">
+    <p class="kicker"><a href="/blog/blog.html">Blog</a> · 2026-12-03 · 2 min read</p>
+    
+    <h1>Cafe survival, Java and Bedrock</h1>
+    <picture class="cover"><source srcset="/media/blog/cover-a-server-1600x900.avif" type="image/avif" /><source srcset="/media/blog/cover-a-server-1600x900.webp" type="image/webp" /><img src="/media/blog/cover-a-server-1600x900.webp" alt="Cafe-table diorama of cream, kraft, charcoal and caramel blocks with a game controller and keypad." width="1600" height="900" decoding="async" /></picture>
+    <p class="dek">My own survival server. Crossplay works. Bedrock chat stays off on purpose, and Bedrock 26.60 took the door off in December 2026.</p>
+    <ul class="tags"><li>minecraft</li><li>servers</li></ul>
+    <article>
+      <p>TarsOnlineCafe is my survival server. Small cafe. Not a public network I&#x27;m trying to grow.</p>
+<p>It runs Paper. I put it on a managed Pterodactyl host because I didn&#x27;t want to babysit the box.</p>
+<p>Custom items were the annoying bit. They were scattered through datapacks, and I kept forgetting which one I&#x27;d touched. So I wrote a Paper plugin, LatteAdventureItems, and kept the items in one place.</p>
+<p>Java and Bedrock share the world. GeyserMC and Floodgate. Floodgate puts a dot in front of Bedrock names, which is how I tell them apart.</p>
+<p>I left <code>enforce-secure-profile</code> on. Bedrock chat doesn&#x27;t come through. Honestly, I didn&#x27;t love that. I still wasn&#x27;t turning the check off just so Bedrock could talk. Chat wasn&#x27;t worth it.</p>
+<p>Then December 2026. Bedrock 26.60 and newer dropped RakNet, and joins just stopped. That one surprised me. The fix was a Geyser build that speaks NetherNet, plus ViaVersion so older clients still had a way in.</p>
+<p>iOS was its own pain. Plain HTTP signaling failed. Moving that signaling to HTTPS is what let those joins work.</p>
+<p>Whitelist is fiddly before Geyser has seen the account. The XUID cache is empty, so the whitelist doesn&#x27;t know who you mean. What I do is short. Whitelist off, they join once, I add the dotted name, whitelist straight back on. I don&#x27;t leave it off.</p>
+<p>The daily stuff is dull, which is the point. Health checks run on their own. I get an alert if someone who isn&#x27;t whitelisted tries to join. Backups rotate so I&#x27;m not keeping one ancient copy forever.</p>
+<p>Rules, so the server stays light. No mob farms. No redstone that just sits there ticking. Kits stop at iron. The custom tools don&#x27;t add an ore. If a tool needs a material, it uses one the game already has.</p>
+<p>No address on this page. The tradeoff is the bit worth keeping. Crossplay is real. Bedrock chat is not. And a Bedrock client update can take the door off until Geyser catches up.</p>
+    </article>
+    <aside class="related"><h2>Related</h2><ul><li><a href="/blog/building-this-portfolio.html">This site, in my own words</a></li><li><a href="/blog/a-live-client-site.html">The one site you can open today</a></li></ul></aside>
+  </main>
+
+  <footer class="foot">
+    <p>TarsOnlineCafe · Joshua Coetzer · Johannesburg</p>
+    <p><a href="/">Portfolio</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://github.com/nottherealtar">GitHub</a></p>
+  </footer>
+</body>
+</html>

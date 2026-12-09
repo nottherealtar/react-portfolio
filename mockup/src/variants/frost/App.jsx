@@ -654,7 +654,7 @@ function Contact() {
                 <span>Tell me about it *</span>
                 <textarea name="message" rows={5} required placeholder="Describe the problem you’re trying to solve…" />
               </label>
-              <p className="frost-form__note">Mockup form — local-only for this redesign preview.</p>
+              <p className="frost-form__note">Mockup form. Local only for this redesign preview.</p>
               <button className="frost-btn frost-btn--fill" type="submit">
                 Send message
               </button>
@@ -687,7 +687,7 @@ function Footer() {
           </a>
           <a href={site.social.blog}>Blog</a>
         </div>
-        <p className="frost-footer__copy">© 2020–2026 {site.brand}. All rights reserved.</p>
+        <p className="frost-footer__copy">© 2020 to 2026 {site.brand}. All rights reserved.</p>
       </div>
     </footer>
   )

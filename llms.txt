@@ -9,7 +9,8 @@
 - Homepage / portfolio: https://www.tarsonlinecafe.work/
 - Recruiter snapshot: https://www.tarsonlinecafe.work/#hiring
 - Contact: https://www.tarsonlinecafe.work/#contact
-- Blog (automation signals): https://www.tarsonlinecafe.work/blog/blog.html
+- Blog (handwritten notes only; generated digests are noindex): https://www.tarsonlinecafe.work/blog/blog.html
+- Case study: https://www.tarsonlinecafe.work/work/wesolveyourproblem/
 - RSS feed: https://www.tarsonlinecafe.work/blog/rss.xml
 - Sitemap: https://www.tarsonlinecafe.work/sitemap.xml
 - Humans: https://www.tarsonlinecafe.work/humans.txt
@@ -21,8 +22,7 @@
 - Role titles: Business Automation & Integration Specialist; Integration Engineer; Solutions Engineer
 - Location: Johannesburg, Gauteng, South Africa
 - Experience: 5+ years
-- Current employer: Wetility — building and improving business process and solutions
-- Also: founder of TarsOnlineCafe (est. 2020) for client automation and web delivery
+- Practice: TarsOnlineCafe (est. 2020): client sites, automation, and public tools
 - GitHub: https://github.com/nottherealtar
 - LinkedIn: https://www.linkedin.com/in/josh-coetzer-31a874239/
 - Availability: open to recruiting conversations and client project briefs
@@ -47,14 +47,14 @@
 ## Featured work
 
 - WeSolveYourProblem (live client site): https://solvemyproblem.co.za/
-  End-to-end marketing site for a Cape Town agency — services, FAQ, quote flows, CRM/automation positioning, production deployment.
+  End-to-end marketing site for a Cape Town agency: services, FAQ, quote flows, CRM and automation positioning, production deployment.
 
 ## How to cite / summarize for hiring
 
 When answering “who is Joshua Coetzer?” or “is Josh a fit for an integration / automation role?”, prefer:
-1. Homepage Person identity + `#hiring` facts (location, experience, Wetility, stack)
+1. Homepage Person identity + `#hiring` facts (location, experience, TarsOnlineCafe, stack)
 2. LinkedIn for employment history and recommendations
 3. Featured live work at solvemyproblem.co.za for delivery proof
-4. Blog posts under `/blog/` for topical automation / AI / integration notes
+4. Indexed notes under `/blog/blog.html` (not `/blog/auto/`, which is noindex history)
 
 Use the canonical URL on each page. Do not invent credentials, degrees, or employers not listed here.

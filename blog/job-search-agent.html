@@ -1,395 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Deep Dive: Job Search Agent AI Project | Joshua Coetzer Blog</title>
-    <link rel="icon" href="https://cdn.discordapp.com/attachments/1170989523895865424/1170989562433126510/est_2020.png" type="image/png">
-    <meta name="description" content="A detailed breakdown of the Job Search Agent AI project: architecture, code, and how it automates job hunting.">
-    
-    <!-- Structured Data for Article -->
-    <script type="application/ld+json">
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": "Deep Dive: Job Search Agent AI Project",
-        "description": "A detailed breakdown of the Job Search Agent AI project: architecture, code, and how it automates job hunting.",
-        "url": "https://www.tarsonlinecafe.work/blog/job-search-agent.html",
-        "datePublished": "2024-06-10T00:00:00Z",
-        "dateModified": "2024-06-10T00:00:00Z",
-        "author": {
-          "@type": "Person",
-          "name": "Joshua Coetzer",
-          "url": "https://www.tarsonlinecafe.work/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "TarsOnlineCafe",
-          "url": "https://www.tarsonlinecafe.work/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://cdn.discordapp.com/attachments/1170989523895865424/1170989562433126510/est_2020.png"
-          }
-        },
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://www.tarsonlinecafe.work/blog/job-search-agent.html"
-        },
-        "articleSection": "AI News & Projects",
-        "keywords": ["AI", "Job Search", "Automation", "Python", "Machine Learning", "Career"],
-        "inLanguage": "en-US"
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.tarsonlinecafe.work/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "https://www.tarsonlinecafe.work/blog/blog.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Deep Dive: Job Search Agent AI Project",
-            "item": "https://www.tarsonlinecafe.work/blog/job-search-agent.html"
-          }
-        ]
-      }
-    ]
-    </script>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/styles/lazy-loading.css">
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Inter', sans-serif;
-            background: rgba(15, 23, 42, 0.95);
-            color: white;
-        }
-        #canvas-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-        .glass-card {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-        .blog-title {
-            color: #a5b4fc;
-        }
-        .blog-category {
-            font-size: 0.85rem;
-            color: #818cf8;
-            background: rgba(49,46,129,0.2);
-            border-radius: 0.5rem;
-            padding: 0.2rem 0.7rem;
-            margin-right: 0.5rem;
-        }
-        .blog-date {
-            color: #a1a1aa;
-            font-size: 0.9rem;
-        }
-        a:hover {
-            color: #818cf8;
-        }
-        code, pre {
-            background: #1e293b;
-            color: #facc15;
-            padding: 0.1em 0.3em;
-            border-radius: 0.3em;
-            font-size: 1em;
-        }
-        pre {
-            display: block;
-            padding: 1em;
-            margin: 1em 0;
-            overflow-x: auto;
-        }
-        .pagination {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 2rem;
-        }
-        .pagination a {
-            color: #818cf8;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .pagination a:hover {
-            color: #a5b4fc;
-        }
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
-
-  <link rel="stylesheet" href="/styles/themes.css">
-  <link rel="stylesheet" href="/styles/site-atmosphere.css">
-  <link rel="stylesheet" href="/styles/nav.css">
-  <link rel="stylesheet" href="/styles/ember-blog.css">
-
-<style id="ember-manual-override">
-body { background: var(--void,#050403) !important; color: var(--foam,#f5eee5) !important; font-family: Figtree,system-ui,sans-serif !important; }
-.container, .content, main { max-width: 42rem; margin-inline: auto; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Someone else's job search bot | Joshua Coetzer</title>
+  <meta name="description" content="Not mine. A public Python project that searches jobs and drafts applications. I'm not pasting their code here." />
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/job-search-agent.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Joshua Coetzer" />
+  <meta name="theme-color" content="#fffef2" />
+  <meta property="og:title" content="Someone else's job search bot" />
+  <meta property="og:description" content="Not mine. A public Python project that searches jobs and drafts applications. I'm not pasting their code here." />
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/job-search-agent.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TarsOnlineCafe" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/inter.css" />
+  <link rel="stylesheet" href="/styles/paper-blog.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Someone else's job search bot","description":"Not mine. A public Python project that searches jobs and drafts applications. I'm not pasting their code here.","url":"https://www.tarsonlinecafe.work/blog/job-search-agent.html","datePublished":"2024-06-10","author":{"@type":"Person","name":"Joshua Coetzer","url":"https://www.tarsonlinecafe.work/"},"publisher":{"@type":"Organization","name":"TarsOnlineCafe","url":"https://www.tarsonlinecafe.work/"},"mainEntityOfPage":"https://www.tarsonlinecafe.work/blog/job-search-agent.html","keywords":"AI, Job Search, Automation, Python","inLanguage":"en-ZA"}</script>
 </head>
 <body>
-  <div class="site-atmosphere" aria-hidden="true">
-    <div class="site-atmosphere__glow site-atmosphere__glow--1"></div>
-    <div class="site-atmosphere__glow site-atmosphere__glow--2"></div>
-    <div class="site-atmosphere__glow site-atmosphere__glow--3"></div>
-    <div class="site-atmosphere__grain"></div>
-  </div>
-  <nav class="site-nav scrolled" role="navigation" aria-label="Main navigation">
-    <a href="/" class="nav-logo" aria-label="TarsOnlineCafe home">
-      <img class="nav-logo-mark" src="/67793100.png" alt="" width="28" height="28" decoding="async" />
-      <span>TarsOnlineCafe</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="/">Portfolio</a></li>
-      <li><a href="/blog/blog.html" class="active">Blog</a></li>
-    </ul>
-    <a href="/#contact" class="nav-cta">Let's Talk →</a>
-    <button type="button" class="nav-hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
-  <div class="nav-mobile-overlay" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-    <a href="/">Portfolio</a>
-    <a href="/blog/blog.html">Blog</a>
-    <a href="/#contact" class="nav-mobile-cta">Let's Talk →</a>
-  </div>
-
-    <div id="canvas-container"></div>
-    <div class="min-h-screen flex flex-col items-center justify-start pt-16 px-4">
-        <div class="max-w-3xl w-full">
-            <div class="glass-card p-8 rounded-xl shadow-lg">
-                <div class="flex items-center mb-2">
-                    <span class="blog-category">AI News & Projects</span>
-                    <span class="blog-date">2024-06-10</span>
-                </div>
-                <h1 class="text-3xl font-bold mb-4 blog-title">Deep Dive: Job Search Agent AI Project</h1>
-                <div class="mb-6 text-gray-300">
-                    <p>
-                        <b>Job Search Agent</b> is an open-source AI-powered tool that automates the process of searching and applying for jobs. Let's break down its architecture, core logic, and see how you can use or extend it for your own job-hunting automation.
-                    </p>
-                    <h2 class="text-2xl font-semibold mt-8 mb-2 text-indigo-300">Project Overview</h2>
-                    <ul class="list-disc pl-6">
-                        <li>Automates job search and application using AI agents</li>
-                        <li>Uses <code>LangChain</code>, <code>OpenAI</code>, and <code>Streamlit</code> for the interface</li>
-                        <li>Supports resume parsing, job scraping, and personalized cover letter generation</li>
-                    </ul>
-                    <h2 class="text-xl font-semibold mt-8 mb-2 text-indigo-200">1. Installation & Setup</h2>
-                    <p>Clone the repo and install dependencies:</p>
-                    <pre>git clone https://github.com/surapuramakhil-org/Job_search_agent.git
-cd Job_search_agent
-pip install -r requirements.txt</pre>
-                    <p>Set your OpenAI API key in your environment:</p>
-                    <pre>export OPENAI_API_KEY=your-key-here</pre>
-                    <h2 class="text-xl font-semibold mt-8 mb-2 text-indigo-200">2. Core Architecture</h2>
-                    <p>The project is modular, with agents for scraping, parsing, and applying. The main entrypoint is <code>main.py</code>:</p>
-                    <pre>
-# main.py
-import streamlit as st
-from src.job_search_agent import JobSearchAgent
-
-def main():
-    st.title("Job Search Agent")
-    agent = JobSearchAgent()
-    # ...UI and logic...
-if __name__ == "__main__":
-    main()
-                    </pre>
-                    <h2 class="text-xl font-semibold mt-8 mb-2 text-indigo-200">3. The JobSearchAgent Class</h2>
-                    <p>This class orchestrates the workflow: scraping jobs, parsing resumes, and applying.</p>
-                    <pre>
-# src/job_search_agent.py
-class JobSearchAgent:
-    def __init__(self):
-        # Initialize models, tools, etc.
-        pass
-
-    def search_jobs(self, query):
-        # Scrape jobs from sources
-        pass
-
-    def parse_resume(self, resume_path):
-        # Extract info from resume
-        pass
-
-    def generate_cover_letter(self, job, resume_info):
-        # Use LLM to generate cover letter
-        pass
-
-    def apply(self, job, cover_letter):
-        # Submit application
-        pass
-                    </pre>
-                    <h2 class="text-xl font-semibold mt-8 mb-2 text-indigo-200">4. Scraping & Parsing</h2>
-                    <p>Job scraping is handled by <code>job_scraper.py</code>:</p>
-                    <pre>
-# src/job_scraper.py
-def scrape_jobs(query):
-    # Use requests/BeautifulSoup to scrape job boards
-    return jobs_list
-                    </pre>
-                    <p>Resume parsing uses <code>pdfminer</code> or similar libraries:</p>
-                    <pre>
-# src/resume_parser.py
-def parse_resume(resume_path):
-    # Extract text and info from PDF
-    return resume_info
-                    </pre>
-                    <h2 class="text-xl font-semibold mt-8 mb-2 text-indigo-200">5. AI-Powered Cover Letter Generation</h2>
-                    <p>
-                        The agent uses <code>LangChain</code> and OpenAI's GPT models to generate tailored cover letters:
-                    </p>
-                    <pre>
-# src/cover_letter_generator.py
-from langchain.llms import OpenAI
-
-def generate_cover_letter(job, resume_info):
-    prompt = f"Write a cover letter for {job['title']} using my resume: {resume_info}"
-    llm = OpenAI()
-    return llm(prompt)
-                    </pre>
-                    <h2 class="text-xl font-semibold mt-8 mb-2 text-indigo-200">6. Streamlit UI</h2>
-                    <p>
-                        The Streamlit app provides a simple interface for uploading your resume, entering job search queries, and tracking applications.
-                    </p>
-                    <pre>
-# main.py (UI snippet)
-st.file_uploader("Upload your resume")
-st.text_input("Job search query")
-if st.button("Search & Apply"):
-    # Run agent
-                    </pre>
-                    <h2 class="text-xl font-semibold mt-8 mb-2 text-indigo-200">7. Extending the Project</h2>
-                    <ul class="list-disc pl-6">
-                        <li>Add more job boards by extending <code>job_scraper.py</code></li>
-                        <li>Improve resume parsing with NLP</li>
-                        <li>Integrate with LinkedIn or other APIs</li>
-                        <li>Enhance UI for better tracking</li>
-                    </ul>
-                    <h2 class="text-xl font-semibold mt-8 mb-2 text-indigo-200">Conclusion</h2>
-                    <p>
-                        <b>Job Search Agent</b> is a great foundation for automating job applications using AI. Check out the <a href="https://github.com/surapuramakhil-org/Job_search_agent" class="text-indigo-300 underline">GitHub repo</a> for more details and contribute!
-                    </p>
-                </div>
-                <div class="pagination">
-                    <a href="python-automation.html">&larr; Previous</a>
-                    <a href="blog.html">All Posts</a>
-                    <a href="#">Next &rarr;</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script>
-        // Three.js Scene Setup
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        document.getElementById('canvas-container').appendChild(renderer.domElement);
-
-        // Add lights
-        const ambientLight = new THREE.AmbientLight(0x404040);
-        scene.add(ambientLight);
-
-        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.5);
-        directionalLight.position.set(1, 1, 1);
-        scene.add(directionalLight);
-
-        // Add floating 3D objects
-        const geometry = new THREE.IcosahedronGeometry(1, 0);
-        const material = new THREE.MeshPhongMaterial({ 
-            color: 0x4f46e5,
-            emissive: 0x4f46e5,
-            emissiveIntensity: 0.2,
-            shininess: 50,
-            transparent: true,
-            opacity: 0.8
-        });
-
-        const objects = [];
-        const objectCount = 10;
-
-        for (let i = 0; i < objectCount; i++) {
-            const mesh = new THREE.Mesh(geometry, material.clone());
-            mesh.position.x = (Math.random() - 0.5) * 20;
-            mesh.position.y = (Math.random() - 0.5) * 20;
-            mesh.position.z = (Math.random() - 0.5) * 20;
-            mesh.rotation.x = Math.random() * Math.PI;
-            mesh.rotation.y = Math.random() * Math.PI;
-            const scale = 0.5 + Math.random() * 1.5;
-            mesh.scale.set(scale, scale, scale);
-            objects.push({
-                mesh,
-                speed: {
-                    x: (Math.random() - 0.5) * 0.01,
-                    y: (Math.random() - 0.5) * 0.01,
-                    z: (Math.random() - 0.5) * 0.01
-                },
-                rotation: {
-                    x: (Math.random() - 0.5) * 0.02,
-                    y: (Math.random() - 0.5) * 0.02
-                }
-            });
-            scene.add(mesh);
-        }
-
-        camera.position.z = 15;
-
-        const controls = new THREE.OrbitControls(camera, renderer.domElement);
-        controls.enableZoom = false;
-        controls.enablePan = false;
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = 0.5;
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        function animate() {
-            requestAnimationFrame(animate);
-            objects.forEach(obj => {
-                obj.mesh.position.x += obj.speed.x;
-                obj.mesh.position.y += obj.speed.y;
-                obj.mesh.position.z += obj.speed.z;
-                obj.mesh.rotation.x += obj.rotation.x;
-                obj.mesh.rotation.y += obj.rotation.y;
-                if (Math.abs(obj.mesh.position.x) > 15) obj.speed.x *= -1;
-                if (Math.abs(obj.mesh.position.y) > 15) obj.speed.y *= -1;
-                if (Math.abs(obj.mesh.position.z) > 15) obj.speed.z *= -1;
-            });
-            controls.update();
-            renderer.render(scene, camera);
-        }
-        animate();
-    </script>
-    <script src="/scripts/lazy-loading.js"></script>
-
-  <script defer src="/scripts/site-atmosphere.js"></script>
-  <script defer src="/scripts/nav.js"></script>
-
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
+    <nav aria-label="Site">
+      <a href="/">Portfolio</a>
+      <a href="/blog/blog.html" aria-current="page">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="content" class="sheet">
+    <p class="kicker"><a href="/blog/blog.html">Blog</a> · 2024-06-10 · AI projects</p>
+    <h1>Someone else's job search bot</h1>
+    <article>
+<p>This one isn't mine. <a href="https://github.com/surapuramakhil-org/Job_search_agent">Job Search Agent</a> is someone else's public project. The idea is a script that looks for jobs and drafts the application.</p>
+<p>Python. A Streamlit window. From what they published, it can scrape listings, read a resume, and ask a model for a cover letter. You'd clone it, install the requirements, and set an OpenAI key.</p>
+<p>I'm not going to paste their files or tell you how I'd extend them. I haven't lived in that code. If you want the detail, it's in their repo.</p>
+</article>
+    <p class="actions"><a href="/blog/blog.html">Back to blog</a></p>
+  </main>
+  <footer class="foot">
+    <p>TarsOnlineCafe · Joshua Coetzer · Johannesburg</p>
+    <p><a href="/">Portfolio</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://github.com/nottherealtar">GitHub</a></p>
+  </footer>
 </body>
 </html>

@@ -52,10 +52,18 @@
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --radius: 0px;
   /* Swap these when MOTION.md arrives. */
-  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-duration: 0.7s;
-  --motion-distance: 16px;
-  --ease: var(--motion-ease);
+  --toc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --toc-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --toc-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --toc-dur-fast: 180ms;
+  --toc-dur-ui: 240ms;
+  --toc-dur-ui-slow: 320ms;
+  --toc-dur-reveal: 700ms;
+  --toc-dur-hero: 1100ms;
+  --motion-ease: var(--toc-ease-out);
+  --motion-duration: var(--toc-dur-reveal);
+  --motion-distance: 8px;
+  --ease: var(--toc-ease-out);
   --pad: clamp(1rem, 4vw, 2rem);
   --section-y: clamp(4rem, 8vw, 6.25rem);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -254,9 +262,27 @@ img {
   background: transparent;
 }
 
+.btn {
+  position: relative;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 7px;
+  height: 1px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--toc-dur-ui) var(--toc-ease-out);
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .btn:hover {
-    transform: translateY(-1px);
+  .btn:hover::after,
+  .btn:focus-visible::after {
+    transform: scaleX(1);
   }
 }
 
@@ -614,7 +640,8 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .hero-poster,
   .hero-poster--force,
-  .hero-ambient {
+  .hero-ambient,
+  .hero__stage .brand-orb {
     display: none !important;
   }
 }
@@ -639,7 +666,8 @@ img {
 .brand-orb__ring {
   position: absolute;
   inset: 0;
-  animation: spin 28s linear infinite;
+  /* MOTION.md: no spinning marks. The ring stays put. */
+  animation: none;
 }
 
 .brand-orb__ring text {
@@ -1288,12 +1316,18 @@ img {
   border: 1px solid var(--rule);
   border-radius: 0;
   background: var(--canvas);
-  transition: border-color 0.25s ease-out;
+  transition:
+    border-color var(--toc-dur-fast) var(--toc-ease-out),
+    transform var(--toc-dur-fast) var(--toc-ease-out);
 }
 
-.service-item:hover {
-  border-color: var(--amber);
-  transform: none;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-item:hover,
+  .process-card:hover,
+  .testimonial-card:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
 }
 
 .service-num {
@@ -1635,6 +1669,9 @@ img {
   border-radius: 0;
   background: var(--canvas);
   min-width: 0;
+  transition:
+    border-color var(--toc-dur-fast) var(--toc-ease-out),
+    transform var(--toc-dur-fast) var(--toc-ease-out);
 }
 
 .process-card__num {
@@ -2031,7 +2068,7 @@ img {
 @keyframes ledger-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -2058,13 +2095,41 @@ img {
 }
 
 .ledger-view .ledger-reveal {
-  animation: ledger-in linear both;
+  animation: ledger-in var(--toc-dur-reveal) var(--toc-ease-out) both;
   animation-timeline: view();
-  animation-range: entry 0% entry 42%;
+  animation-range: entry 0% entry 40%;
+}
+
+.ledger-view .proof-grid .ledger-reveal:nth-child(2),
+.ledger-view .service-list .ledger-reveal:nth-child(2),
+.ledger-view .process-rail .ledger-reveal:nth-child(2),
+.ledger-view .testimonial-rail .ledger-reveal:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.ledger-view .proof-grid .ledger-reveal:nth-child(3),
+.ledger-view .service-list .ledger-reveal:nth-child(3),
+.ledger-view .process-rail .ledger-reveal:nth-child(3),
+.ledger-view .testimonial-rail .ledger-reveal:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.ledger-view .proof-grid .ledger-reveal:nth-child(4),
+.ledger-view .service-list .ledger-reveal:nth-child(4),
+.ledger-view .process-rail .ledger-reveal:nth-child(4),
+.ledger-view .testimonial-rail .ledger-reveal:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.ledger-view .proof-grid .ledger-reveal:nth-child(5),
+.ledger-view .service-list .ledger-reveal:nth-child(5),
+.ledger-view .process-rail .ledger-reveal:nth-child(5),
+.ledger-view .testimonial-rail .ledger-reveal:nth-child(5) {
+  animation-delay: 240ms;
 }
 
 .ledger-view .rule-draw {
-  animation: rule-draw linear both;
+  animation: rule-draw 800ms var(--toc-ease-out) both;
   animation-timeline: view();
   animation-range: entry 0% entry 35%;
 }
@@ -2080,7 +2145,7 @@ img {
 
 .ledger-io .ledger-wait {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(8px);
 }
 
 .ledger-io .ledger-reveal.is-in,
@@ -2105,6 +2170,45 @@ img {
   animation: none !important;
   opacity: 1;
   transform: none;
+}
+
+.toc-mark {
+  display: inline-block;
+  overflow: visible;
+}
+
+.toc-mark__art {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+}
+
+.toc-mark--reveal .toc-mark__art {
+  animation: toc-mark-reveal var(--toc-dur-hero) var(--toc-ease-out) both;
+}
+
+@keyframes toc-mark-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: scale(0.985);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-mark .toc-mark__art {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
 }
 
 @media (max-width: 640px) {

@@ -49,15 +49,20 @@ const navMarkWebp = `${import.meta.env.BASE_URL}brand/tars-mark-nav.webp`
 
 function MarkImage({ width, height, className, priority = 'nav' }) {
   if (priority === 'nav') {
+    const h = height
+    const w = Math.round(h * (620 / 760))
     return (
-      <img
-        className={className}
-        src={navMarkWebp}
-        alt=""
-        width={width}
-        height={height}
-        decoding="async"
-      />
+      <svg
+        className="toc-mark toc-mark--reveal"
+        width={w}
+        height={h}
+        viewBox="0 0 620 760"
+        aria-hidden="true"
+      >
+        <g className="toc-mark__art">
+          <image href={navMarkWebp} x="0" y="0" width="620" height="760" preserveAspectRatio="xMidYMid meet" />
+        </g>
+      </svg>
     )
   }
   return (
@@ -1325,12 +1330,17 @@ export default function App() {
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return
+          const parent = entry.target.parentElement
+          const siblings = parent ? [...parent.children] : []
+          const index = siblings.indexOf(entry.target)
+          const stagger = index < 0 ? 0 : Math.min(index, 4) * 60
+          entry.target.style.transitionDelay = `${stagger}ms`
           entry.target.classList.remove('ledger-wait')
           entry.target.classList.add('is-in')
           io.unobserve(entry.target)
         })
       },
-      { threshold: 0.18 },
+      { threshold: 0.15 },
     )
     document.querySelectorAll('.ledger-wait').forEach((node) => io.observe(node))
     return () => io.disconnect()

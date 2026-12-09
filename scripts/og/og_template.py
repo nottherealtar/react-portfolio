@@ -62,6 +62,9 @@ def mark(h):
     m = Image.open(MARK).convert("RGBA"); return m.resize((round(m.width * h / m.height), h), Image.LANCZOS)
 
 
+PANEL_MARK_H = 88  # brand mark height in the panel top row, at 1200 wide (asked: at least 40-56; sized up for thumbnail legibility)
+
+
 def render(title, kicker, date, plate=None, side="left", W=1200, H=630):
     k = W / 1200
     if plate:
@@ -80,25 +83,30 @@ def render(title, kicker, date, plate=None, side="left", W=1200, H=630):
         mk = mark(round(ph * 0.62)); img.paste(mk, ((fx0 + fx1 - mk.width) // 2, py + (ph - mk.height) // 2), mk)
     d.rectangle([px, py, px + pw, py + ph], fill=CREAM, outline=INK, width=1)
     pad = round(36 * k); x0 = px + pad; maxw = pw - 2 * pad
-    # header row: kicker (amber square + label) and tiny mark
+    # header row: brand mark (lockup, top-left) and kicker (amber square + label, top-right)
+    mkh = round(PANEL_MARK_H * k)
     fk = font("Medium", round(17 * k)); sq = round(9 * k)
-    ky = py + pad
-    d.rectangle([x0, ky + round(5 * k), x0 + sq, ky + round(5 * k) + sq], fill=AMBER)
-    d.text((x0 + sq + round(10 * k), ky), kicker, font=fk, fill=AMBER)
-    mk = mark(round(40 * k)); img.paste(mk, (px + pw - pad - mk.width, ky - round(8 * k)), mk)
+    if plate:  # lockup mark top-left; kicker top-right
+        mk = mark(mkh); img.paste(mk, (x0, py + pad - round(6 * k)), mk)
+        kw = d.textlength(kicker, font=fk)
+        kx = px + pw - pad - kw
+        ky = py + pad + mk.height // 2 - round(11 * k)
+        d.text((kx, ky), kicker, font=fk, fill=AMBER)
+        d.rectangle([kx - sq - round(10 * k), ky + round(5 * k), kx - round(10 * k), ky + round(5 * k) + sq], fill=AMBER)
+    else:  # the large mark already sits in the packaging field: no second mark in the text panel
+        ky = py + pad + mkh // 2 - round(11 * k)
+        d.rectangle([x0, ky + round(5 * k), x0 + sq, ky + round(5 * k) + sq], fill=AMBER)
+        d.text((x0 + sq + round(10 * k), ky), kicker, font=fk, fill=AMBER)
     # footer
     ff = font("Regular", round(17 * k)); fy = py + ph - pad - round(17 * k)
     hy = fy - round(18 * k)
     d.line([x0, hy, px + pw - pad, hy], fill=HAIR, width=1)
     d.text((x0, fy - round(2 * k)), date, font=ff, fill=ASH)
-    brand_x = px + pw - pad
-    fT, fO = font("SemiBold", round(17 * k)), font("Regular", round(17 * k))
-    wO = d.textlength("OnlineCafe", font=fO); wT = d.textlength("Tars", font=fT)
-    d.text((brand_x - wO, fy - round(2 * k)), "OnlineCafe", font=fO, fill=INK)
-    d.text((brand_x - wO - wT, fy - round(2 * k)), "Tars", font=fT, fill=INK)
-    # title block
-    ty0 = ky + round(60 * k); tmax = hy - round(28 * k) - ty0
-    f, lines, lh = fit_title(d, title, maxw, tmax, round(54 * k), round(30 * k))
+    d.text((px + pw - pad, fy - round(2 * k)), "tarsonlinecafe.work", font=ff, fill=ASH, anchor="ra")
+    # title block, vertically centred between header and footer
+    ty_top = py + pad + mkh + round(20 * k); ty_bot = hy - round(24 * k)
+    f, lines, lh = fit_title(d, title, maxw, ty_bot - ty_top, round(54 * k), round(30 * k))
+    ty0 = ty_top + max(0, (ty_bot - ty_top - lh * len(lines)) // 2)
     for i, l in enumerate(lines):
         d.text((x0, ty0 + i * lh), l, font=f, fill=INK)
     # outer frame last so it sits on top of the plate

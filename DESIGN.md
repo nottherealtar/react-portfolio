@@ -97,4 +97,4 @@ The legacy `globe/index.js` sphere is not mounted on the current homepage. The l
 
 ## Follow-up
 
-Blog chrome now uses these paper tokens. New posts live in `blog/writing/*.md`. Files in `blog/auto/` keep their URLs, are `noindex`, and are out of the sitemap. The scheduled auto-blog workflow is paused.
+Blog chrome now uses these paper tokens. New posts live in `blog/writing/*.md`. Files in `blog/auto/` keep their URLs, are `noindex`, and are out of the sitemap. The scheduled auto-blog workflow is paused. Motion timing lives in `MOTION.md` and does not override these colour, type, or shadow rules.

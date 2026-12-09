@@ -8,8 +8,12 @@
   --charcoal: #333333;
   --pad: clamp(1rem, 4vw, 2rem);
   color-scheme: light;
-  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-duration: 0.7s;
+  --toc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --toc-dur-fast: 180ms;
+  --toc-dur-ui: 240ms;
+  --toc-dur-reveal: 700ms;
+  --motion-ease: var(--toc-ease-out);
+  --motion-duration: var(--toc-dur-reveal);
 }
 
 *,
@@ -236,15 +240,19 @@ code {
   transform: scale(1);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card .cover img,
+@media (prefers-reduced-motion: no-preference) {
   .cover img {
-    transition: transform var(--motion-duration) var(--motion-ease);
+    transform: scale(1);
+    animation: cover-settle var(--toc-dur-reveal, 900ms) var(--toc-ease-out) both;
   }
+}
 
-  .card:hover .cover img,
-  .card:focus-within .cover img {
-    transform: scale(1.015);
+@keyframes cover-settle {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
@@ -258,6 +266,17 @@ code {
 .card {
   padding: 1.25rem 0;
   border-bottom: 1px solid var(--hairline);
+  transition:
+    border-color var(--toc-dur-fast) var(--toc-ease-out),
+    transform var(--toc-dur-fast) var(--toc-ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover,
+  .card:focus-within {
+    border-bottom-color: var(--ink);
+    transform: translateY(-1px);
+  }
 }
 
 .card h2 {

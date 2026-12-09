@@ -1,7 +1,7 @@
 /**
  * TarsOnlineCafe OG / cover template — satori / @vercel/og (next/og ImageResponse) friendly.
  * Mirrors og_template.py: square cream panel (1px Graphite Ink border) over an optional plate,
- * amber kicker square, Inter 500 title, hairline footer with date + Tars/OnlineCafe lockup,
+ * brand mark top-left in the panel (88px tall at 1200 wide; real brand/tars-mark-cream.png), amber kicker top-right, Inter 500 title, hairline footer with date (left) + tarsonlinecafe.work (right),
  * outer 1px frame. No rounded corners, no shadows, no pure white.
  *
  * Usage (Vercel edge / Node):
@@ -53,24 +53,23 @@ export function OgCard({ title, kicker = 'Blog', date = '', plateUrl, markUrl, s
       <div style={{ position: 'absolute', top: k(64), bottom: k(64), width: k(600),
         [side === 'left' ? 'left' : 'right']: k(56), backgroundColor: tokens.cream,
         border: `1px solid ${tokens.ink}`, display: 'flex', flexDirection: 'column', padding: k(36) }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        {/* top row: brand mark lockup (top-left, 88px tall at 1200 wide) — only when a plate is used;
+            without a plate the large mark in the packaging field is the single mark */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: plateUrl ? 'space-between' : 'flex-start', height: k(88) }}>
+          {plateUrl ? <img src={markUrl} height={k(88)} width={k(72)} /> : null}
           <div style={{ display: 'flex', alignItems: 'center', color: tokens.amber, fontSize: k(17), fontWeight: 500 }}>
             <div style={{ width: k(9), height: k(9), backgroundColor: tokens.amber, marginRight: k(10) }} />
             {kicker}
           </div>
-          <img src={markUrl} height={k(40)} width={k(33)} />
         </div>
-        <div style={{ display: 'flex', marginTop: k(24), fontSize: fs, lineHeight: 1.2, fontWeight: 500,
+        <div style={{ display: 'flex', flexGrow: 1, alignItems: 'center', fontSize: fs, lineHeight: 1.2, fontWeight: 500,
           color: tokens.ink, letterSpacing: 0 }}>
           {title}
         </div>
-        <div style={{ flexGrow: 1 }} />
         <div style={{ display: 'flex', borderTop: `1px solid ${tokens.hairline}`, paddingTop: k(16),
           justifyContent: 'space-between', fontSize: k(17), color: tokens.ash }}>
           <span>{date}</span>
-          <span style={{ display: 'flex', color: tokens.ink }}>
-            <span style={{ fontWeight: 600 }}>Tars</span><span style={{ fontWeight: 400 }}>OnlineCafe</span>
-          </span>
+          <span>tarsonlinecafe.work</span>
         </div>
       </div>
       {!plateUrl ? (

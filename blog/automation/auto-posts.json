@@ -1,5 +1,18 @@
 [
   {
+    "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
+    "date": "2026-12-10",
+    "category": "Developer Tools",
+    "summary": "Exposing a semantic search CLI is only half the battle. The agent starts with relevant code already in its context instead of deciding whether to search. Before selected search-related actions, they remind the agent of the recommended workflow and the boundary between semantic and exact search.",
+    "link": "auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html",
+    "source_url": "https://blog.jetbrains.com/ai/2026/12/building-a-rag-pipeline-for-semantic-code-search-a-developer-diary-and-field-notes-2/",
+    "source_name": "JetBrains Blog",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3,
+    "hero_image": "https://blog.jetbrains.com/wp-content/uploads/2026/12/image-30.png"
+  },
+  {
     "title": "Here's everything announced in December's big Day of the Devs showcase",
     "date": "2026-12-09",
     "category": "Gaming News",

@@ -5,9 +5,17 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
     <language>en-za</language>
-    <lastBuildDate>Wed, 09 Dec 2026 18:56:44 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 20:50:05 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
+    <item>
+      <title>Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes</title>
+      <link>https://www.tarsonlinecafe.work/blog/auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Developer Tools</category>
+      <description>Exposing a semantic search CLI is only half the battle. The agent starts with relevant code already in its context instead of deciding whether to search. Before selected search-related actions, they remind the agent of the recommended workflow and the boundary between semantic and exact search.</description>
+    </item>
     <item>
       <title>Here's everything announced in December's big Day of the Devs showcase</title>
       <link>https://www.tarsonlinecafe.work/blog/auto/20261209-here-s-everything-announced-in-december-s-big-day-of-the-dev-9255b9d6.html</link>
@@ -399,14 +407,6 @@
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
       <category>Coding &amp; Community</category>
       <description>Each model picks one answer from a fixed list, like which language a code block is in. It got 391 suggestions right at 93.8% precision, against 380 at 93.1% for the model already in the app. Marksage is a Markdown editor I built.</description>
-    </item>
-    <item>
-      <title>The Kubernetes Upgrade Trap: A Practical Roadmap to Escape Deprecated APIs, Broken Add-ons, and Endless Delays</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261112-the-kubernetes-upgrade-trap-a-practical-roadmap-to-escape-de-b02ca669.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261112-the-kubernetes-upgrade-trap-a-practical-roadmap-to-escape-de-b02ca669.html</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Coding &amp; Community</category>
-      <description>Applications, Helm charts, operators, admission controllers, networking components, storage drivers, monitoring agents, and automation tools must all support the target version. Let's build a practical roadmap that helps teams stop postponing Kubernetes upgrades and start treating them as regular platform maintenance. For example, a workload might still use an API that Kubernetes deprecated several releases ago.</description>
     </item>
   </channel>
 </rss>

@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
+      "link": "auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html",
+      "date": "2026-12-10",
+      "summary": "Exposing a semantic search CLI is only half the battle. The agent starts with relevant code already in its context instead of deciding whether to search. Before selected search-related actions, they remind the agent of t",
+      "category": "Developer Tools",
+      "reading_minutes": 3
+    },
+    {
       "title": "Here's everything announced in December's big Day of the Devs showcase",
       "link": "auto/20261209-here-s-everything-announced-in-december-s-big-day-of-the-dev-9255b9d6.html",
       "date": "2026-12-09",
@@ -86,14 +94,6 @@
       "date": "2026-12-02",
       "summary": "This week, opt in to smoother scrolling and faster, lighter syntax highlighting, and preview PDFs right in VS Code. GPU rendering in the editor (Experimental) Setting : editor.experimentalGpuAcceleration Open in VS Code ",
       "category": "Developer Tools",
-      "reading_minutes": 3
-    },
-    {
-      "title": "Closing the knowledge loop",
-      "link": "auto/20261202-closing-the-knowledge-loop-db199a32.html",
-      "date": "2026-12-02",
-      "summary": "We are closing the knowledge loop—empowering developers and agents to capture context in-flow and verify it through Model Context Protocol (MCP). With this release, we're making it effortless to author and push text know",
-      "category": "Coding & Careers",
       "reading_minutes": 3
     }
   ]

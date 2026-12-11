@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Dispatches from O'Reilly: The interfaces are arriving",
+      "link": "auto/20261211-dispatches-from-o-reilly-the-interfaces-are-arriving-61ab06f4.html",
+      "date": "2026-12-11",
+      "summary": "The Model Context Protocol (MCP) standardizes how an AI application connects to tools and context. The Agent2Agent protocol (A2A) addresses the next boundary: agents discovering and communicating with one another across ",
+      "category": "Coding & Careers",
+      "reading_minutes": 3
+    },
+    {
       "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
       "link": "auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html",
       "date": "2026-12-10",
@@ -87,14 +95,6 @@
       "summary": "LiteLLM: Self-hosted, MIT license, per-key budgets and rate limits across 100+ providers. OpenRouter: Hosted, 700+ models, list-price inference plus a 5.5% fee on Standard credit purchases. Best for: Teams that want to s",
       "category": "Coding & Community",
       "reading_minutes": 2
-    },
-    {
-      "title": "Visual Studio Code 1.149",
-      "link": "auto/20261202-visual-studio-code-1-149-ac676207.html",
-      "date": "2026-12-02",
-      "summary": "This week, opt in to smoother scrolling and faster, lighter syntax highlighting, and preview PDFs right in VS Code. GPU rendering in the editor (Experimental) Setting : editor.experimentalGpuAcceleration Open in VS Code ",
-      "category": "Developer Tools",
-      "reading_minutes": 3
     }
   ]
 }

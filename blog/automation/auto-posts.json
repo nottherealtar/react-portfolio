@@ -1,5 +1,17 @@
 [
   {
+    "title": "Dispatches from O'Reilly: The interfaces are arriving",
+    "date": "2026-12-11",
+    "category": "Coding & Careers",
+    "summary": "The Model Context Protocol (MCP) standardizes how an AI application connects to tools and context. The Agent2Agent protocol (A2A) addresses the next boundary: agents discovering and communicating with one another across vendors. Models and hosts will keep changing; the interface contract, server implementation, schemas, and authorization wiring can endure.",
+    "link": "auto/20261211-dispatches-from-o-reilly-the-interfaces-are-arriving-61ab06f4.html",
+    "source_url": "https://stackoverflow.blog/2026/12/11/dispatches-from-o-reilly-the-interfaces-are-arriving/",
+    "source_name": "Stack Overflow Blog",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3
+  },
+  {
     "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
     "date": "2026-12-10",
     "category": "Developer Tools",

@@ -1,20 +1,20 @@
 {
   "status": "ok",
-  "timestamp": "2026-12-10T20:49:00.035687+00:00",
+  "timestamp": "2026-12-11T21:55:28.632931+00:00",
   "extractive_engine": {
     "enabled": true,
     "embedding_model_configured": true
   },
   "fetched_candidates": 619,
-  "unseen_candidates": 594,
+  "unseen_candidates": 595,
   "blocked_domain_candidates": 11,
   "selected_candidates": 1,
   "generated_posts": [
     {
-      "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
-      "link": "auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html",
-      "score": 130.0259,
-      "source": "JetBrains Blog",
+      "title": "Dispatches from O'Reilly: The interfaces are arriving",
+      "link": "auto/20261211-dispatches-from-o-reilly-the-interfaces-are-arriving-61ab06f4.html",
+      "score": 150.4341,
+      "source": "Stack Overflow Blog",
       "text_engine": "embedding-mmr"
     }
   ],

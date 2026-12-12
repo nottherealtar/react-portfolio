@@ -1,20 +1,20 @@
 {
   "status": "ok",
-  "timestamp": "2026-12-11T21:55:28.632931+00:00",
+  "timestamp": "2026-12-12T20:41:27.469642+00:00",
   "extractive_engine": {
     "enabled": true,
     "embedding_model_configured": true
   },
   "fetched_candidates": 619,
-  "unseen_candidates": 595,
+  "unseen_candidates": 594,
   "blocked_domain_candidates": 11,
   "selected_candidates": 1,
   "generated_posts": [
     {
-      "title": "Dispatches from O'Reilly: The interfaces are arriving",
-      "link": "auto/20261211-dispatches-from-o-reilly-the-interfaces-are-arriving-61ab06f4.html",
-      "score": 150.4341,
-      "source": "Stack Overflow Blog",
+      "title": "Crimson Desert's latest update lets you hire 100 Greymanes and finally fills your wedding with guests",
+      "link": "auto/20261212-crimson-desert-s-latest-update-lets-you-hire-100-greymanes-a-85c08334.html",
+      "score": 126.328,
+      "source": "Eurogamer",
       "text_engine": "embedding-mmr"
     }
   ],

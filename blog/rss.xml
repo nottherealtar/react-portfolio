@@ -5,9 +5,17 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Automation, integration, and AI implementation briefs from Joshua Coetzer / TarsOnlineCafe.</description>
     <language>en-za</language>
-    <lastBuildDate>Fri, 11 Dec 2026 21:56:27 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 20:42:42 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
+    <item>
+      <title>Crimson Desert's latest update lets you hire 100 Greymanes and finally fills your wedding with guests</title>
+      <link>https://www.tarsonlinecafe.work/blog/auto/20261212-crimson-desert-s-latest-update-lets-you-hire-100-greymanes-a-85c08334.html</link>
+      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261212-crimson-desert-s-latest-update-lets-you-hire-100-greymanes-a-85c08334.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Gaming News</category>
+      <description>Alongside the boost to the Greymane roster and major NPCs turning up as guests at your wedding ceremony, castle construction now takes seven days of in-game time. Several quest bugs have been squashed too, including one that stopped "The Legendary Hunter" progressing after building Trust with Gareth, and another that could block the "Build a Small Ship" part of "A Call from Beyond the Horizon".</description>
+    </item>
     <item>
       <title>Dispatches from O'Reilly: The interfaces are arriving</title>
       <link>https://www.tarsonlinecafe.work/blog/auto/20261211-dispatches-from-o-reilly-the-interfaces-are-arriving-61ab06f4.html</link>
@@ -399,14 +407,6 @@
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
       <category>Coding &amp; Community</category>
       <description>The main security concerns with deploying vibe-coded apps to production are code-level flaws the builder never reviewed (injection, broken authorization, insecure defaults), risky dependencies, hardcoded secrets, over-permissive infrastructure, and no record of who changed what.</description>
-    </item>
-    <item>
-      <title>GitHub availability report: October 2026</title>
-      <link>https://www.tarsonlinecafe.work/blog/auto/20261113-github-availability-report-october-2026-126f7948.html</link>
-      <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/auto/20261113-github-availability-report-october-2026-126f7948.html</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <category>Developer Platform</category>
-      <description>The short version of October: we added substantial independently scalable Azure capacity and removed several ways that failures could escalate. Actions jobs stayed queued or failed to start because the service that assigns jobs to GitHub-hosted runners stopped working reliably. We traced the failures to the networking issue.</description>
     </item>
   </channel>
 </rss>

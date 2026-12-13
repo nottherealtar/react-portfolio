@@ -13,6 +13,7 @@ DESIGN.md
 MOTION.md
 blog/BLOG.md
 blog/posts.json
+blog/posts.latest.json
 blog/posts.manual.json
 blog/writing
 blog/automation

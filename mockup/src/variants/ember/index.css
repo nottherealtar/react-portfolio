@@ -177,6 +177,23 @@ img {
   display: none;
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pointer-glow {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: 280px;
+    height: 280px;
+    margin: -140px 0 0 -140px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(148, 92, 38, 0.16), rgba(148, 92, 38, 0) 68%);
+    mix-blend-mode: multiply;
+  }
+}
+
 .app-shell {
   position: relative;
 }
@@ -573,7 +590,7 @@ img {
   position: relative;
   min-height: min(46vh, 420px);
   z-index: 0;
-  pointer-events: none;
+  overflow: hidden;
   border: 1px solid var(--rule);
   background: var(--packaging);
   order: -1;
@@ -602,6 +619,70 @@ img {
   background: #e7e1d4;
 }
 
+.hero__stage::before,
+.hero__stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero__stage::before {
+  inset: -18%;
+  background: repeating-radial-gradient(
+    circle at 50% 58%,
+    transparent 0 42px,
+    rgba(33, 32, 28, 0.055) 43px,
+    transparent 44px
+  );
+  animation: topo-drift 46s linear infinite;
+}
+
+.hero__stage::after {
+  inset: 0;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+@keyframes topo-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-24px, -18px, 0); }
+}
+
+.hero-beans { display: none; }
+
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .hero-beans {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero-beans i {
+    position: absolute;
+    width: 5px;
+    height: 7px;
+    border-radius: 50%;
+    background: #945c26;
+    opacity: 0.35;
+    animation: bean-float 11s ease-in-out infinite;
+  }
+
+  .hero-beans i:nth-child(1) { top: 18%; left: 16%; }
+  .hero-beans i:nth-child(2) { top: 28%; right: 14%; animation-delay: -2s; background: #21201c; }
+  .hero-beans i:nth-child(3) { bottom: 22%; left: 22%; animation-delay: -4s; }
+  .hero-beans i:nth-child(4) { top: 62%; right: 20%; animation-delay: -6s; background: #21201c; opacity: 0.22; }
+  .hero-beans i:nth-child(5) { top: 12%; left: 48%; animation-delay: -3s; width: 4px; height: 5px; }
+  .hero-beans i:nth-child(6) { bottom: 16%; right: 36%; animation-delay: -8s; }
+}
+
+@keyframes bean-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-ambient {
     display: none !important;
@@ -617,19 +698,80 @@ img {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(70%, 280px);
+  width: min(78%, 320px);
   aspect-ratio: 1;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  perspective: 800px;
+}
+
+.brand-orb__tilt {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  z-index: 1;
-  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+
+.brand-orb__orbit,
+.brand-orb__ticks,
+.brand-orb__ring,
+.brand-orb__glint,
+.steam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.brand-orb__orbit { animation: spin 42s linear infinite reverse; }
+
+.brand-orb__ticks {
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+  animation: spin 36s linear infinite reverse;
+}
+
+.brand-orb__glint {
+  inset: 6%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 74%, rgba(148, 92, 38, 0.05) 80%, rgba(148, 92, 38, 0.55) 86%, transparent 93%);
+  -webkit-mask: radial-gradient(circle, transparent 64%, #000 70%, #000 76%, transparent 82%);
+  mask: radial-gradient(circle, transparent 64%, #000 70%, #000 76%, transparent 82%);
+  animation: spin 11s linear infinite;
 }
 
 .brand-orb__ring {
-  position: absolute;
-  inset: 0;
-  /* Production hero: the ring orbits. Linear, because an eased loop stalls. */
   animation: spin 28s linear infinite;
+}
+
+.steam {
+  inset: auto 22% 54% 22%;
+  width: 56%;
+  height: 38%;
+  overflow: visible;
+}
+
+.steam path {
+  fill: none;
+  stroke: #21201c;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.28;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: steam-rise 7.5s ease-in-out infinite;
+}
+
+.steam path:nth-child(2) { animation-delay: -2.4s; }
+.steam path:nth-child(3) { animation-delay: -4.6s; }
+
+@keyframes steam-rise {
+  0% { transform: translateY(6px); opacity: 0; }
+  30% { opacity: 0.4; }
+  100% { transform: translateY(-16px); opacity: 0; }
 }
 
 .brand-orb__ring text {
@@ -775,6 +917,41 @@ img {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ash);
+}
+
+.brew-ticker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.85rem 0 0;
+  max-width: 28rem;
+  min-height: 1.6rem;
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brew-ticker__label { flex: none; color: var(--amber-ink); }
+
+.brew-ticker__window {
+  overflow: hidden;
+  flex: 1;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.brew-ticker__track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: brew-slide 22s linear infinite;
+}
+
+.brew-ticker__track span::before { content: "· "; color: var(--amber); }
+
+@keyframes brew-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .scroll-cue {
@@ -1995,6 +2172,13 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .brand-orb__ring,
+  .brand-orb__orbit,
+  .brand-orb__ticks,
+  .brand-orb__glint,
+  .steam path,
+  .hero__stage::before,
+  .hero-beans i,
+  .brew-ticker__track,
   .marquee__track,
   .hero__aurora,
   .scroll-cue span,
@@ -2003,6 +2187,12 @@ img {
     animation: none !important;
     transition: none !important;
   }
+
+  .steam path { opacity: 0.35; transform: none; }
+  .brew-ticker__window { overflow: visible; mask-image: none; }
+  .brew-ticker__track { flex-wrap: wrap; width: auto; }
+  .brew-ticker__track span:nth-child(n + 6) { display: none; }
+  .brand-orb__tilt { transform: none !important; }
 }
 
 .nav-brand picture,
@@ -2185,7 +2375,7 @@ img {
   }
 }
 
-@media (min-width: 1360px) {
+@media (min-width: 1400px) {
   .section-index {
     display: block;
     position: fixed;

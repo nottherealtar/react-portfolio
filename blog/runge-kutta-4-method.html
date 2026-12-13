@@ -22,8 +22,9 @@
   <link rel="stylesheet" href="/styles/paper-blog.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Seeing an RK4 step","description":"I wanted to see a Runge-Kutta step, rather than only reading the formula. Four slopes, then one move. The calculator is on this page.","url":"https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html","datePublished":"2024-12-01","author":{"@type":"Person","name":"Joshua Coetzer","url":"https://www.tarsonlinecafe.work/"},"mainEntityOfPage":"https://www.tarsonlinecafe.work/blog/runge-kutta-4-method.html","keywords":"Runge-Kutta, RK4, Numerical Methods","inLanguage":"en-ZA"}</script>
   <style>
-    .rk4-grid { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
-    @media (min-width: 960px) { .rk4-grid { grid-template-columns: 1.35fr 0.85fr; align-items: start; } }
+    .rk4-grid { display: grid; gap: 1.25rem; margin-top: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+    .rk4-grid > * { min-width: 0; }
+    @media (min-width: 960px) { .rk4-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); align-items: start; } }
     .rk4-panel { border: 1px solid #21201c; padding: 1.1rem; background: #fffef2; }
     .rk4-fields { display: grid; gap: 0.75rem; }
     .rk4-pair { display: grid; gap: 0.75rem; }

@@ -517,20 +517,87 @@ function Nav() {
   )
 }
 
+const brewing = [
+  'WeSolveYourProblem',
+  'Cafe survival',
+  'Tars Mega Tool',
+  'Discord presence',
+  'Red cogs',
+]
+
 function BrandOrb() {
   const reduce = useReducedMotion()
+  const tiltRef = useRef(null)
+
+  useEffect(() => {
+    if (reduce) return undefined
+    const tilt = tiltRef.current
+    if (!tilt) return undefined
+    const fine = window.matchMedia('(pointer: fine)').matches
+    const wide = window.matchMedia('(min-width: 760px)').matches
+    let frame = 0
+    const apply = (x, y) => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        tilt.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`
+      })
+    }
+    const onPointer = (event) => {
+      const stage = tilt.closest('.hero__stage')
+      if (!stage) return
+      const rect = stage.getBoundingClientRect()
+      const px = (event.clientX - rect.left) / rect.width - 0.5
+      const py = (event.clientY - rect.top) / rect.height - 0.5
+      apply(px * 10, -py * 8)
+    }
+    const onLeave = () => apply(0, 0)
+    const onOrient = (event) => {
+      if (event.gamma == null || event.beta == null) return
+      const x = Math.max(-7, Math.min(7, event.gamma / 7))
+      const y = Math.max(-7, Math.min(7, (event.beta - 45) / 10))
+      apply(x, -y)
+    }
+    const stage = tilt.closest('.hero__stage')
+    if (fine && stage) {
+      stage.addEventListener('pointermove', onPointer, { passive: true })
+      stage.addEventListener('pointerleave', onLeave)
+    } else if (wide) {
+      window.addEventListener('deviceorientation', onOrient, { passive: true })
+    }
+    return () => {
+      cancelAnimationFrame(frame)
+      stage?.removeEventListener('pointermove', onPointer)
+      stage?.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('deviceorientation', onOrient)
+    }
+  }, [reduce])
+
   return (
     <div className="brand-orb" aria-hidden="true">
-      <svg className="brand-orb__ring" viewBox="0 0 200 200" style={reduce ? { animation: 'none' } : undefined}>
-        <defs>
-          <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" />
-        </defs>
-        <text>
-          <textPath href="#circlePath">BREW · BUILD · SHIP · TARS ONLINE CAFE · EST 2020 · </textPath>
-        </text>
-      </svg>
-      <div className="brand-orb__core">
-        <MarkImage width={620} height={760} priority="orb" />
+      <div className="brand-orb__tilt" ref={tiltRef}>
+        <svg className="brand-orb__orbit" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="none" stroke="#21201c" strokeWidth="0.6" opacity="0.4" />
+        </svg>
+        <svg className="brand-orb__ticks" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#945c26" strokeWidth="1.25" strokeDasharray="1.2 7.4" />
+        </svg>
+        <div className="brand-orb__glint" />
+        <svg className="brand-orb__ring" viewBox="0 0 200 200" style={reduce ? { animation: 'none' } : undefined}>
+          <defs>
+            <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" />
+          </defs>
+          <text>
+            <textPath href="#circlePath">BREW · BUILD · SHIP · TARS ONLINE CAFE · EST 2020 · </textPath>
+          </text>
+        </svg>
+        <svg className="steam" viewBox="0 0 80 64">
+          <path d="M22 58 C22 36 8 34 18 14" />
+          <path d="M40 60 C44 34 26 30 40 10" />
+          <path d="M58 56 C62 38 74 32 56 16" />
+        </svg>
+        <div className="brand-orb__core">
+          <MarkImage width={620} height={760} priority="orb" />
+        </div>
       </div>
     </div>
   )
@@ -543,6 +610,9 @@ function Hero({ scrollProgress }) {
     <section id="hero" className="hero">
       <div className="hero__stage">
         <div className="ember-field ember-field--static" aria-hidden="true" />
+        <div className="hero-beans" aria-hidden="true">
+          <i /><i /><i /><i /><i /><i />
+        </div>
         {fieldReady ? (
           <Suspense fallback={null}>
             <EmberField scrollProgress={scrollProgress} />
@@ -572,6 +642,16 @@ function Hero({ scrollProgress }) {
         </div>
         <p className="hero__meta">
           {site.founder} · {site.location} · {site.tagline}
+        </p>
+        <p className="brew-ticker">
+          <span className="brew-ticker__label">Currently brewing</span>
+          <span className="brew-ticker__window">
+            <span className="brew-ticker__track">
+              {[...brewing, ...brewing].map((item, i) => (
+                <span key={`${item}-${i}`}>{item}</span>
+              ))}
+            </span>
+          </span>
         </p>
       </div>
 
@@ -1326,7 +1406,7 @@ export default function App() {
           io.unobserve(entry.target)
         })
       },
-      { threshold: 0.15 },
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     )
     document.querySelectorAll('.ledger-wait').forEach((node) => io.observe(node))
     return () => io.disconnect()

@@ -715,7 +715,7 @@ function Contact() {
                 <span>Tell me about it *</span>
                 <textarea name="message" rows={5} required placeholder="Describe the problem you’re trying to solve…" />
               </label>
-              <p className="contact-note">Mockup form — local-only for this redesign preview.</p>
+              <p className="contact-note">Mockup form. Local only for this redesign preview.</p>
               <button className="btn btn-primary" type="submit">
                 Send message
               </button>
@@ -747,7 +747,7 @@ function Footer() {
           </a>
           <a href={site.social.blog}>Blog</a>
         </div>
-        <p className="footer-copy">© 2020–2026 {site.brand}. All rights reserved.</p>
+        <p className="footer-copy">© 2020 to 2026 {site.brand}. All rights reserved.</p>
       </div>
     </footer>
   )

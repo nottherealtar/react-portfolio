@@ -1,6 +1,6 @@
-# Portfolio Overhaul Design — TarsOnlineCafe
+# Portfolio Overhaul Design: TarsOnlineCafe
 **Date:** 2026-02-22
-**Approach:** B — Full narrative overhaul
+**Approach:** B: Full narrative overhaul
 **Goal:** Convert tarsonlinecafe.work from a developer showcase into a business lead-generation site for bespoke automation & integration services.
 
 ---
@@ -10,18 +10,18 @@
 ### Before
 - Framed as: "Full Stack Developer & 3D Enthusiast"
 - Led with: React, Three.js, personal projects
-- Audience: unfocused — recruiters, hobbyists, developers
+- Audience: unfocused: recruiters, hobbyists, developers
 
 ### After
 - Framed as: Automation & Integration Specialist (Python, Azure, Freshworks)
-- Led with: business outcomes — what problems Josh solves and for whom
+- Led with: business outcomes: what problems Josh solves and for whom
 - Audience: companies and individuals needing bespoke process automation, CRM/FSM integrations, Azure Logic Apps, and API connectivity
 
 ### Services Offered (explicitly, on the page)
-1. **Process Automation** — Python-based tooling to eliminate manual workflows
-2. **Azure Logic Apps** — cloud-native, no-code/low-code workflow orchestration
-3. **Freshworks Integrations** — Freshdesk, Freshservice, Freshsales bespoke config and API integration
-4. **API & Custom Forms** — webhook systems, data routing, custom business forms with system-level integration
+1. **Process Automation**: Python-based tooling to eliminate manual workflows
+2. **Azure Logic Apps**: cloud-native, no-code/low-code workflow orchestration
+3. **Freshworks Integrations**: Freshdesk, Freshservice, Freshsales bespoke config and API integration
+4. **API & Custom Forms**: webhook systems, data routing, custom business forms with system-level integration
 
 ### What is NOT offered (not advertised)
 - Web design
@@ -35,13 +35,13 @@
 ### Section Order
 ```
 [Sticky Nav]
-[Hero]           — Value proposition + ambient 3D globe
-[Services]       — 4 core offerings, glassmorphism cards
-[Case Studies]   — Outcomes-first, journal aesthetic
-[How I Work]     — 3-step process timeline
-[Testimonials]   — LinkedIn recommendation(s)
-[Contact]        — Web3Forms, professional fields
-[Footer]         — Social, blog link, copyright
+[Hero]          : Value proposition + ambient 3D globe
+[Services]      : 4 core offerings, glassmorphism cards
+[Case Studies]  : Outcomes-first, journal aesthetic
+[How I Work]    : 3-step process timeline
+[Testimonials]  : LinkedIn recommendation(s)
+[Contact]       : Web3Forms, professional fields
+[Footer]        : Social, blog link, copyright
 ```
 
 ### Removed / Relocated
@@ -55,29 +55,29 @@
 ## 3. Visual Identity
 
 ### Brand
-Coffee-shop aesthetic is kept and amplified. TarsOnlineCafe is a differentiator — warm, human, memorable against sterile dev-shop competitors.
+Coffee-shop aesthetic is kept and amplified. TarsOnlineCafe is a differentiator: warm, human, memorable against sterile dev-shop competitors.
 
 ### Color Palette
 ```
-Deep Espresso   #1a1108   — darkest backgrounds, depth layers
-Dark Roast      #2d221b   — primary background
-Latte Brown     #a1866f   — secondary, card backgrounds, muted text
-Gold Crema      #c9a96e   — primary CTA, hover states, highlights
-Foam Cream      #f7efe2   — primary text, light surfaces
-Steamed Milk    #ede0cc   — secondary text, subtle contrast
+Deep Espresso   #1a1108  : darkest backgrounds, depth layers
+Dark Roast      #2d221b  : primary background
+Latte Brown     #a1866f  : secondary, card backgrounds, muted text
+Gold Crema      #c9a96e  : primary CTA, hover states, highlights
+Foam Cream      #f7efe2  : primary text, light surfaces
+Steamed Milk    #ede0cc  : secondary text, subtle contrast
 ```
 
 ### Typography
-- **Serif headline:** DM Serif Display (Google Fonts, display-swap) — hero headline and case study outcome titles
+- **Serif headline:** DM Serif Display (Google Fonts, display-swap): hero headline and case study outcome titles
 - **Body / UI:** Inter (already loaded)
 - **Terminal / code:** Courier New (already used)
 - Hierarchy: large serif for impact → inter for readability → monospace for tech credibility
 
 ### Coffee Visual Motifs
-- **Steam animations:** Pure CSS keyframe wisps (3 lines, staggered timing, opacity fade) — used in hero and on hover states
+- **Steam animations:** Pure CSS keyframe wisps (3 lines, staggered timing, opacity fade): used in hero and on hover states
 - **Coffee-stain rings:** SVG decorative circles (blurred, semi-transparent #a1866f stroke) behind icons in service cards
-- **Coffee-pour line:** SVG path with `stroke-dashoffset` animation on the "How I Work" timeline — the connector line draws itself downward as the section enters the viewport
-- **Grain/crema texture:** `::after` pseudo-element with `background-image: url("data:image/svg+xml...")` noise filter at ~3% opacity — adds depth to hero without extra HTTP requests
+- **Coffee-pour line:** SVG path with `stroke-dashoffset` animation on the "How I Work" timeline: the connector line draws itself downward as the section enters the viewport
+- **Grain/crema texture:** `::after` pseudo-element with `background-image: url("data:image/svg+xml...")` noise filter at ~3% opacity: adds depth to hero without extra HTTP requests
 - **Section transitions:** Subtle wave/pour SVG dividers between major sections (espresso flowing into latte color shift)
 
 ### Glassmorphism Treatment
@@ -97,7 +97,7 @@ border-radius: 16px;
 - **Frosted glass** (backdrop-blur + dark coffee background) after scrolling 80px
 - Logo: `☕ TarsOnlineCafe` (SVG coffee cup icon + wordmark)
 - Links: `Services` | `Work` | `Process` | `Contact`
-- CTA: `Let's Talk →` — pill button in Gold Crema `#c9a96e`, dark text
+- CTA: `Let's Talk →`: pill button in Gold Crema `#c9a96e`, dark text
 - **Mobile:** Hamburger → full-screen dark overlay, large centered links, slide-in from right
 - **Active state:** Latte underline that slides under the current section link (IntersectionObserver-driven)
 
@@ -106,15 +106,15 @@ border-radius: 16px;
 
 **Copy:**
 ```
-[headline — DM Serif Display, 56–72px]
+[headline: DM Serif Display, 56: 72px]
 I automate what slows
 your business down.
 
-[subhead — monospace, latte color]
+[subhead: monospace, latte color]
 ▸ Python  ▸ Azure Logic Apps  ▸ Freshworks
 ▸ API Integration  ▸ Custom Business Forms
 
-[body — Inter, 18px]
+[body: Inter, 18px]
 Bespoke automation and integration solutions
 for businesses that are ready to stop doing
 things manually.
@@ -136,8 +136,8 @@ things manually.
 | # | Title | Icon | Description | Tags |
 |---|---|---|---|---|
 | 1 | Process Automation | `fa-cogs` | Eliminate repetitive manual work with Python-powered tools tailored to your exact workflow | Python, Flask, FastAPI |
-| 2 | Azure Logic Apps | `fa-cloud` | Cloud-native workflow orchestration that connects your entire stack automatically — no custom server required | Azure, Logic Apps, REST |
-| 3 | Freshworks Integrations | `fa-headset` | Freshdesk, Freshservice, and Freshsales built to your exact process — custom automations, ticket logic, CRM flows | Freshworks, API, Webhooks |
+| 2 | Azure Logic Apps | `fa-cloud` | Cloud-native workflow orchestration that connects your entire stack automatically: no custom server required | Azure, Logic Apps, REST |
+| 3 | Freshworks Integrations | `fa-headset` | Freshdesk, Freshservice, and Freshsales built to your exact process: custom automations, ticket logic, CRM flows | Freshworks, API, Webhooks |
 | 4 | API & Custom Forms | `fa-plug` | Bespoke data capture, conditional routing logic, and system-level integration between any tools you use | Webhooks, REST, Forms |
 
 **Card hover state:**
@@ -151,18 +151,18 @@ things manually.
 
 **Primary cards (real/anonymized client work):**
 - Category tag chip (e.g., `FRESHWORKS INTEGRATION`)
-- Outcome headline in DM Serif Display — always a specific result
-- 3–4 sentence description (anonymized client, real problem and solution)
+- Outcome headline in DM Serif Display: always a specific result
+- 3: 4 sentence description (anonymized client, real problem and solution)
 - Tech stack chips
 - No "Learn More" link needed unless a full writeup exists
 
-**Secondary row — "Also Built":**
+**Secondary row: "Also Built":**
 - Smaller cards for Discord Bot Cogs, Tar-Copy, Interactive 3D Globe
 - Less visual weight, clearly differentiated as side projects
 - Tar-Copy gets a Live Demo link; Discord Bot gets GitHub link; Globe gets "See it above"
 
 **Content to populate (placeholder structure for Josh to fill in):**
-Josh has partial real work — at minimum 2 anonymized case study cards should be written before launch. If only 1 is ready, the section can launch with 1 card + the "Also Built" row and expand over time.
+Josh has partial real work: at minimum 2 anonymized case study cards should be written before launch. If only 1 is ready, the section can launch with 1 card + the "Also Built" row and expand over time.
 
 ### 4.5 How I Work
 **Header:** `"How it works"`
@@ -171,7 +171,7 @@ Josh has partial real work — at minimum 2 anonymized case study cards should b
 
 ```
 ☕  Step 1: Discovery
-    "We have a conversation about your problem —
+    "We have a conversation about your problem : 
      what it costs you today, what the ideal state
      looks like, and whether I'm the right fit.
      No commitment required."
@@ -187,10 +187,10 @@ Josh has partial real work — at minimum 2 anonymized case study cards should b
      iterations available as your needs evolve."
 ```
 
-**Timeline connector:** SVG vertical line with `stroke-dashoffset` scroll animation — the line "pours" downward as the section scrolls into view. Steps stagger in (opacity + translateX alternating left/right) as the line reaches each node.
+**Timeline connector:** SVG vertical line with `stroke-dashoffset` scroll animation: the line "pours" downward as the section scrolls into view. Steps stagger in (opacity + translateX alternating left/right) as the line reaches each node.
 
 ### 4.6 Testimonials
-- Existing Jason Simonis card — kept and restyled
+- Existing Jason Simonis card: kept and restyled
 - Large decorative `"` marks in latte color
 - Author avatar, name, title, company, LinkedIn connect button
 - Verification badge: `✓ Verified LinkedIn Recommendation`
@@ -209,21 +209,21 @@ Josh has partial real work — at minimum 2 anonymized case study cards should b
 **Fields:**
 | Field | Type | Required |
 |---|---|---|
-| `access_key` | hidden | yes — Web3Forms API key |
+| `access_key` | hidden | yes: Web3Forms API key |
 | `redirect` | hidden | `""` (prevent redirect, handle in JS) |
 | Name | text | yes |
 | Company | text | no |
 | Email | email | yes |
-| Project type | select | yes — `Automation / Azure Logic Apps / Freshworks / API Integration / Other` |
+| Project type | select | yes: `Automation / Azure Logic Apps / Freshworks / API Integration / Other` |
 | Tell me about it | textarea (5 rows) | yes |
 
 **Submit button:** `Send it ☕`
 
-**UI Feedback States (animated — all CSS + JS, no library):**
+**UI Feedback States (animated: all CSS + JS, no library):**
 
 | State | Visual | Duration |
 |---|---|---|
-| Default | Gold crema button, full opacity | — |
+| Default | Gold crema button, full opacity |: |
 | Loading | Button text → `"Brewing…"`, subtle pulse animation, disabled | During fetch |
 | Success | Button → `"Sent! ☕"` (green-tinted), form fades out, success card fades in with steam animation | 0.5s transition |
 | Error | Button → `"Try again"` (warm red tint), inline error message below field with shake animation | 0.3s shake |
@@ -231,7 +231,7 @@ Josh has partial real work — at minimum 2 anonymized case study cards should b
 **Success card:**
 ```
 ☕
-"Got it — I'll be back within 24 hours."
+"Got it: I'll be back within 24 hours."
 [Send another message]
 ```
 Steam wisps animate above the coffee cup icon.
@@ -270,12 +270,12 @@ All animations are CSS-first. GSAP is available but used only where CSS cannot a
 2. Create form named `My-Portfolio`, domain `www.tarsonlinecafe.work`
 3. Copy the Access Key (UUID format)
 4. In `index.html`, set `<input type="hidden" name="access_key" value="YOUR_KEY_HERE">`
-5. Form `action` attribute is not used — submission is handled via `fetch()` in JS
-6. No serverless function needed — the existing `/api/contact.js` can be deprecated
+5. Form `action` attribute is not used: submission is handled via `fetch()` in JS
+6. No serverless function needed: the existing `/api/contact.js` can be deprecated
 
 ### Form Fetch Handler (JS)
 ```js
-// Pseudo-code — full implementation in writing-plans phase
+// Pseudo-code: full implementation in writing-plans phase
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   setButtonState('loading');
@@ -312,8 +312,8 @@ form.addEventListener('submit', async (e) => {
 
 ## 8. Out of Scope (this overhaul)
 
-- Blog content refresh (new posts) — separate task after launch
-- Resume/CV PDF — Josh to provide, add as download link in nav CTA or hero
-- Dark/light theme toggle — keep existing, no changes
-- Tailwind build pipeline migration — deferred; CDN stays for now
-- React migration — not planned
+- Blog content refresh (new posts): separate task after launch
+- Resume/CV PDF: Josh to provide, add as download link in nav CTA or hero
+- Dark/light theme toggle: keep existing, no changes
+- Tailwind build pipeline migration: deferred; CDN stays for now
+- React migration: not planned

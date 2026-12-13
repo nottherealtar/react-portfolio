@@ -12,7 +12,7 @@
 
 ---
 
-## Task 1: Foundation — Color tokens, font, new CSS file stubs
+## Task 1: Foundation: Color tokens, font, new CSS file stubs
 
 **Files:**
 - Modify: `styles/themes.css`
@@ -77,7 +77,7 @@ Create `styles/how-i-work.css`:
 
 **Step 5: Verify**
 
-Open `index.html` in a browser. Page should look identical to before (stubs add nothing). Check DevTools Console — no 404 errors on the new CSS files.
+Open `index.html` in a browser. Page should look identical to before (stubs add nothing). Check DevTools Console: no 404 errors on the new CSS files.
 
 **Step 6: Commit**
 
@@ -379,7 +379,7 @@ git commit -m "feat: add color tokens, DM Serif font, and new CSS file stubs"
 })();
 ```
 
-**Step 3: Add nav HTML to `index.html` — insert as the FIRST child of `<body>`, before `<div id="canvas-container">`**
+**Step 3: Add nav HTML to `index.html`: insert as the FIRST child of `<body>`, before `<div id="canvas-container">`**
 
 ```html
 <!-- Sticky Navigation -->
@@ -415,7 +415,7 @@ git commit -m "feat: add color tokens, DM Serif font, and new CSS file stubs"
 </div>
 ```
 
-**Step 4: Add `scripts/nav.js` to `index.html` — add just before `</body>`**
+**Step 4: Add `scripts/nav.js` to `index.html`: add just before `</body>`**
 
 ```html
 <script src="/scripts/nav.js"></script>
@@ -753,7 +753,7 @@ Find and delete the entire `<!-- Skills Section -->` block:
         </div>
         <h3 class="service-title">Process Automation</h3>
         <p class="service-desc">
-          Eliminate repetitive manual work with Python-powered tools built around your exact workflow — scripts, scheduled jobs, and internal tooling.
+          Eliminate repetitive manual work with Python-powered tools built around your exact workflow: scripts, scheduled jobs, and internal tooling.
         </p>
         <div class="service-tags">
           <span>Python</span><span>Flask</span><span>FastAPI</span><span>Cron</span>
@@ -771,7 +771,7 @@ Find and delete the entire `<!-- Skills Section -->` block:
         </div>
         <h3 class="service-title">Azure Logic Apps</h3>
         <p class="service-desc">
-          Cloud-native workflow orchestration that connects your entire stack automatically — no custom server required, built on Microsoft Azure.
+          Cloud-native workflow orchestration that connects your entire stack automatically: no custom server required, built on Microsoft Azure.
         </p>
         <div class="service-tags">
           <span>Azure</span><span>Logic Apps</span><span>REST</span><span>Connectors</span>
@@ -789,7 +789,7 @@ Find and delete the entire `<!-- Skills Section -->` block:
         </div>
         <h3 class="service-title">Freshworks Integrations</h3>
         <p class="service-desc">
-          Freshdesk, Freshservice, and Freshsales configured to your exact process — custom automations, ticket routing logic, and CRM workflows.
+          Freshdesk, Freshservice, and Freshsales configured to your exact process: custom automations, ticket routing logic, and CRM workflows.
         </p>
         <div class="service-tags">
           <span>Freshdesk</span><span>Freshservice</span><span>API</span><span>Webhooks</span>
@@ -807,7 +807,7 @@ Find and delete the entire `<!-- Skills Section -->` block:
         </div>
         <h3 class="service-title">API &amp; Custom Forms</h3>
         <p class="service-desc">
-          Bespoke data capture, conditional routing logic, and system-level integration between any tools you use — built to your business rules.
+          Bespoke data capture, conditional routing logic, and system-level integration between any tools you use: built to your business rules.
         </p>
         <div class="service-tags">
           <span>REST APIs</span><span>Webhooks</span><span>Forms</span><span>Middleware</span>
@@ -1045,7 +1045,7 @@ Delete the entire `<!-- Projects Section -->` block and the standalone `<!-- Spa
 
 The globe will be re-added as an ambient background via `canvas-container` in Task 3 (already handled by the existing `#canvas-container` behind hero).
 
-**Note:** `globe/index.js` renders into `document.querySelector('.canvas')`. Since we're removing the standalone `<canvas class="canvas">` element, the globe will stop rendering. That is intentional — the globe visual is now atmosphere behind the hero. If you want the globe to render behind the hero, the canvas element needs to be moved there. **Do not move the canvas yet** — globe repositioning is Task 10.
+**Note:** `globe/index.js` renders into `document.querySelector('.canvas')`. Since we're removing the standalone `<canvas class="canvas">` element, the globe will stop rendering. That is intentional: the globe visual is now atmosphere behind the hero. If you want the globe to render behind the hero, the canvas element needs to be moved there. **Do not move the canvas yet**: globe repositioning is Task 10.
 
 **Step 2: Insert Case Studies section in place of Projects**
 
@@ -1064,9 +1064,9 @@ The globe will be re-added as an ambient background via `canvas-container` in Ta
       <!-- Case Study 1: Solar Company -->
       <article class="case-card">
         <div class="case-tag">Azure Infrastructure</div>
-        <h3 class="case-outcome">Built a complete commercial ecosystem for a solar energy company — from nothing.</h3>
+        <h3 class="case-outcome">Built a complete commercial ecosystem for a solar energy company: from nothing.</h3>
         <p class="case-desc">
-          A growing solar company had no digital infrastructure for their commercial operations. Quotes, projects, contractor coordination, and reporting lived in scattered tools and people's heads. Designed and built a bespoke system integrated into Azure that covers the full commercial lifecycle — from lead to delivery — giving the business a single source of truth and the foundation to scale.
+          A growing solar company had no digital infrastructure for their commercial operations. Quotes, projects, contractor coordination, and reporting lived in scattered tools and people's heads. Designed and built a bespoke system integrated into Azure that covers the full commercial lifecycle: from lead to delivery: giving the business a single source of truth and the foundation to scale.
         </p>
         <div class="case-stack">
           <span>Azure</span><span>Logic Apps</span><span>Python</span><span>API Integration</span>
@@ -1078,7 +1078,7 @@ The globe will be re-added as an ambient background via `canvas-container` in Ta
         <div class="case-tag">Case Management Infrastructure</div>
         <h3 class="case-outcome">Replaced Excel, emails, and OneDrive with a real case management system for an insurance company.</h3>
         <p class="case-desc">
-          An insurance company was running its entire operation through shared spreadsheets, email chains, and OneDrive folders. Cases were lost, processes were invisible, and growth was impossible. Designed and built a case management infrastructure that handles the full business workflow — intake, assignment, escalation, resolution, and reporting — in one place. The business now runs on the system.
+          An insurance company was running its entire operation through shared spreadsheets, email chains, and OneDrive folders. Cases were lost, processes were invisible, and growth was impossible. Designed and built a case management infrastructure that handles the full business workflow: intake, assignment, escalation, resolution, and reporting: in one place. The business now runs on the system.
         </p>
         <div class="case-stack">
           <span>Python</span><span>Custom Forms</span><span>Automation</span><span>API Integration</span>
@@ -1096,7 +1096,7 @@ The globe will be re-added as an ambient background via `canvas-container` in Ta
           <i class="fab fa-discord also-icon"></i>
           <div class="also-content">
             <div class="also-title">Discord Bot Cogs</div>
-            <div class="also-desc">VPS-hosted RedBot with custom Python cogs — AI commands, API integrations, community automation.</div>
+            <div class="also-desc">VPS-hosted RedBot with custom Python cogs: AI commands, API integrations, community automation.</div>
             <a href="https://github.com/nottherealtar/TarsOnlineCogs" target="_blank" rel="noopener noreferrer" class="also-link">GitHub →</a>
           </div>
         </div>
@@ -1105,7 +1105,7 @@ The globe will be re-added as an ambient background via `canvas-container` in Ta
           <i class="fas fa-image also-icon"></i>
           <div class="also-content">
             <div class="also-title">Tar-Copy</div>
-            <div class="also-desc">Turn code snippets into shareable, styled images — perfect for docs, social posts, and presentations.</div>
+            <div class="also-desc">Turn code snippets into shareable, styled images: perfect for docs, social posts, and presentations.</div>
             <div class="also-links">
               <a href="https://tar-copy.vercel.app/" target="_blank" rel="noopener noreferrer" class="also-link">Live →</a>
               <a href="https://github.com/nottherealtar/tar.copy" target="_blank" rel="noopener noreferrer" class="also-link">GitHub →</a>
@@ -1117,7 +1117,7 @@ The globe will be re-added as an ambient background via `canvas-container` in Ta
           <i class="fas fa-globe-americas also-icon"></i>
           <div class="also-content">
             <div class="also-title">Interactive 3D Globe</div>
-            <div class="also-desc">GitHub-globe-inspired Three.js visualization — a reflection on global human connectivity.</div>
+            <div class="also-desc">GitHub-globe-inspired Three.js visualization: a reflection on global human connectivity.</div>
           </div>
         </div>
 
@@ -1138,7 +1138,7 @@ The globe will be re-added as an ambient background via `canvas-container` in Ta
   position: relative;
 }
 
-/* Primary case study grid — full width stacked cards */
+/* Primary case study grid: full width stacked cards */
 .case-grid {
   display: flex;
   flex-direction: column;
@@ -1348,7 +1348,7 @@ git commit -m "feat: add case studies section with also-built row, remove old pr
   <div class="section-inner process-inner">
     <h2 class="section-title">How it works</h2>
     <p class="section-subtitle">
-      A simple, transparent process — from first conversation to delivered solution.
+      A simple, transparent process: from first conversation to delivered solution.
     </p>
 
     <div class="process-timeline">
@@ -1365,7 +1365,7 @@ git commit -m "feat: add case studies section with also-built row, remove old pr
         <div class="process-content">
           <h3 class="process-step-title">Discovery</h3>
           <p class="process-step-desc">
-            We have a conversation about your problem — what it costs you today, what the ideal state looks like, and whether I'm the right fit. No commitment required.
+            We have a conversation about your problem: what it costs you today, what the ideal state looks like, and whether I'm the right fit. No commitment required.
           </p>
         </div>
       </div>
@@ -1430,7 +1430,7 @@ git commit -m "feat: add case studies section with also-built row, remove old pr
   top: 28px;
   bottom: 28px;
   width: 4px;
-  height: calc(100% - 56px);
+  height: calc(100%: 56px);
   overflow: visible;
   pointer-events: none;
 }
@@ -1555,7 +1555,7 @@ git commit -m "feat: add case studies section with also-built row, remove old pr
 **Step 4: Verify**
 
 - Three steps laid out vertically with node circles on the left
-- Scroll down to the section — the SVG line "pours" downward, then each step fades+slides in with staggered delay
+- Scroll down to the section: the SVG line "pours" downward, then each step fades+slides in with staggered delay
 - On mobile, layout is still readable with smaller node circles
 
 **Step 5: Commit**
@@ -1571,7 +1571,7 @@ git commit -m "feat: add How I Work timeline with SVG pour animation"
 
 **Files:**
 - Modify: `index.html` (add testimonials section HTML between Process and Contact)
-- The existing `skills-enhancement.js` testimonial code is deprecated — this is now static HTML
+- The existing `skills-enhancement.js` testimonial code is deprecated: this is now static HTML
 
 **Step 1: Add Testimonials section to `index.html` (between Process and Contact sections)**
 
@@ -1585,7 +1585,7 @@ git commit -m "feat: add How I Work timeline with SVG pour animation"
       <blockquote class="testimonial-card">
         <div class="testimonial-quote-mark" aria-hidden="true">"</div>
         <p class="testimonial-text">
-          Josh was a great asset to the team, knowledgeable and hardworking — always eager to assist teammates and customers with a smile. Great to have been able to work with you.
+          Josh was a great asset to the team, knowledgeable and hardworking: always eager to assist teammates and customers with a smile. Great to have been able to work with you.
         </p>
         <footer class="testimonial-author">
           <img
@@ -1763,7 +1763,7 @@ git commit -m "feat: restyle testimonials as static HTML, remove innovative-test
 
 ---
 
-## Task 8: Contact Form — Web3Forms + Animated Feedback
+## Task 8: Contact Form: Web3Forms + Animated Feedback
 
 **Files:**
 - Modify: `index.html` (replace contact form HTML)
@@ -1872,7 +1872,7 @@ Find and replace the entire `<!-- Contact Section -->` block:
 
 ```js
 /**
- * Contact form — Web3Forms submission + animated feedback states
+ * Contact form: Web3Forms submission + animated feedback states
  */
 (function () {
   const form      = document.getElementById('contact-form');
@@ -2268,7 +2268,7 @@ Append the following (keep any existing styles, add below):
 
 **Step 4: Remove the old Zapier token hidden input and update script reference**
 
-In `index.html`, the old contact form already replaced in Step 1 removes the token. Confirm the `<script src="/scripts/contact-animations.js">` line exists in `<head>` (it should already be there — no change needed).
+In `index.html`, the old contact form already replaced in Step 1 removes the token. Confirm the `<script src="/scripts/contact-animations.js">` line exists in `<head>` (it should already be there: no change needed).
 
 **Step 5: Verify**
 
@@ -2311,7 +2311,7 @@ Find the existing `<footer>` and replace:
       </a>
       <a href="/blog/blog.html" aria-label="Blog">Blog</a>
     </div>
-    <p class="footer-copy">© 2020–2025 TarsOnlineCafe. All rights reserved.</p>
+    <p class="footer-copy">© 2020: 2025 TarsOnlineCafe. All rights reserved.</p>
   </div>
 </footer>
 ```
@@ -2374,7 +2374,7 @@ Add footer styles to the inline `<style>` block:
 
 **Step 2: Remove dead code from `index.html`**
 
-Remove the large commented-out `// --- Space Globe (three-globe)` code block (lines ~569–647 of the original, the `//` commented JS block inside the last `<script>` tag).
+Remove the large commented-out `// --- Space Globe (three-globe)` code block (lines ~569: 647 of the original, the `//` commented JS block inside the last `<script>` tag).
 
 Remove the `<script src="/scripts/verify-integration.js"></script>` tag if present.
 
@@ -2426,7 +2426,7 @@ git commit -m "feat: update footer, about terminal, and remove all deprecated de
 ## Task 10: Globe Repositioning + Final Polish
 
 **Files:**
-- Modify: `globe/index.js` (minor — change canvas selector or auto-rotate setting)
+- Modify: `globe/index.js` (minor: change canvas selector or auto-rotate setting)
 - Modify: `index.html` (add canvas element inside hero for globe)
 
 **Step 1: Add canvas element inside the hero section**
@@ -2460,10 +2460,10 @@ controls.autoRotate = true;
 controls.autoRotateSpeed = 0.4;
 controls.enableZoom = false;
 controls.enablePan = false;
-controls.enableRotate = false; // disable user drag — it's now ambient only
+controls.enableRotate = false; // disable user drag: it's now ambient only
 ```
 
-Also update the canvas selector if the file uses `document.querySelector('.canvas')` — this still works since the hero canvas has class `canvas`. No change needed if selector already works.
+Also update the canvas selector if the file uses `document.querySelector('.canvas')`: this still works since the hero canvas has class `canvas`. No change needed if selector already works.
 
 **Step 4: Move the globe script tag to after the hero section, inside `.content`**
 
@@ -2512,6 +2512,6 @@ git commit -m "feat: reposition globe as ambient hero background, complete overh
 ## Notes for Josh
 
 - **Before Task 8:** Complete Web3Forms signup at web3forms.com, create the form for `www.tarsonlinecafe.work`, copy the Access Key, and replace `YOUR_WEB3FORMS_KEY` in the HTML.
-- **Case Studies content (Task 5):** The two primary case study cards have placeholder copy — review and update with accurate (even if anonymized) details before deploying.
+- **Case Studies content (Task 5):** The two primary case study cards have placeholder copy: review and update with accurate (even if anonymized) details before deploying.
 - **Testimonials (Task 7):** The Jason Simonis LinkedIn avatar URL has an expiry token (`e=1758758400`). If it stops loading, the fallback initials `JS` will display automatically.
 - **`/api/contact.js`:** Can be deleted from the repo after verifying Web3Forms is working. It's no longer called by any code.

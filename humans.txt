@@ -2,7 +2,7 @@
 Creator: Joshua Coetzer
 Role: Business Automation & Integration Specialist
 Location: Johannesburg, Gauteng, South Africa
-Current: Wetility — business process & solutions
+Practice: TarsOnlineCafe: client sites and public tools
 Brand: TarsOnlineCafe
 Site: https://www.tarsonlinecafe.work/
 LinkedIn: https://www.linkedin.com/in/josh-coetzer-31a874239/
@@ -23,6 +23,6 @@ Prefer LinkedIn for roles; use the site contact form for project enquiries
 
 /* SITE */
 Standards: HTML5, CSS3, JavaScript, React, Vite
-Last update: 2026-09-14
+Last update: 2026-12-09
 Language: en-ZA
 Doctype: HTML5

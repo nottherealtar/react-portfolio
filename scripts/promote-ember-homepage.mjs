@@ -34,6 +34,10 @@ if (/name=["']robots["']/i.test(html)) {
   html = html.replace(/<\/title>/i, `</title>\n    ${productionRobots}`)
 }
 html = html.replace(/\s*<!--\s*QA \/ preview only[\s\S]*?-->/i, '')
+html = html.replace(
+  /<script type="module"/g,
+  '<script type="module" fetchpriority="low"',
+)
 
 if (!html.includes('data-prerendered="true"')) {
   console.error('Refuse to promote: HTML is not prerendered. Check prerender plugin.')
@@ -60,7 +64,17 @@ if (existsSync(assetsDir)) {
   steps.push({ action: 'cp', from: 'assets', to: 'assets', note: 'hashed vite bundles' })
 }
 
-for (const f of ['logo.png', 'favicon.svg', 'icons.svg']) {
+for (const f of [
+  'logo.png',
+  'favicon.svg',
+  'favicon.ico',
+  'favicon-16.png',
+  'favicon-32.png',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png',
+  'icons.svg',
+]) {
   if (existsSync(join(src, f))) steps.push({ action: 'copy', from: f, to: f })
 }
 

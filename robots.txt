@@ -34,7 +34,7 @@ Disallow: /test-lazy-loading.html
 Disallow: /test-integration.html
 Disallow: /test-performance-monitoring.html
 
-# AI / answer-engine crawlers — welcome for discovery and citations
+# AI / answer-engine crawlers: welcome for discovery and citations
 User-agent: GPTBot
 Allow: /
 

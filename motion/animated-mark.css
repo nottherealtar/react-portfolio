@@ -1,0 +1,37 @@
+/* AnimatedMark styles — import once. Paper-system motion tokens (MOTION.md). */
+:root {
+  --toc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --toc-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --toc-reveal: 1100ms;
+}
+
+.toc-mark { display: inline-block; overflow: visible; }
+.toc-mark__art { transform-box: fill-box; transform-origin: 50% 60%; }
+
+/* Reveal on load: one-shot, bottom-to-top wipe with a fade-in. Slow, no overshoot, no bounce. */
+.toc-mark--reveal .toc-mark__art {
+  animation: toc-mark-reveal var(--toc-reveal) var(--toc-ease-out) var(--toc-delay, 0ms) both;
+}
+@keyframes toc-mark-reveal {
+  from { opacity: 0; clip-path: inset(100% 0 0 0); transform: scale(0.985); }
+  35%  { opacity: 1; }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+
+/* Optional idle breathe: barely-there, 9 s cycle. Use on at most one element per view. */
+.toc-mark--breathe .toc-mark__art {
+  animation:
+    toc-mark-reveal var(--toc-reveal) var(--toc-ease-out) var(--toc-delay, 0ms) both,
+    toc-mark-breathe 9s var(--toc-ease-inout) calc(var(--toc-delay, 0ms) + var(--toc-reveal)) infinite;
+}
+.toc-mark:not(.toc-mark--reveal).toc-mark--breathe .toc-mark__art {
+  animation: toc-mark-breathe 9s var(--toc-ease-inout) infinite;
+}
+@keyframes toc-mark-breathe {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: 0.9; transform: scale(1.012); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-mark .toc-mark__art { animation: none !important; transform: none !important; opacity: 1 !important; clip-path: none !important; }
+}

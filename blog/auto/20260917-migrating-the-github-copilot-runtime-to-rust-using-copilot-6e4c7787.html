@@ -1,98 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Migrating the GitHub Copilot runtime to Rust, using Copilot | TarsOnlineCafe</title>
-  <meta name="description" content="It was originally written in TypeScript on Node.js and the V8 JavaScript engine for what is now the GitHub Copilot cloud agent (CCA), and the runtime stayed…">
-  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260917-migrating-the-github-copilot-runtime-to-rust-using-copilot-6e4c7787.html">
-  <link rel="alternate" type="application/rss+xml" title="TarsOnlineCafe Blog RSS" href="https://www.tarsonlinecafe.work/blog/rss.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="author" content="Joshua Coetzer">
-  <meta name="theme-color" content="#050403">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="TarsOnlineCafe">
-  <meta property="og:locale" content="en_ZA">
-  <meta property="og:title" content="Migrating the GitHub Copilot runtime to Rust, using Copilot">
-  <meta property="og:description" content="It was originally written in TypeScript on Node.js and the V8 JavaScript engine for what is now the GitHub Copilot cloud agent (CCA), and the runtime stayed…">
-  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/auto/20260917-migrating-the-github-copilot-runtime-to-rust-using-copilot-6e4c7787.html">
-  <meta property="article:published_time" content="2026-09-17T12:00:00.000Z">
-  <meta property="article:author" content="Joshua Coetzer">
-  <meta property="article:section" content="Developer Platform">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Migrating the GitHub Copilot runtime to Rust, using Copilot">
-  <meta name="twitter:description" content="It was originally written in TypeScript on Node.js and the V8 JavaScript engine for what is now the GitHub Copilot cloud agent (CCA), and the runtime stayed…">
-  <meta property="og:image" content="https://github.blog/wp-content/uploads/2026/09/architecture-before-after.svg?resize=1024,512">
-  <meta property="og:image:alt" content="Migrating the GitHub Copilot runtime to Rust, using Copilot">
-  <meta name="twitter:image" content="https://github.blog/wp-content/uploads/2026/09/architecture-before-after.svg?resize=1024,512">
+  <meta name="description" content="It was originally written in TypeScript on Node.js and the V8 JavaScript engine for what is now the GitHub Copilot cloud agent (CCA), and the runtime stayed…" />
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20260917-migrating-the-github-copilot-runtime-to-rust-using-copilot-6e4c7787.html" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="author" content="Joshua Coetzer" />
+  <meta name="theme-color" content="#fffef2" />
+  <meta property="og:title" content="Migrating the GitHub Copilot runtime to Rust, using Copilot | TarsOnlineCafe" />
+  <meta property="og:description" content="It was originally written in TypeScript on Node.js and the V8 JavaScript engine for what is now the GitHub Copilot cloud agent (CCA), and the runtime stayed…" />
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/auto/20260917-migrating-the-github-copilot-runtime-to-rust-using-copilot-6e4c7787.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TarsOnlineCafe" />
+  <meta property="og:locale" content="en_ZA" />
   <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Migrating the GitHub Copilot runtime to Rust, using Copilot", "description": "It was originally written in TypeScript on Node.js and the V8 JavaScript engine for what is now the GitHub Copilot cloud agent (CCA), and the runtime stayed…", "datePublished": "2026-09-17T12:00:00.000Z", "dateModified": "2026-09-17T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Person", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/logo.png"}}, "image": "https://github.blog/wp-content/uploads/2026/09/architecture-before-after.svg?resize=1024,512", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20260917-migrating-the-github-copilot-runtime-to-rust-using-copilot-6e4c7787.html"}, "isBasedOn": "https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/", "wordCount": 2012}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="/logo.png" type="image/png">
-  <link rel="apple-touch-icon" href="/logo.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/styles/themes.css">
-  <link rel="stylesheet" href="/styles/site-atmosphere.css">
-  <link rel="stylesheet" href="/styles/nav.css">
-  <link rel="stylesheet" href="/styles/ember-blog.css">
-  <style>
-    /* Article body rhythm — visual chrome is ember-blog.css */
-    .section-intro {
-      font-size: 0.92rem;
-      color: rgba(245, 238, 229, 0.72);
-      margin: -0.35rem 0 1.1rem;
-      line-height: 1.55;
-    }
-    .img-disclaimer {
-      font-size: 0.82rem;
-      color: rgba(245, 238, 229, 0.65);
-      margin: -0.25rem 0 0.85rem;
-    }
-    .figure-grid {
-      display: grid;
-      gap: 1rem;
-      margin-bottom: 0.5rem;
-    }
-  </style>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/inter.css" />
+  <link rel="stylesheet" href="/styles/paper-blog.css" />
 </head>
 <body>
-  <div class="site-atmosphere" aria-hidden="true">
-    <div class="site-atmosphere__glow site-atmosphere__glow--1"></div>
-    <div class="site-atmosphere__glow site-atmosphere__glow--2"></div>
-    <div class="site-atmosphere__glow site-atmosphere__glow--3"></div>
-    <div class="site-atmosphere__grain"></div>
-  </div>
-  <div id="canvas-container"></div>
-  <nav class="site-nav scrolled" role="navigation" aria-label="Main navigation">
-    <a href="/" class="nav-logo" aria-label="TarsOnlineCafe home">
-      <img class="nav-logo-mark" src="/67793100.png" alt="" width="28" height="28" decoding="async" />
-      <span>TarsOnlineCafe</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="/">Portfolio</a></li>
-      <li><a href="/blog/blog.html" class="active">Blog</a></li>
-    </ul>
-    <a href="/#contact" class="nav-cta">Let's Talk →</a>
-    <button type="button" class="nav-hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
-
-  <div class="nav-mobile-overlay" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-    <a href="/">Portfolio</a>
-    <a href="/blog/blog.html">Blog</a>
-    <a href="/#contact" class="nav-mobile-cta">Let's Talk →</a>
-  </div>
-
-  <div class="page-bg">
-    <main class="wrap">
-      <article class="article-shell">
-        <div class="eyebrow">Automation brief</div>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
+    <nav aria-label="Site">
+      <a href="/">Portfolio</a>
+      <a href="/blog/blog.html" aria-current="page">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="content" class="sheet">
+    <article>
+<div class="kicker">Automation brief</div>
         <div class="meta">
           <span class="pill">Developer Platform</span>
           <span class="pill">~4 min read</span>
@@ -100,7 +46,7 @@
           <span>GitHub Blog</span>
         </div>
         <h1>Migrating the GitHub Copilot runtime to Rust, using Copilot</h1>
-        <p class="lede">It was originally written in TypeScript on Node.js and the V8 JavaScript engine for what is now the GitHub Copilot cloud agent (CCA), and the runtime stayed on that stack as the runtime and its capabilities grew rapidly. The architecture of the CLI and its runtime also contributed to challenges here. And it meant forced out-of-process communication just to make function calls.</p>
+        <p class="dek">It was originally written in TypeScript on Node.js and the V8 JavaScript engine for what is now the GitHub Copilot cloud agent (CCA), and the runtime stayed on that stack as the runtime and its capabilities grew rapidly. The architecture of the CLI and its runtime also contributed to challenges here. And it meant forced out-of-process communication just to make function calls.</p>
 
         <h2>Key details from the source</h2>
         <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
@@ -135,15 +81,16 @@
         </ul>
 
         <div class="source-row">
-          <strong style="color: var(--copper, #d4894a); font-weight: 600;">Primary source</strong><br />
-          <a href="https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/" target="_blank" rel="noopener noreferrer">GitHub Blog — original article</a>
+          <strong>Primary source</strong><br />
+          <a href="https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/" target="_blank" rel="noopener noreferrer">GitHub Blog: original article</a>
         </div>
 
-        <a class="back" href="/blog/blog.html">← Back to journal</a>
-      </article>
-    </main>
-  </div>
-  <script defer src="/scripts/site-atmosphere.js"></script>
-  <script defer src="/scripts/nav.js"></script>
+        <p class="actions"><a href="/blog/blog.html">Back to blog</a></p>
+    </article>
+  </main>
+  <footer class="foot">
+    <p>TarsOnlineCafe · Joshua Coetzer · Johannesburg</p>
+    <p><a href="/">Portfolio</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://github.com/nottherealtar">GitHub</a></p>
+  </footer>
 </body>
 </html>

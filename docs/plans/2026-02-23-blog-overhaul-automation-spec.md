@@ -102,11 +102,11 @@ Tie-breaker order:
 
 ### Conversion
 - Convert selected source into:
-  - SEO-safe title
-  - concise summary
-  - “Why this matters” section
-  - “Operational takeaways” bullets
-  - source attribution block
+ : SEO-safe title
+ : concise summary
+ : “Why this matters” section
+ : “Operational takeaways” bullets
+ : source attribution block
 
 ---
 
@@ -161,9 +161,9 @@ GitHub Action logs remain the primary runtime audit trail.
 - Keep coffee visual language consistent with main site.
 - Improve list-card hierarchy for readability.
 - Add metadata for automated insights:
-  - “Automated Insight” pill
-  - source attribution link
-  - published date
+ : “Automated Insight” pill
+ : source attribution link
+ : published date
 
 ---
 
@@ -195,5 +195,5 @@ GitHub Action logs remain the primary runtime audit trail.
 
 - Add/remove feeds only through `sources.json`.
 - Tune keyword relevance weights in script constants.
-- Keep workflow schedule conservative (1–2 runs/day) to reduce noise.
+- Keep workflow schedule conservative (1: 2 runs/day) to reduce noise.
 - Rotate or replace translation endpoint via environment variable if needed.

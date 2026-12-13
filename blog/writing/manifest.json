@@ -1,0 +1,65 @@
+[
+  {
+    "title": "This site, in my own words",
+    "date": "2026-12-09",
+    "category": "portfolio, web",
+    "summary": "Cream paper, one amber accent, and a homepage I publish myself. The logo spins. The 3D bit waits.",
+    "link": "building-this-portfolio.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "The one site you can open today",
+    "date": "2026-12-08",
+    "category": "work, web",
+    "summary": "solvemyproblem.co.za. A Cape Town marketing site I already talk about on the homepage. Jacques likes it. I reply within 24 hours.",
+    "link": "a-live-client-site.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "Tools I've put on GitHub",
+    "date": "2026-12-07",
+    "category": "tools, github",
+    "summary": "A short list of my own public repos. Still a draft. I want to check each line before this is indexed.",
+    "link": "public-tools.html",
+    "draft": true,
+    "automated": false
+  },
+  {
+    "title": "Tars Mega Tool",
+    "date": "2026-12-06",
+    "category": "tools, python",
+    "summary": "A Windows console I wrote in Python, for the boring machine chores I didn't want to do by hand.",
+    "link": "tars-mega-tool.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "A small window for my Discord status",
+    "date": "2026-12-05",
+    "category": "tools, discord",
+    "summary": "I didn't want to edit code every time I changed my Discord status, so I made a little Python window for it.",
+    "link": "discord-rich-presence.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "Cogs for my Red bot",
+    "date": "2026-12-04",
+    "category": "discord, tools",
+    "summary": "Cafe games and a few community tools for Red DiscordBot. One repo add, then load tarscafe.",
+    "link": "tarsonline-cogs.html",
+    "draft": false,
+    "automated": false
+  },
+  {
+    "title": "Cafe survival, Java and Bedrock",
+    "date": "2026-12-03",
+    "category": "minecraft, servers",
+    "summary": "My own survival server. Crossplay works. Bedrock chat stays off on purpose, and Bedrock 26.60 took the door off in December 2026.",
+    "link": "cafe-survival-crossplay.html",
+    "draft": false,
+    "automated": false
+  }
+]

@@ -5,56 +5,56 @@
     <link>https://www.tarsonlinecafe.work/blog/blog.html</link>
     <description>Notes from Joshua Coetzer on TarsOnlineCafe: the portfolio, public client work, and tools he publishes.</description>
     <language>en-za</language>
-    <lastBuildDate>Wed, 09 Dec 2026 16:17:17 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 08:03:40 +0000</lastBuildDate>
     <atom:link href="https://www.tarsonlinecafe.work/blog/rss.xml" rel="self" type="application/rss+xml" />
     <image><url>https://www.tarsonlinecafe.work/og-share.png</url><title>TarsOnlineCafe Blog</title><link>https://www.tarsonlinecafe.work/blog/blog.html</link></image>
     <item>
-      <title>Building this portfolio on paper</title>
+      <title>This site, in my own words</title>
       <link>https://www.tarsonlinecafe.work/blog/building-this-portfolio.html</link>
       <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/building-this-portfolio.html</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <category>portfolio, web</category>
-      <description>How the TarsOnlineCafe homepage is built in this repository. Vite, a prerendered React page, and the paper palette already written down in DESIGN.md.</description>
+      <description>Cream paper, one amber accent, and a homepage I publish myself. The logo spins. The 3D bit waits.</description>
     </item>
     <item>
-      <title>A client site that is already live</title>
+      <title>The one site you can open today</title>
       <link>https://www.tarsonlinecafe.work/blog/a-live-client-site.html</link>
       <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/a-live-client-site.html</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>work, web</category>
-      <description>What the homepage already says about WeSolveYourProblem, the Cape Town site at solvemyproblem.co.za. Nothing here is new beyond that public page.</description>
+      <description>solvemyproblem.co.za. A Cape Town marketing site I already talk about on the homepage. Jacques likes it. I reply within 24 hours.</description>
     </item>
     <item>
-      <title>Tars Mega Tool, a Python console utility</title>
+      <title>Tars Mega Tool</title>
       <link>https://www.tarsonlinecafe.work/blog/tars-mega-tool.html</link>
       <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/tars-mega-tool.html</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
       <category>tools, python</category>
-      <description>What the public Tars-Mega-Tool repository actually says it is. A Python console utility, with the feature list taken from that README.</description>
+      <description>A Windows console I wrote in Python, for the boring machine chores I didn't want to do by hand.</description>
     </item>
     <item>
-      <title>A small Discord rich presence window</title>
+      <title>A small window for my Discord status</title>
       <link>https://www.tarsonlinecafe.work/blog/discord-rich-presence.html</link>
       <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/discord-rich-presence.html</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
       <category>tools, discord</category>
-      <description>TarsActivity is a public Python window for setting a custom Discord rich presence, using pypresence and tkinter. The features below are the ones named in its README.</description>
+      <description>I didn't want to edit code every time I changed my Discord status, so I made a little Python window for it.</description>
     </item>
     <item>
-      <title>Cogs for a Red Discord bot</title>
+      <title>Cogs for my Red bot</title>
       <link>https://www.tarsonlinecafe.work/blog/tarsonline-cogs.html</link>
       <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/tarsonline-cogs.html</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <category>discord, tools</category>
-      <description>TarsOnlineCogs is a public set of Red DiscordBot cogs. This note only repeats the install lines and cog names published in that repository.</description>
+      <description>Cafe games and a few community tools for Red DiscordBot. One repo add, then load tarscafe.</description>
     </item>
     <item>
-      <title>What I learned running cafe survival for Java and Bedrock</title>
+      <title>Cafe survival, Java and Bedrock</title>
       <link>https://www.tarsonlinecafe.work/blog/cafe-survival-crossplay.html</link>
       <guid isPermaLink="true">https://www.tarsonlinecafe.work/blog/cafe-survival-crossplay.html</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <category>minecraft, servers</category>
-      <description>Lessons from the TarsOnlineCafe survival server: Paper, a custom items plugin, Geyser and Floodgate crossplay, and the Bedrock 26.60 join break in December 2026.</description>
+      <description>My own survival server. Crossplay works. Bedrock chat stays off on purpose, and Bedrock 26.60 took the door off in December 2026.</description>
     </item>
     <item>
       <title>Runge-Kutta 4 Method Explorer</title>

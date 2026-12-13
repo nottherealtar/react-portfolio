@@ -1,6 +1,38 @@
 {
   "posts": [
     {
+      "title": "Crimson Desert's latest update lets you hire 100 Greymanes and finally fills your wedding with guests",
+      "link": "auto/20261212-crimson-desert-s-latest-update-lets-you-hire-100-greymanes-a-85c08334.html",
+      "date": "2026-12-12",
+      "summary": "Alongside the boost to the Greymane roster and major NPCs turning up as guests at your wedding ceremony, castle construction now takes seven days of in-game time. Several quest bugs have been squashed too, including one ",
+      "category": "Gaming News",
+      "reading_minutes": 2
+    },
+    {
+      "title": "Dispatches from O'Reilly: The interfaces are arriving",
+      "link": "auto/20261211-dispatches-from-o-reilly-the-interfaces-are-arriving-61ab06f4.html",
+      "date": "2026-12-11",
+      "summary": "The Model Context Protocol (MCP) standardizes how an AI application connects to tools and context. The Agent2Agent protocol (A2A) addresses the next boundary: agents discovering and communicating with one another across ",
+      "category": "Coding & Careers",
+      "reading_minutes": 3
+    },
+    {
+      "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
+      "link": "auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html",
+      "date": "2026-12-10",
+      "summary": "Exposing a semantic search CLI is only half the battle. The agent starts with relevant code already in its context instead of deciding whether to search. Before selected search-related actions, they remind the agent of t",
+      "category": "Developer Tools",
+      "reading_minutes": 3
+    },
+    {
+      "title": "Here's everything announced in December's big Day of the Devs showcase",
+      "link": "auto/20261209-here-s-everything-announced-in-december-s-big-day-of-the-dev-9255b9d6.html",
+      "date": "2026-12-09",
+      "summary": "This time we've got a whole lot of birds (some friendly, some less so), Twin Peaks is getting the retro video game treatment, and there's a new adventure from Monument Valley studio Ustwo. For the full rundown of Decembe",
+      "category": "Gaming News",
+      "reading_minutes": 3
+    },
+    {
       "title": "Following Crusader King 3's AI controversy, devs of several other Paradox games like Stellaris, Victoria 3 and Afterworld detail how and why they're using it",
       "link": "auto/20261208-following-crusader-king-3-s-ai-controversy-devs-of-several-o-6fdd4f64.html",
       "date": "2026-12-08",
@@ -12,7 +44,7 @@
       "title": "Test Automation Frameworks in 2026: What The Survey Data Shows",
       "link": "auto/20261207-test-automation-frameworks-in-2026-what-the-survey-data-show-76c2ebf4.html",
       "date": "2026-12-07",
-      "summary": "This article looks at what test automation frameworks nearly 2,000 people who work on testing actually use. Over three years, the trend is the clearest one in our testing data: Respondents who work on testing · 2024–2026",
+      "summary": "This article looks at what test automation frameworks nearly 2,000 people who work on testing actually use. Over three years, the trend is the clearest one in our testing data: Respondents who work on testing · 2024: 202",
       "category": "Developer Tools",
       "reading_minutes": 3
     },
@@ -41,7 +73,7 @@
       "reading_minutes": 3
     },
     {
-      "title": "Java Annotated Monthly – December 2026",
+      "title": "Java Annotated Monthly: December 2026",
       "link": "auto/20261205-java-annotated-monthly-december-2026-759096ee.html",
       "date": "2026-12-05",
       "summary": "November kept the Java world on its toes, with a security scare that had everyone patching, a fresh IntelliJ IDEA release, more JDK 28 news, new tutorials, Kotlin updates, and plenty of AI experiments. Building with AI A",
@@ -63,38 +95,6 @@
       "summary": "For a hypothetical workload, suppose an approved rendition is 200 KB and is delivered 30 times during a support case. How should ecommerce image compression settings balance quality against delivered bytes? A policy shou",
       "category": "Coding & Community",
       "reading_minutes": 3
-    },
-    {
-      "title": "Comparing the 5 Best LLM Gateways for Routing, Cost Control, & Security",
-      "link": "auto/20261203-comparing-the-5-best-llm-gateways-for-routing-cost-control-s-9b8e6f1d.html",
-      "date": "2026-12-03",
-      "summary": "LiteLLM: Self-hosted, MIT license, per-key budgets and rate limits across 100+ providers. OpenRouter: Hosted, 700+ models, list-price inference plus a 5.5% fee on Standard credit purchases. Best for: Teams that want to s",
-      "category": "Coding & Community",
-      "reading_minutes": 2
-    },
-    {
-      "title": "Visual Studio Code 1.149",
-      "link": "auto/20261202-visual-studio-code-1-149-ac676207.html",
-      "date": "2026-12-02",
-      "summary": "This week, opt in to smoother scrolling and faster, lighter syntax highlighting, and preview PDFs right in VS Code. GPU rendering in the editor (Experimental) Setting : editor.experimentalGpuAcceleration Open in VS Code ",
-      "category": "Developer Tools",
-      "reading_minutes": 3
-    },
-    {
-      "title": "Closing the knowledge loop",
-      "link": "auto/20261202-closing-the-knowledge-loop-db199a32.html",
-      "date": "2026-12-02",
-      "summary": "We are closing the knowledge loop—empowering developers and agents to capture context in-flow and verify it through Model Context Protocol (MCP). With this release, we're making it effortless to author and push text know",
-      "category": "Coding & Careers",
-      "reading_minutes": 3
-    },
-    {
-      "title": "Integration Digest for November 2026",
-      "link": "auto/20261201-integration-digest-for-november-2026-a43f228c.html",
-      "date": "2026-12-01",
-      "summary": "🔍 Building an agentic stack in Envoy: routing models, tokens, and MCP Google Cloud outlines Envoy's agentic stack. Each migrated endpoint is now a Zod contract used by zodValidate middleware for requests and a wrapped re",
-      "category": "Coding & Community",
-      "reading_minutes": 4
     }
   ]
 }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes | TarsOnlineCafe</title>
+  <meta name="description" content="Exposing a semantic search CLI is only half the battle. The agent starts with relevant code already in its context instead of deciding whether to search.…" />
+  <link rel="canonical" href="https://www.tarsonlinecafe.work/blog/auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="author" content="Joshua Coetzer" />
+  <meta name="theme-color" content="#fffef2" />
+  <meta property="og:title" content="Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes | TarsOnlineCafe" />
+  <meta property="og:description" content="Exposing a semantic search CLI is only half the battle. The agent starts with relevant code already in its context instead of deciding whether to search.…" />
+  <meta property="og:url" content="https://www.tarsonlinecafe.work/blog/auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TarsOnlineCafe" />
+  <meta property="og:locale" content="en_ZA" />
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes", "description": "Exposing a semantic search CLI is only half the battle. The agent starts with relevant code already in its context instead of deciding whether to search.…", "datePublished": "2026-12-10T12:00:00.000Z", "dateModified": "2026-12-10T12:00:00.000Z", "inLanguage": "en", "author": {"@type": "Person", "name": "Joshua Coetzer", "url": "https://www.tarsonlinecafe.work/"}, "publisher": {"@type": "Organization", "name": "TarsOnlineCafe", "logo": {"@type": "ImageObject", "url": "https://www.tarsonlinecafe.work/logo.png"}}, "image": "https://blog.jetbrains.com/wp-content/uploads/2026/12/image-30.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.tarsonlinecafe.work/blog/auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html"}, "isBasedOn": "https://blog.jetbrains.com/ai/2026/12/building-a-rag-pipeline-for-semantic-code-search-a-developer-diary-and-field-notes-2/", "wordCount": 1863}
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400.woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/inter.css" />
+  <link rel="stylesheet" href="/styles/paper-blog.css" />
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">Tars<span>OnlineCafe</span></a>
+    <nav aria-label="Site">
+      <a href="/">Portfolio</a>
+      <a href="/blog/blog.html" aria-current="page">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="content" class="sheet">
+    <article>
+<div class="kicker">Automation brief</div>
+        <div class="meta">
+          <span class="pill">Developer Tools</span>
+          <span class="pill">~3 min read</span>
+          <span>2026-12-10</span>
+          <span>JetBrains Blog</span>
+        </div>
+        <h1>Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes</h1>
+        <p class="dek">Exposing a semantic search CLI is only half the battle. The agent starts with relevant code already in its context instead of deciding whether to search. Before selected search-related actions, they remind the agent of the recommended workflow and the boundary between semantic and exact search.</p>
+
+        <h2>Key details from the source</h2>
+        <p class="section-intro">Editorial digest: additional context drawn from the original reporting. Open the primary source for quotes, figures, and updates.</p>
+        <p>Part 3: Agent Integration and Evaluation In the first two parts of this series, we built the retrieval engine behind Air Context: parsing and chunking source code into binary vectors, storing millions of snapshots in a Git-aware Merkle-tree index, and reranking candidates in milliseconds. However, a fast retrieval pipeline does not automatically translate into a more effective coding agent. Coding agents already have deeply ingrained habits around tools like grep and find .</p>
+        <p>Without clear guardrails, they tend to either ignore semantic search altogether or get trapped in noisy loops of broad, repetitive queries. More importantly, even when the integration feels smooth, we still have to answer the question we left off with in Part 2 : Does all of this RAG infrastructure actually move the needle on real software engineering tasks? In this final part of the series, we look at what it takes to turn Air Context into an agent-native tool – from tailored integrations for Claude Code, Codex, and Junie CLI to…</p>
+        <p>Its two main commands for coding agents are jbcontext index and jbcontext search , so any agent capable of running shell commands can use it without a dedicated integration. In practice, simply exposing another search command is not enough. Coding agents already have tools such as grep , glob , find , and git log , and they reach for them by default.</p>
+        <p>To use semantic search effectively, an agent needs to understand when conceptual discovery beats an exact keyword lookup, when semantic search should be skipped entirely, and how to continue exploring once relevant files have been found. Without that guidance, agents typically fall into one of two failure modes: They ignore semantic search completely, or they overuse it by repeatedly issuing broad queries instead of reading the code returned by their first search. The integration layer bridges this gap, translating retrieval quality…</p>
+        <p>You can install it with a single command: The --auto option installs the recommended bundle for the selected agent. Because these bundles evolve together with the agents, the CLI remains the source of truth for their current contents. Air Context combines several modular integration mechanisms: Agent instructions are added to the agent’s native instruction file, such as CLAUDE.md or AGENTS.md .</p>
+        <p>They define when to use semantic search, how to write effective queries, and how Air Context fits alongside local navigation tools. Instructions are the primary integration surface and the only component enabled for every supported agent. The prefetch hook searches before the agent’s first turn.</p>
+        <p>On the first prompt of each Claude Code session, a short, toolless model call writes up to three search queries from the task, the CLI runs them in parallel, and the results are injected directly into the prompt. The context-search skill provides a discoverable /context-search entry point containing detailed query-writing guidance and command syntax. Because it loads on demand, the permanently loaded instruction block can stay short and focused.</p>
+        <p>The context-explorer subagent handles repository exploration in a separate context window. It returns concrete file and line references, relevant snippets, and a confidence assessment, keeping intermediate exploration out of the main agent’s context. Session hooks run incremental indexing in the background when an agent session starts and, where supported, when it ends.</p>
+
+        <h2>Images from the source</h2>
+        <p class="img-disclaimer">HTTPS thumbnails linked for context; rights remain with the original publisher.</p>
+        <div class="figure-grid" role="group" aria-label="Images from the source article">
+          <figure class="src-fig"><img src="https://blog.jetbrains.com/wp-content/uploads/2026/12/image-30.png" alt="Illustration from the linked source article" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></figure>
+          <figure class="src-fig"><img src="https://blog.jetbrains.com/wp-content/uploads/2026/12/image-31.png" alt="Illustration from the linked source article" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></figure>
+        </div>
+
+        <h2>Why this matters</h2>
+        <p>The main agent gives it a short search intent, and the explorer combines semantic search with file reading and exact local search. It highlights where brittle integrations become operational debt as vendors iterate quickly. It matters for compliance and go-to-market planning when the rules of the road for tech are still unsettled.</p>
+
+        <h2>Operational takeaways</h2>
+        <ul>
+          <li>Without that guidance, agents typically fall into one of two failure modes: They ignore semantic search completely, or they overuse it by repeatedly issuing broad queries…</li>
+          <li>It returns concrete file and line references, relevant snippets, and a confidence assessment, keeping intermediate exploration out of the main agent’s context.</li>
+          <li>MCP integration exposes the same retrieval capability as a native code_search tool.</li>
+        </ul>
+
+        <div class="source-row">
+          <strong>Primary source</strong><br />
+          <a href="https://blog.jetbrains.com/ai/2026/12/building-a-rag-pipeline-for-semantic-code-search-a-developer-diary-and-field-notes-2/" target="_blank" rel="noopener noreferrer">JetBrains Blog — original article</a>
+        </div>
+
+        <p class="actions"><a href="/blog/blog.html">Back to blog</a></p>
+    </article>
+  </main>
+  <footer class="foot">
+    <p>TarsOnlineCafe · Joshua Coetzer · Johannesburg</p>
+    <p><a href="/">Portfolio</a> · <a href="/blog/rss.xml">RSS</a> · <a href="https://github.com/nottherealtar">GitHub</a></p>
+  </footer>
+</body>
+</html>

@@ -280,6 +280,16 @@ def merge_posts(manual_posts: List[Dict[str, Any]], auto_posts: List[Dict[str, A
     return combined
 
 
+def _plain(value: str) -> str:
+    return (
+        value.replace(" \u2014 ", ": ")
+        .replace("\u2014", ": ")
+        .replace(" \u2013 ", ": ")
+        .replace("\u2013", ": ")
+        .replace(" - ", ": ")
+    )
+
+
 def write_posts_latest(posts: List[Dict[str, Any]], limit: int = 12) -> None:
     """Slim latest-posts feed for a future homepage rail (never load full posts.json)."""
     slim: List[Dict[str, Any]] = []
@@ -289,11 +299,11 @@ def write_posts_latest(posts: List[Dict[str, Any]], limit: int = 12) -> None:
             continue
         slim.append(
             {
-                "title": post.get("title") or "",
+                "title": _plain(post.get("title") or ""),
                 "link": link,
                 "date": normalize_date(post.get("date", "")),
-                "summary": (post.get("summary") or "")[:220],
-                "category": post.get("category") or "",
+                "summary": _plain((post.get("summary") or "")[:220]),
+                "category": _plain(post.get("category") or ""),
                 "reading_minutes": estimate_reading_minutes(post),
             }
         )

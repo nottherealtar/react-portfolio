@@ -1,5 +1,56 @@
 [
   {
+    "title": "Crimson Desert's latest update lets you hire 100 Greymanes and finally fills your wedding with guests",
+    "date": "2026-12-12",
+    "category": "Gaming News",
+    "summary": "Alongside the boost to the Greymane roster and major NPCs turning up as guests at your wedding ceremony, castle construction now takes seven days of in-game time. Several quest bugs have been squashed too, including one that stopped \"The Legendary Hunter\" progressing after building Trust with Gareth, and another that could block the \"Build a Small Ship\" part of \"A Call from Beyond the Horizon\".",
+    "link": "auto/20261212-crimson-desert-s-latest-update-lets-you-hire-100-greymanes-a-85c08334.html",
+    "source_url": "https://www.eurogamer.net/crimson-desert-patch-2-07-00-greymanes-wedding-castle",
+    "source_name": "Eurogamer",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 2,
+    "hero_image": "https://assetsio.gnwcdn.com/crimson-desert-dlc-header-lightened.jpg?width=690&quality=85&format=jpg&auto=webp"
+  },
+  {
+    "title": "Dispatches from O'Reilly: The interfaces are arriving",
+    "date": "2026-12-11",
+    "category": "Coding & Careers",
+    "summary": "The Model Context Protocol (MCP) standardizes how an AI application connects to tools and context. The Agent2Agent protocol (A2A) addresses the next boundary: agents discovering and communicating with one another across vendors. Models and hosts will keep changing; the interface contract, server implementation, schemas, and authorization wiring can endure.",
+    "link": "auto/20261211-dispatches-from-o-reilly-the-interfaces-are-arriving-61ab06f4.html",
+    "source_url": "https://stackoverflow.blog/2026/12/11/dispatches-from-o-reilly-the-interfaces-are-arriving/",
+    "source_name": "Stack Overflow Blog",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3
+  },
+  {
+    "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
+    "date": "2026-12-10",
+    "category": "Developer Tools",
+    "summary": "Exposing a semantic search CLI is only half the battle. The agent starts with relevant code already in its context instead of deciding whether to search. Before selected search-related actions, they remind the agent of the recommended workflow and the boundary between semantic and exact search.",
+    "link": "auto/20261210-building-a-rag-pipeline-for-semantic-code-search-a-developer-0cfd49f7.html",
+    "source_url": "https://blog.jetbrains.com/ai/2026/12/building-a-rag-pipeline-for-semantic-code-search-a-developer-diary-and-field-notes-2/",
+    "source_name": "JetBrains Blog",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3,
+    "hero_image": "https://blog.jetbrains.com/wp-content/uploads/2026/12/image-30.png"
+  },
+  {
+    "title": "Here's everything announced in December's big Day of the Devs showcase",
+    "date": "2026-12-09",
+    "category": "Gaming News",
+    "summary": "This time we've got a whole lot of birds (some friendly, some less so), Twin Peaks is getting the retro video game treatment, and there's a new adventure from Monument Valley studio Ustwo. For the full rundown of December's big Day of the Devs showcase, just cast your curious eyes below. Monster Chef arrives on PC in \"Q3\" next year, and there's a demo out now on Steam.",
+    "link": "auto/20261209-here-s-everything-announced-in-december-s-big-day-of-the-dev-9255b9d6.html",
+    "source_url": "https://www.eurogamer.net/everything-announced-day-of-the-devs-showcase-december-2026",
+    "source_name": "Eurogamer",
+    "automated": true,
+    "language": "en",
+    "reading_minutes": 3,
+    "hero_image": "https://assetsio.gnwcdn.com/day-of-the-devs-dec-2026-header.jpg?width=690&quality=85&format=jpg&auto=webp"
+  },
+  {
     "title": "Following Crusader King 3's AI controversy, devs of several other Paradox games like Stellaris, Victoria 3 and Afterworld detail how and why they're using it",
     "date": "2026-12-08",
     "category": "Gaming & PC",

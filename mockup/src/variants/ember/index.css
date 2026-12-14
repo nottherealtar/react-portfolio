@@ -160,6 +160,20 @@ img {
   scroll-margin-top: calc(5.75rem + env(safe-area-inset-top));
 }
 
+@media (max-width: 760px) {
+  #hero,
+  #proof,
+  #about,
+  #services,
+  #work,
+  #process,
+  #testimonials,
+  #contact,
+  #hiring {
+    scroll-margin-top: calc(6.5rem + env(safe-area-inset-top));
+  }
+}
+
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -2414,7 +2428,12 @@ img {
   }
 }
 
-.btn-primary:focus-visible,
+.btn-primary:focus-visible {
+  outline-color: var(--amber);
+  outline-width: 3px;
+  outline-offset: 3px;
+}
+
 .foot :focus-visible,
 .site-footer :focus-visible {
   outline-color: var(--canvas);

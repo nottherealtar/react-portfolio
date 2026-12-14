@@ -23,7 +23,6 @@ import {
 } from '../../content'
 
 const easeOut = [0.22, 1, 0.36, 1]
-const creamMark = `${import.meta.env.BASE_URL}brand/tars-mark-cream.png`
 const creamMarkWebp = `${import.meta.env.BASE_URL}brand/tars-mark-cream.webp`
 
 function track(name, data) {
@@ -242,12 +241,25 @@ function Nav() {
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const lastY = useRef(0)
+  const pauseHideUntil = useRef(0)
   const toggleRef = useRef(null)
   const panelRef = useRef(null)
+
+  const keepNavVisible = () => {
+    pauseHideUntil.current = performance.now() + 1600
+    setHidden(false)
+    lastY.current = window.scrollY
+  }
+
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY
       setScrolled(y > 18)
+      if (performance.now() < pauseHideUntil.current) {
+        setHidden(false)
+        lastY.current = y
+        return
+      }
       const coarse = window.matchMedia('(pointer: coarse)').matches
       setHidden(!coarse && y > 140 && y > lastY.current)
       lastY.current = y
@@ -342,7 +354,7 @@ function Nav() {
           className="nav-sheet"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile navigation"
+          aria-labelledby="ember-mobile-nav-title"
           onClick={close}
         >
           <motion.div
@@ -371,6 +383,9 @@ function Nav() {
             <div className="nav-sheet__handle" aria-hidden="true">
               <span />
             </div>
+            <p id="ember-mobile-nav-title" className="sr-only">
+              Site menu
+            </p>
             <p className="nav-sheet__hint">Swipe down to close</p>
             {nav.map((item, i) => (
               <motion.a
@@ -399,18 +414,20 @@ function Nav() {
         className={`site-nav ${scrolled ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''} ${open ? 'is-menu-open' : ''}`}
         aria-label="Main navigation"
       >
-        <a className="nav-brand" href="#hero" onClick={close}>
+        <a className="nav-brand" href="#hero" onClick={() => { close(); keepNavVisible() }}>
           <MarkImage width={31} height={38} />
           <BrandWord />
         </a>
         <ul className="nav-links">
           {nav.map((item) => (
             <li key={item.href}>
-              <a href={item.href}>{item.label}</a>
+              <a href={item.href} onClick={keepNavVisible}>
+                {item.label}
+              </a>
             </li>
           ))}
         </ul>
-        <Magnetic className="btn btn-primary nav-cta" href="#contact" data-track="cta_nav">
+        <Magnetic className="btn btn-primary nav-cta" href="#contact" data-track="cta_nav" onClick={keepNavVisible}>
           Let&apos;s talk
         </Magnetic>
         <button

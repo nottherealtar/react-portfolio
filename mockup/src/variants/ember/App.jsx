@@ -506,7 +506,6 @@ function BrandOrb() {
 
   return (
     <div className="brand-orb" aria-hidden="true">
-      <div className="brand-orb__saucer" />
       <svg className="brand-orb__ring" viewBox="0 0 200 200" style={reduce ? { animation: 'none' } : undefined}>
         <defs>
           <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" />

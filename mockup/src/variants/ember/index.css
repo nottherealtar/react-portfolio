@@ -603,25 +603,6 @@ img {
   overflow: hidden;
 }
 
-.brand-orb__saucer {
-  position: absolute;
-  left: 50%;
-  top: 66%;
-  width: 34%;
-  height: 7.5%;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    transparent 46%,
-    rgba(148, 92, 38, 0.34) 50%,
-    rgba(33, 32, 28, 0.12) 54%,
-    transparent 60%
-  );
-}
-
 .brand-orb__ring {
   position: absolute;
   inset: 0;
@@ -676,6 +657,9 @@ img {
   height: auto;
   object-fit: contain;
   display: block;
+  filter: none;
+  box-shadow: none;
+  background: transparent;
 }
 
 @keyframes spin {

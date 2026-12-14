@@ -460,12 +460,10 @@ const brewing = [
 function BrandOrb() {
   const reduce = useReducedMotion()
   const markRef = useRef(null)
-  const steamRef = useRef(null)
 
   useEffect(() => {
     if (reduce) return undefined
     const mark = markRef.current
-    const steam = steamRef.current
     if (!mark) return undefined
     const fine = window.matchMedia('(pointer: fine)').matches
     const wide = window.matchMedia('(min-width: 760px)').matches
@@ -474,7 +472,6 @@ function BrandOrb() {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
         mark.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`
-        if (steam) steam.style.setProperty('--lean', `${x * 1.35}deg`)
       })
     }
     const onPointer = (event) => {
@@ -509,7 +506,6 @@ function BrandOrb() {
 
   return (
     <div className="brand-orb" aria-hidden="true">
-      <div className="brand-orb__saucer" />
       <svg className="brand-orb__ring" viewBox="0 0 200 200" style={reduce ? { animation: 'none' } : undefined}>
         <defs>
           <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" />
@@ -528,13 +524,6 @@ function BrandOrb() {
       <div className="brand-orb__mark" ref={markRef}>
         <div className="brand-orb__core">
           <MarkImage width={620} height={760} priority="orb" />
-          <span className="bean-roast" />
-          <span className="bean-sheen" />
-          <svg className="steam" viewBox="0 0 80 72" ref={steamRef}>
-            <path d="M28 70 C24 50 14 42 22 26" />
-            <path d="M40 72 C44 48 28 38 40 20" />
-            <path d="M54 68 C62 48 72 40 60 24" />
-          </svg>
         </div>
       </div>
     </div>

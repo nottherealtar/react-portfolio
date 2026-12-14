@@ -587,7 +587,7 @@ img {
   z-index: 0;
   display: grid;
   place-items: center;
-  overflow: visible;
+  overflow: hidden;
   border: 0;
   background: transparent;
   order: -1;
@@ -599,6 +599,8 @@ img {
   aspect-ratio: 1;
   z-index: 2;
   perspective: 900px;
+  /* Clip the rotating ring so square SVG bounds never widen the page. */
+  overflow: hidden;
 }
 
 .brand-orb__saucer {

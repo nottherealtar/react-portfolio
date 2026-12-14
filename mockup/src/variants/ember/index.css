@@ -647,87 +647,6 @@ img {
   overflow: visible;
 }
 
-.bean-roast,
-.bean-sheen {
-  position: absolute;
-  left: 50%;
-  top: 49%;
-  width: 42%;
-  height: 28%;
-  transform: translate(-50%, -50%) rotate(-16deg);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.bean-roast {
-  background: radial-gradient(ellipse at 50% 55%, rgba(148, 92, 38, 0.55), rgba(148, 92, 38, 0) 68%);
-  mix-blend-mode: multiply;
-  animation: roast-pulse 5.2s ease-in-out infinite;
-}
-
-.bean-sheen {
-  overflow: hidden;
-}
-
-.bean-sheen::after {
-  content: "";
-  position: absolute;
-  inset: -20% -40%;
-  background: linear-gradient(
-    100deg,
-    transparent 36%,
-    rgba(255, 254, 242, 0.72) 50%,
-    transparent 64%
-  );
-  mix-blend-mode: soft-light;
-  animation: bean-sheen 7.5s ease-in-out infinite;
-}
-
-.steam {
-  --lean: 0deg;
-  position: absolute;
-  left: 50%;
-  top: -4%;
-  width: 68%;
-  height: 44%;
-  overflow: visible;
-  pointer-events: none;
-  transform: translateX(-50%) rotate(var(--lean));
-  transform-origin: 50% 100%;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 68%);
-  mask-image: linear-gradient(to top, #000 0%, #000 22%, transparent 68%);
-}
-
-.steam path {
-  fill: none;
-  stroke: #21201c;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: steam-rise 6.8s ease-in-out infinite;
-}
-
-.steam path:nth-child(2) { animation-delay: -2.2s; }
-.steam path:nth-child(3) { animation-delay: -4.4s; }
-
-@keyframes steam-rise {
-  0% { transform: translateY(4px); opacity: 0; }
-  28% { opacity: 0.55; }
-  100% { transform: translateY(-9px); opacity: 0; }
-}
-
-@keyframes roast-pulse {
-  0%, 100% { opacity: 0.38; }
-  50% { opacity: 0.9; }
-}
-
-@keyframes bean-sheen {
-  0%, 100% { transform: translateX(-42%); }
-  50% { transform: translateX(42%); }
-}
-
 .brand-orb__ring text {
   fill: var(--ink);
   /* System face so this large decorative ring is not the LCP wait for Inter. */
@@ -2145,9 +2064,6 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .brand-orb__ring,
-  .steam path,
-  .bean-roast,
-  .bean-sheen::after,
   .brand-orb__ring .ring-word,
   .brew-ticker__item,
   .marquee__track,
@@ -2158,9 +2074,6 @@ img {
     transition: none !important;
   }
 
-  .steam path { opacity: 0.4; transform: none; }
-  .bean-roast { opacity: 0.55; }
-  .bean-sheen::after { transform: translateX(-8%); opacity: 0.85; }
   .brand-orb__ring .ring-word { fill: var(--ink); }
   .brew-ticker__sizer { display: none; }
   .brew-ticker__window {

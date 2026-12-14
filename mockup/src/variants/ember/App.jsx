@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   AnimatePresence,
@@ -21,7 +21,6 @@ import {
   testimonials,
   work,
 } from '../../content'
-const EmberField = lazy(() => import('./EmberField'))
 
 const easeOut = [0.22, 1, 0.36, 1]
 const creamMark = `${import.meta.env.BASE_URL}brand/tars-mark-cream.png`
@@ -60,62 +59,6 @@ function MarkImage({ width, height, className, priority = 'nav' }) {
       <img className={className} src={navMarkWebp} alt="" width={width} height={height} decoding="async" />
     </picture>
   )
-}
-
-function useDeferredField() {
-  const [show, setShow] = useState(false)
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const small = window.matchMedia('(max-width: 760px)').matches
-    const conn = navigator.connection
-    const save = Boolean(conn && conn.saveData)
-    const mem = navigator.deviceMemory
-    const lowMemory = typeof mem === 'number' && mem > 0 && mem <= 4
-    if (reduce || small || save || lowMemory) return undefined
-    let cancelled = false
-    let armed = false
-    let idleId = 0
-    let timer = 0
-    let observer
-    const start = () => {
-      if (!cancelled) setShow(true)
-    }
-    const arm = () => {
-      if (cancelled) return
-      // Idle after LCP. A long timeout keeps the chunk out of the first paint.
-      if ('requestIdleCallback' in window) {
-        idleId = window.requestIdleCallback(start, { timeout: 8000 })
-      } else {
-        timer = window.setTimeout(start, 8000)
-      }
-    }
-    const afterLcp = () => {
-      if (cancelled || armed) return
-      armed = true
-      // Stay quiet through the first paint. The scene starts only after that gap,
-      // then on idle, so it is not on the LCP path.
-      timer = window.setTimeout(arm, 8000)
-    }
-    try {
-      observer = new PerformanceObserver((list) => {
-        if (!list.getEntries().length) return
-        observer.disconnect()
-        afterLcp()
-      })
-      observer.observe({ type: 'largest-contentful-paint', buffered: true })
-    } catch {
-      observer = undefined
-    }
-    const fallback = window.setTimeout(afterLcp, 6000)
-    return () => {
-      cancelled = true
-      window.clearTimeout(fallback)
-      observer?.disconnect()
-      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
-      if (timer) window.clearTimeout(timer)
-    }
-  }, [])
-  return show
 }
 
 function BrandWord({ className = 'brand-word' }) {
@@ -292,23 +235,6 @@ function ScrollProgress() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.2 })
   return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />
-}
-
-function PointerGlow() {
-  const ref = useRef(null)
-
-  useEffect(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const el = ref.current
-    const onMove = (e) => {
-      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    return () => window.removeEventListener('pointermove', onMove)
-  }, [])
-
-  return <div className="pointer-glow" ref={ref} aria-hidden="true" />
 }
 
 function Nav() {
@@ -516,37 +442,40 @@ const brewing = [
 
 function BrandOrb() {
   const reduce = useReducedMotion()
-  const tiltRef = useRef(null)
+  const markRef = useRef(null)
+  const steamRef = useRef(null)
 
   useEffect(() => {
     if (reduce) return undefined
-    const tilt = tiltRef.current
-    if (!tilt) return undefined
+    const mark = markRef.current
+    const steam = steamRef.current
+    if (!mark) return undefined
     const fine = window.matchMedia('(pointer: fine)').matches
     const wide = window.matchMedia('(min-width: 760px)').matches
     let frame = 0
     const apply = (x, y) => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
-        tilt.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`
+        mark.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`
+        if (steam) steam.style.setProperty('--lean', `${x * 1.35}deg`)
       })
     }
     const onPointer = (event) => {
-      const stage = tilt.closest('.hero__stage')
+      const stage = mark.closest('.hero__stage')
       if (!stage) return
       const rect = stage.getBoundingClientRect()
       const px = (event.clientX - rect.left) / rect.width - 0.5
       const py = (event.clientY - rect.top) / rect.height - 0.5
-      apply(px * 10, -py * 8)
+      apply(px * 7, -py * 5)
     }
     const onLeave = () => apply(0, 0)
     const onOrient = (event) => {
       if (event.gamma == null || event.beta == null) return
-      const x = Math.max(-7, Math.min(7, event.gamma / 7))
-      const y = Math.max(-7, Math.min(7, (event.beta - 45) / 10))
+      const x = Math.max(-5, Math.min(5, event.gamma / 9))
+      const y = Math.max(-5, Math.min(5, (event.beta - 45) / 12))
       apply(x, -y)
     }
-    const stage = tilt.closest('.hero__stage')
+    const stage = mark.closest('.hero__stage')
     if (fine && stage) {
       stage.addEventListener('pointermove', onPointer, { passive: true })
       stage.addEventListener('pointerleave', onLeave)
@@ -563,52 +492,42 @@ function BrandOrb() {
 
   return (
     <div className="brand-orb" aria-hidden="true">
-      <div className="brand-orb__tilt" ref={tiltRef}>
-        <svg className="brand-orb__orbit" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="98" fill="none" stroke="#21201c" strokeWidth="0.6" opacity="0.4" />
-        </svg>
-        <svg className="brand-orb__ticks" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="92" fill="none" stroke="#945c26" strokeWidth="1.25" strokeDasharray="1.2 7.4" />
-        </svg>
-        <div className="brand-orb__glint" />
-        <svg className="brand-orb__ring" viewBox="0 0 200 200" style={reduce ? { animation: 'none' } : undefined}>
-          <defs>
-            <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" />
-          </defs>
-          <text>
-            <textPath href="#circlePath">BREW · BUILD · SHIP · TARS ONLINE CAFE · EST 2020 · </textPath>
-          </text>
-        </svg>
-        <svg className="steam" viewBox="0 0 80 64">
-          <path d="M22 58 C22 36 8 34 18 14" />
-          <path d="M40 60 C44 34 26 30 40 10" />
-          <path d="M58 56 C62 38 74 32 56 16" />
-        </svg>
+      <div className="brand-orb__saucer" />
+      <svg className="brand-orb__ring" viewBox="0 0 200 200" style={reduce ? { animation: 'none' } : undefined}>
+        <defs>
+          <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" />
+        </defs>
+        <text>
+          <textPath href="#circlePath">
+            <tspan className="ring-word ring-word--brew">BREW</tspan>
+            <tspan> · </tspan>
+            <tspan className="ring-word ring-word--build">BUILD</tspan>
+            <tspan> · </tspan>
+            <tspan className="ring-word ring-word--ship">SHIP</tspan>
+            <tspan> · TARS ONLINE CAFE · EST 2020 · </tspan>
+          </textPath>
+        </text>
+      </svg>
+      <div className="brand-orb__mark" ref={markRef}>
         <div className="brand-orb__core">
           <MarkImage width={620} height={760} priority="orb" />
+          <span className="bean-roast" />
+          <span className="bean-sheen" />
+          <svg className="steam" viewBox="0 0 80 72" ref={steamRef}>
+            <path d="M28 70 C24 50 14 42 22 26" />
+            <path d="M40 72 C44 48 28 38 40 20" />
+            <path d="M54 68 C62 48 72 40 60 24" />
+          </svg>
         </div>
       </div>
     </div>
   )
 }
 
-function Hero({ scrollProgress }) {
-  const fieldReady = useDeferredField()
-
+function Hero() {
   return (
     <section id="hero" className="hero">
       <div className="hero__stage">
-        <div className="ember-field ember-field--static" aria-hidden="true" />
-        <div className="hero-beans" aria-hidden="true">
-          <i /><i /><i /><i /><i /><i />
-        </div>
-        {fieldReady ? (
-          <Suspense fallback={null}>
-            <EmberField scrollProgress={scrollProgress} />
-          </Suspense>
-        ) : null}
-        <div className="hero__aurora" aria-hidden="true" />
-        <div className="hero__veil" />
         <BrandOrb />
       </div>
 
@@ -635,11 +554,12 @@ function Hero({ scrollProgress }) {
         <p className="brew-ticker">
           <span className="brew-ticker__label">Currently brewing</span>
           <span className="brew-ticker__window">
-            <span className="brew-ticker__track">
-              {[...brewing, ...brewing].map((item, i) => (
-                <span key={`${item}-${i}`}>{item}</span>
-              ))}
-            </span>
+            <span className="brew-ticker__sizer">WeSolveYourProblem</span>
+            {brewing.map((item, i) => (
+              <span className="brew-ticker__item" key={item} style={{ animationDelay: `${i * 4}s` }}>
+                {item}
+              </span>
+            ))}
           </span>
         </p>
       </div>
@@ -1324,8 +1244,6 @@ function Footer() {
 
 
 export default function App() {
-  const { scrollYProgress } = useScroll()
-
   useEffect(() => {
     const onClick = (event) => {
       const el = event.target.closest('[data-track]')
@@ -1371,12 +1289,10 @@ export default function App() {
         Skip to content
       </a>
       <ScrollProgress />
-      <PointerGlow />
-      <div className="noise-layer" aria-hidden="true" />
       <div className="app-shell">
         <Nav />
         <main id="main" tabIndex={-1}>
-          <Hero scrollProgress={scrollYProgress} />
+          <Hero />
           <Marquee />
           <Proof />
           <About />

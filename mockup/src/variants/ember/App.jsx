@@ -27,17 +27,6 @@ const easeOut = [0.22, 1, 0.36, 1]
 const creamMark = `${import.meta.env.BASE_URL}brand/tars-mark-cream.png`
 const creamMarkWebp = `${import.meta.env.BASE_URL}brand/tars-mark-cream.webp`
 
-const sections = [
-  { id: 'hero', label: 'Top' },
-  { id: 'proof', label: 'Proof' },
-  { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
-  { id: 'work', label: 'Work' },
-  { id: 'process', label: 'Process' },
-  { id: 'testimonials', label: 'Quotes' },
-  { id: 'contact', label: 'Contact' },
-]
-
 function track(name, data) {
   const payload = data ? { name, data } : { name }
   if (typeof window.va === 'function') {
@@ -1334,42 +1323,6 @@ function Footer() {
 }
 
 
-function SectionIndex() {
-  const [active, setActive] = useState(sections[0].id)
-  useEffect(() => {
-    const nodes = sections
-      .map((section) => document.getElementById(section.id))
-      .filter(Boolean)
-    if (!nodes.length) return undefined
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target?.id) setActive(visible.target.id)
-      },
-      { rootMargin: '-40% 0px -45% 0px', threshold: [0.1, 0.25, 0.5] },
-    )
-    nodes.forEach((node) => io.observe(node))
-    return () => io.disconnect()
-  }, [])
-
-  return (
-    <nav className="section-index" aria-label="Section index">
-      <ol>
-        {sections.map((section) => (
-          <li key={section.id}>
-            <a href={`#${section.id}`} aria-current={active === section.id ? 'true' : undefined}>
-              <span className="section-index__dot" aria-hidden="true" />
-              <span className="section-index__label">{section.label}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  )
-}
-
 export default function App() {
   const { scrollYProgress } = useScroll()
 
@@ -1422,7 +1375,6 @@ export default function App() {
       <div className="noise-layer" aria-hidden="true" />
       <div className="app-shell">
         <Nav />
-        <SectionIndex />
         <main id="main" tabIndex={-1}>
           <Hero scrollProgress={scrollYProgress} />
           <Marquee />

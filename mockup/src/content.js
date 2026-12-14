@@ -17,7 +17,7 @@ export const site = {
 
 export const hero = {
   headline: 'I automate what slows your business down.',
-  body: 'Bespoke automation and integration solutions for businesses ready to stop doing things manually.',
+  body: 'Custom automations and integrations that replace the manual work between the tools you already run.',
   primaryCta: { label: 'See featured work', href: '#work' },
   secondaryCta: { label: 'Start a project', href: '#contact' },
 }
